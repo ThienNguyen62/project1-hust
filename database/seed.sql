@@ -121,4 +121,12 @@ CROSS JOIN (
 WHERE @seed_nam_hoc_id IS NOT NULL;
 
 -- seed:statement
+-- Tài khoản kiểm thử trên database phát triển.
+INSERT INTO TAI_KHOAN (MaVaiTro, TenDangNhap, MatKhauBam, TrangThai)
+VALUES
+    ('ADMIN', 'admin-demo', 'scrypt$8622bd8cc2f4882cf0e6f3c6d0aa34a0$e8317582b222314d41eab91f2af4cd0a9f0744cf665fe6a3011e3096b8abd08aa903ff8d12f840334b5bad79e8c3d3ee60b18e509b210650c739d9603cc7ee9c', 'ACTIVE'),
+    ('GVCN', 'gvcn-demo-locked', 'scrypt$2ce7f3b7991c663c39637abfd11cc61b$83979436b02f0e855ba351a1aebde8ef0a1983c5bcf531ccad41263c54e9196495b752435edbd39968a26f3eaf21d8b9aa8e47d522f5dc35b3f3ab1fd281dd98', 'LOCKED')
+ON DUPLICATE KEY UPDATE TaiKhoanID = TAI_KHOAN.TaiKhoanID;
+
+-- seed:statement
 COMMIT;

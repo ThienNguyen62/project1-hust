@@ -9,6 +9,7 @@ Mở note theo chức năng, sau đó chỉ đối chiếu các file nằm trên
 | F2.2, học kỳ I/II, trùng hoặc chồng ngày | [Note 3 · Quản lý học kỳ](note3.md) |
 | F2.3, lớp học, mã lớp, tìm kiếm, lọc và phân trang | [Note 4 · Quản lý lớp học](note4.md) |
 | Chạy app, MySQL, migration, seed, lỗi 404/500 | [Note 5 · Vận hành và dữ liệu mẫu](note5.md) |
+| F1.1, F1.2, đăng nhập, phiên và đăng xuất | [Note 6 · Xác thực](note6.md) |
 
 Khi bổ sung nghiệp vụ, tạo `note6.md`, `note7.md` theo thứ tự và cập nhật mục lục. Mỗi note ghi điểm vào, luồng xử lý, hợp đồng API, bảng liên quan, quy tắc, ca kiểm tra và phần còn thiếu. Khi đổi hành vi hoặc tên file, cập nhật note tương ứng.
 

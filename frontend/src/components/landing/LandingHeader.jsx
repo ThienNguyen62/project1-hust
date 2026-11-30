@@ -1,5 +1,5 @@
 // chịu trách nhiệm hiển thị logo và các kiên kết điều hướng trang công khai
-import Icon from '../shared/Icon.jsx'
+import logo from '../../assets/logo.png'
 import './LandingHeader.css'
 
 export default function LandingHeader() {
@@ -7,7 +7,7 @@ export default function LandingHeader() {
     <header className="landing-header">
       <div className="landing-header__inner">
         <a className="landing-header__brand" href="#dau-trang">
-          <Icon name="school" />
+          <img src={logo} alt="" width="36" height="36" />
           <span>Hệ thống quản lý trường học</span>
         </a>
 

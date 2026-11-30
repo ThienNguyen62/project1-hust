@@ -1,10 +1,6 @@
 param(
     [switch]$Seed,
-    [switch]$NoBrowser,
-    [ValidateRange(1, 65535)]
-    [int]$FrontendPort = 5173,
-    [ValidateRange(1, 65535)]
-    [int]$BackendPort
+    [switch]$NoBrowser
 )
 
 $ErrorActionPreference = 'Stop'
@@ -14,10 +10,10 @@ $vite = Join-Path $frontend 'node_modules/vite/bin/vite.js'
 $node = (Get-Command node.exe).Source
 $backendProcess = $null
 $frontendProcess = $null
+$frontendPort = 5173
+$apiPort = 3000
 $appUrl = "http://localhost:$FrontendPort"
 $logs = Join-Path ([IO.Path]::GetTempPath()) ('project1-' + [guid]::NewGuid().ToString('N'))
-$retryWithFreePorts = $false
-$canChoosePorts = -not ($PSBoundParameters.ContainsKey('FrontendPort') -or $PSBoundParameters.ContainsKey('BackendPort'))
 
 function Wait-ForHttp($Url, $Process) {
     $deadline = [DateTime]::UtcNow.AddSeconds(20)
@@ -59,16 +55,6 @@ try {
 
     Push-Location -LiteralPath $backend
     try {
-        if ($BackendPort) {
-            $apiPort = $BackendPort
-        } else {
-            $apiPort = & $node -e "require('dotenv').config({quiet:true}); console.log(Number(process.env.PORT || 3000))"
-            if ($LASTEXITCODE -ne 0 -or $apiPort -notmatch '^\d+$' -or
-                [int]$apiPort -lt 1 -or [int]$apiPort -gt 65535) {
-                throw 'Check PORT in backend/.env.'
-            }
-        }
-        if ([int]$apiPort -eq $FrontendPort) { throw 'Backend and frontend need different ports.' }
         npm.cmd run db:check
         if ($LASTEXITCODE -ne 0) { throw 'MySQL check failed. Check the service and backend/.env.' }
     } finally {
@@ -102,19 +88,22 @@ try {
             throw 'Unexpected health response.'
         }
     } catch {
-        $retryWithFreePorts = $backendRunning
         if (-not $backendRunning) { throw }
-        throw "Port $apiPort is in use by another server."
+        throw "Port $apiPort is occupied by a service that did not pass the Project I health check."
     }
     try {
-        $years = Invoke-WebRequest -Uri "$apiUrl/academic-years" -Headers @{ Origin = $appUrl } `
+        $authProbe = Invoke-WebRequest -Uri "$apiUrl/auth/me" -Headers @{ Origin = $appUrl } `
             -UseBasicParsing -TimeoutSec 5
+        $authStatus = [int]$authProbe.StatusCode
+        $authHeaders = $authProbe.Headers
     } catch {
-        throw 'Academic-year API failed. Check that schema.sql and the GhiChu migration have been applied.'
+        if (-not $_.Exception.Response) { throw }
+        $authStatus = [int]$_.Exception.Response.StatusCode
+        $authHeaders = $_.Exception.Response.Headers
     }
-    if ($years.Headers['Access-Control-Allow-Origin'] -ne $appUrl) {
-        $retryWithFreePorts = $backendRunning
-        throw "Backend on port $apiPort does not allow $appUrl. Stop it or choose another -BackendPort."
+    if ($authStatus -ne 401 -or $authHeaders['Access-Control-Allow-Origin'] -ne $appUrl -or
+        $authHeaders['Access-Control-Allow-Credentials'] -ne 'true') {
+        throw "Backend on fixed port $apiPort failed the auth/CORS check for $appUrl. Check the listener and restart Project I on port $apiPort."
     }
     foreach ($resource in @('classes', 'semesters')) {
         $statusCode = $null
@@ -125,9 +114,8 @@ try {
             if (-not $_.Exception.Response) { throw }
             $statusCode = [int]$_.Exception.Response.StatusCode
         }
-        if ($statusCode -ne 400) {
-            $retryWithFreePorts = $backendRunning
-            throw "Backend on port $apiPort does not expose the current $resource route (HTTP $statusCode). Stop it or choose another -BackendPort."
+        if ($statusCode -ne 401) {
+            throw "Backend on fixed port $apiPort failed the authentication check for $resource (HTTP $statusCode)."
         }
     }
 
@@ -149,17 +137,15 @@ try {
         if ($page.Content -notmatch '/@vite/client' -or $page.Content -notmatch '/src/main\.jsx') {
             throw 'Unexpected frontend response.'
         }
-        $frontendApi = Wait-ForHttp "$appUrl/src/api/school-records.js" $frontendProcess
+        $frontendApi = Wait-ForHttp "$appUrl/src/api/auth.js" $frontendProcess
     } catch {
-        $retryWithFreePorts = $frontendRunning
         if (-not $frontendRunning) { throw }
-        throw "Port $FrontendPort is in use by another server."
+        throw "Port $FrontendPort is occupied by a service that did not pass the Project I frontend check."
     }
     $configuredApi = [regex]::Match($frontendApi.Content, '"VITE_API_URL"\s*:\s*"([^"]+)"')
     $effectiveApi = if ($configuredApi.Success) { $configuredApi.Groups[1].Value.TrimEnd('/') } else { 'http://localhost:3000' }
     if ($effectiveApi -ne "http://localhost:$apiPort") {
-        $retryWithFreePorts = $frontendRunning
-        throw "Frontend on port $FrontendPort points to $effectiveApi. Stop it or choose another -FrontendPort."
+        throw "Frontend on fixed port $FrontendPort points to $effectiveApi. Restart Project I with backend port $apiPort."
     }
 
     if ($Seed) {
@@ -183,21 +169,10 @@ try {
         Start-Sleep -Seconds 1
     }
     throw "A server stopped unexpectedly. Check logs in $logs."
-} catch {
-    if (-not ($retryWithFreePorts -and $canChoosePorts)) { throw }
-    Write-Host $_.Exception.Message
-    Write-Host 'Starting a separate instance on free ports.'
 } finally {
     foreach ($process in @($frontendProcess, $backendProcess)) {
         if ($process -and -not $process.HasExited) {
             Stop-Process -InputObject $process -ErrorAction SilentlyContinue
         }
     }
-}
-
-if ($retryWithFreePorts) {
-    $freeBackend = 3001..3020 | Where-Object { -not (Test-LocalPort $_) } | Select-Object -First 1
-    $freeFrontend = 5174..5193 | Where-Object { -not (Test-LocalPort $_) } | Select-Object -First 1
-    if (-not $freeBackend -or -not $freeFrontend) { throw 'No free ports found. Specify -BackendPort and -FrontendPort.' }
-    & $PSCommandPath -BackendPort $freeBackend -FrontendPort $freeFrontend -Seed:$Seed -NoBrowser:$NoBrowser
 }

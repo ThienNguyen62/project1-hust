@@ -19,7 +19,8 @@
 
 .brand { display: flex; align-items: center; gap: 11px; margin: 0 4px 34px; }
 .brand-icon, .card-icon { display: grid; place-items: center; flex: 0 0 auto; }
-.brand-icon { width: 42px; height: 42px; border-radius: 13px; background: #6653d4; }
+.brand-icon { width: 42px; height: 42px; border-radius: 13px; background: #fff; }
+.brand-icon img { object-fit: contain; }
 .brand-label { font-size: .95rem; font-weight: 700; white-space: nowrap; }
 .brand-label small { display: block; font-size: .75rem; font-weight: 500; color: #c3c0e4; }
 .nav-item {

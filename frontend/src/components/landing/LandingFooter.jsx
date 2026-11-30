@@ -1,4 +1,4 @@
-import Icon from '../shared/Icon.jsx'
+import logo from '../../assets/logo.png'
 import './LandingFooter.css'
 
 export default function LandingFooter() {
@@ -7,7 +7,7 @@ export default function LandingFooter() {
       <div className="landing-footer__inner">
         <div>
           <a className="landing-footer__brand" href="#dau-trang">
-            <Icon name="school" />
+            <img src={logo} alt="" width="36" height="36" />
             <span>Hệ thống quản lý trường học</span>
           </a>
           <p>Website quản lý dữ liệu nhà trường dành cho quản trị viên và giáo viên chủ nhiệm.</p>

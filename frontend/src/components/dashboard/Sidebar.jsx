@@ -1,6 +1,7 @@
 ﻿import { useState } from 'react'
-import { home, tasks, utilities } from '../../navigation.js'
+import { academicYears, classrooms, home, tasks, utilities } from '../../navigation.js'
 import Icon from '../shared/Icon.jsx'
+import logo from '../../assets/logo.png'
 
 function NavigationItem({ item, current, onNavigate }) {
   return (
@@ -12,14 +13,14 @@ function NavigationItem({ item, current, onNavigate }) {
   )
 }
 
-export default function Sidebar({ page, collapsed, onToggle, onClose, onNavigate }) {
+export default function Sidebar({ page, collapsed, canManageSchool, onToggle, onClose, onNavigate }) {
   const [open, setOpen] = useState(true)
   const toggleLabel = collapsed ? 'Mở rộng thanh điều hướng' : 'Thu gọn thanh điều hướng'
 
   return (
     <aside className="sidebar" id="sidebar">
       <div className="brand">
-        <span className="brand-icon"><Icon name="school" /></span>
+        <span className="brand-icon"><img src={logo} alt="" width="38" height="38" /></span>
         <span className="brand-label">Quản lý trường <small>Trung học phổ thông</small></span>
       </div>
       <nav aria-label="Điều hướng chính">
@@ -31,7 +32,7 @@ export default function Sidebar({ page, collapsed, onToggle, onClose, onNavigate
           <Icon name="chevron" className="chevron" />
         </button>
         <div className="task-links" id="task-links" hidden={!open}>
-          {tasks.map((task) => (
+          {tasks.filter((task) => canManageSchool || (task !== academicYears && task !== classrooms)).map((task) => (
             <NavigationItem key={task.href} item={task} current={page === task} onNavigate={onNavigate} />
           ))}
         </div>

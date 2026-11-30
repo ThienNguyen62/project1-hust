@@ -1,11 +1,11 @@
-import Dashboard from './Dashboard.jsx'
+import ProtectedDashboard from './components/dashboard/ProtectedDashboard.jsx'
 import LandingHeader from './components/landing/LandingHeader.jsx'
 import LandingHero from './components/landing/LandingHero.jsx'
 import LandingAbout from './components/landing/LandingAbout.jsx'
 import LandingFeatures from './components/landing/LandingFeatures.jsx'
 import LandingFooter from './components/landing/LandingFooter.jsx'
 import './components/landing/Landing.css'
-
+import LoginPage from './components/login/LoginPage.jsx'
 function App() {
     const { pathname } = window.location
 
@@ -24,16 +24,9 @@ function App() {
             )
 
         case '/login':
-            return (
-                <main>
-                    <h1>Đăng nhập</h1>
-                    <p>Biểu mẫu đăng nhập sẽ được xây dựng ở bước sau.</p>
-                    <a href="/">Về trang chủ</a>
-                </main>
-            )
-
+            return <LoginPage/>
         case '/dashboard':
-            return <Dashboard />
+            return <ProtectedDashboard />
 
         default:
             return (

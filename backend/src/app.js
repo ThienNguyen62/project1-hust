@@ -9,15 +9,24 @@ import { SemesterService } from './services/semester.service.js';
 import { ClassroomRepository } from './repositories/classroom.repository.js';
 import { ClassroomService } from './services/classroom.service.js';
 import { getPool } from './config/database.js';
+import { AccountRepository } from './repositories/account.repository.js';
+import { AuthService } from './services/auth.service.js';
+import { createAuthController } from './controllers/auth.controller.js';
+import { createAuthRouter } from './routes/auth.routes.js';
 
 dotenv.config({ path: new URL('../.env', import.meta.url), quiet: true });
 
 const clientOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
 const app = express();
 
-app.use(cors({ origin: clientOrigin }));
+const accounts = new AccountRepository(getPool);
+const auth = createAuthController(new AuthService(accounts), accounts, clientOrigin);
+
+app.use(cors({ origin: clientOrigin, credentials: true }));
 app.use(express.json());
 app.use('/api', healthRoutes);
+app.use('/api', createAuthRouter(auth));
+app.use('/api/academic-years', auth.requireSession, auth.requireAdmin);
 app.use('/api', academicYearRoutes);
 app.use('/api', recordRouter('/academic-years/:yearId/semesters', new SemesterService(new SemesterRepository(getPool))));
 app.use('/api', recordRouter('/academic-years/:yearId/classes', new ClassroomService(new ClassroomRepository(getPool))));

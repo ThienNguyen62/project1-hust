@@ -19,8 +19,9 @@
   font-weight: 700;
 }
 
-.landing-footer__brand svg {
+.landing-footer__brand img {
   flex: none;
+  object-fit: contain;
 }
 
 .landing-footer h2 {

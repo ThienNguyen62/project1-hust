@@ -13,11 +13,12 @@ function currentPage() {
   return pages.find((page) => page.href === window.location.hash) ?? home
 }
 
-function App() {
+function App({ user, onLogout, loggingOut, logoutError }) {
   const [page, setPage] = useState(currentPage)
   const [collapsed, setCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [headerPanel, setHeaderPanel] = useState(null)
+  const canManageSchool = user.role === 'ADMIN'
 
   useEffect(() => {
     function syncPage() {
@@ -44,7 +45,7 @@ function App() {
       {mobileOpen && (
         <button className="scrim" aria-label="Đóng menu" onClick={() => setMobileOpen(false)} />
       )}
-      <Sidebar page={page} collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)}
+      <Sidebar page={page} collapsed={collapsed} canManageSchool={canManageSchool} onToggle={() => setCollapsed(!collapsed)}
         onClose={() => setMobileOpen(false)} onNavigate={() => setMobileOpen(false)} />
       <div className="workspace">
         <header className="topbar">
@@ -66,13 +67,21 @@ function App() {
           <section id="header-panel" className="header-panel" hidden={!headerPanel}
             aria-labelledby="header-panel-title">
             <h2 id="header-panel-title">{headerPanel}</h2>
-            <p>Tính năng sẽ được bổ sung sau.</p>
+            {headerPanel === 'Hồ sơ cá nhân' ? (
+              <>
+                <p>{user.username} · {user.role}</p>
+                <button type="button" disabled={loggingOut} onClick={onLogout}>
+                  {loggingOut ? 'Đang đăng xuất…' : 'Đăng xuất'}
+                </button>
+                {logoutError && <p role="alert">{logoutError}</p>}
+              </>
+            ) : <p>Tính năng sẽ được bổ sung sau.</p>}
           </section>
         </header>
         <main className="content">
           {page === home && <HomePage />}
-          {page === academicYears && <AcademicYearsPage />}
-          {page === classrooms && <ClassroomsPage />}
+          {page === academicYears && (canManageSchool ? <AcademicYearsPage /> : <p>Bạn không có quyền truy cập chức năng này.</p>)}
+          {page === classrooms && (canManageSchool ? <ClassroomsPage /> : <p>Bạn không có quyền truy cập chức năng này.</p>)}
           {page !== home && page !== academicYears && page !== classrooms && <PlaceholderPage page={page} />}
         </main>
       </div>

@@ -12,6 +12,6 @@ React/Vite → lớp gọi Fetch → Express → handler HTTP → Service → Re
 ## Phạm vi hiện tại
 
 - MySQL là database đang kết nối. SQL Server từng được nhắc trong yêu cầu, nhưng repo chưa có driver hoặc Repository SQL Server.
-- MVP dự kiến Admin và GVCN. Schema có danh mục vai trò. API hiện chưa xác thực hoặc phân quyền.
+- MVP có Admin và GVCN. Đăng nhập và phiên dùng tài khoản MySQL. Các API năm học, học kỳ và lớp học yêu cầu Admin. Xem [Note 6](note6.md).
 - Học sinh, xếp lớp, GVCN, điểm danh và báo cáo mới có thiết kế hoặc bảng nền. Các màn hình chưa triển khai dùng phần giữ chỗ.
 - Khi thêm màn hình quản lý, kiểm tra khả năng dùng lại [SchoolRecords.jsx](../../frontend/src/components/SchoolRecords.jsx) cho danh sách, modal và tải lại sau CRUD. Đặt kiểm tra nghiệp vụ ở Service, truy vấn có tham số ở Repository và các ràng buộc dữ liệu ở schema.

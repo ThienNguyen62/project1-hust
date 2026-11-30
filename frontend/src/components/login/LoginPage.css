@@ -1,0 +1,158 @@
+.login-page {
+  --login-text: #0f172a;
+  --login-action: #0f766e;
+  --login-dark: #134e4a;
+
+  display: grid;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #fff;
+  color: var(--login-text);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+}
+
+.login-page__visual {
+  display: none;
+}
+
+.login-page__panel {
+  display: grid;
+  place-items: center;
+  position: relative;
+  padding: 32px 24px;
+}
+
+.login-page__heading {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.login-page__logo {
+  display: block;
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  margin: 0 auto 20px;
+}
+
+.login-page__form {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-page__form h1 {
+  margin-bottom: 8px;
+  color: var(--login-dark);
+  font-size: clamp(28px, 4vw, 36px);
+  line-height: 1.2;
+}
+
+.login-page__field {
+  display: grid;
+  gap: 8px;
+}
+
+.login-page__field label {
+  font-weight: 600;
+}
+
+.login-page__field input,
+.login-page__form button {
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.login-page__field input {
+  width: 100%;
+  border: 1px solid #94a3b8;
+  color: inherit;
+  background: #fff;
+}
+
+.login-page__field input::placeholder {
+  color: #64748b;
+}
+
+.login-page__form button {
+  border: 0;
+  background: var(--login-action);
+  color: #fff;
+  font-weight: 700;
+}
+
+.login-page__form button:hover:not(:disabled) {
+  background: var(--login-dark);
+}
+
+.login-page__form button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.login-page__form [role='status']:empty {
+  display: none;
+}
+
+.login-page__form :focus-visible {
+  outline: 2px solid var(--login-action);
+  outline-offset: 3px;
+}
+
+@media (min-width: 800px) {
+  .login-page {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .login-page__visual {
+    display: block;
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 60%;
+    clip-path: polygon(0 0, 100% 0, 73% 100%, 0 100%);
+    background: var(--login-dark);
+    overflow: hidden;
+  }
+
+  .login-page__visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(145deg, rgb(9 49 46 / 18%), rgb(9 49 46 / 44%)),
+      url('../../assets/login.jpg') center / cover no-repeat;
+  }
+
+  .login-page__panel {
+    grid-column: 2;
+    padding-inline-start: clamp(80px, 11vw, 190px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .login-page__visual::before {
+    animation: login-photo-in 850ms ease-out both;
+  }
+
+  .login-page__form {
+    animation: login-form-in 420ms ease-out both;
+  }
+
+  .login-page__form button {
+    transition: background-color 180ms ease;
+  }
+}
+
+@keyframes login-photo-in {
+  from { opacity: 0; transform: scale(1.035); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes login-form-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -2,6 +2,8 @@
 
 ## Bối cảnh
 
+- Làm theo [quy tắc cổng local](rule.md) khi chạy hoặc sửa cấu hình khởi động Project I.
+
 - Khi làm một chức năng đã có, tra mục lục `documentation/note/README.md` trước. Đối chiếu các file liên quan trực tiếp và cập nhật note khi hành vi thay đổi.
 
 - Project I xây dựng website quản lý trường THPT. MVP có hai tác nhân là Admin và GVCN.

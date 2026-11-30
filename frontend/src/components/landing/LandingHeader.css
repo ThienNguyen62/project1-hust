@@ -42,9 +42,9 @@
   font-weight: 700;
 }
 
-.landing-header__brand svg {
+.landing-header__brand img {
   flex: none;
-  color: var(--landing-header-action);
+  object-fit: contain;
 }
 
 .landing-header__nav {
