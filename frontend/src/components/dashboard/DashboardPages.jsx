@@ -1,5 +1,5 @@
-﻿import Icon from './Icon.jsx'
-import { home } from '../navigation.js'
+﻿import Icon from '../shared/Icon.jsx'
+import { home } from '../../navigation.js'
 
 const sections = [
   { label: 'Số liệu tổng quan', icon: 'chart', empty: 'Chưa có số liệu', tone: 'violet' },

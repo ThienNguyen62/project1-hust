@@ -1,6 +1,6 @@
 ﻿import { useState } from 'react'
-import { home, tasks, utilities } from '../navigation.js'
-import Icon from './Icon.jsx'
+import { home, tasks, utilities } from '../../navigation.js'
+import Icon from '../shared/Icon.jsx'
 
 function NavigationItem({ item, current, onNavigate }) {
   return (

@@ -1,0 +1,41 @@
+.landing-about {
+  padding-block: clamp(40px, 7vw, 80px);
+  background: #fff;
+  color: #0f172a;
+}
+
+.landing-about__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 32px);
+}
+
+.landing-about__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.landing-about__content h2 {
+  color: #134e4a;
+  font-size: clamp(26px, 4vw, 36px);
+  line-height: 1.2;
+}
+
+.landing-about__content p {
+  max-width: 60ch;
+  margin-top: 12px;
+}
+
+@media (min-width: 760px) {
+  .landing-about__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { deleteAcademicYear, listAcademicYears, saveAcademicYear } from '../api/academic-years.js'
+import { deleteAcademicYear, listAcademicYears, saveAcademicYear } from '../../api/academic-years.js'
 import './AcademicYearsPage.css'
 import Semesters from './Semesters.jsx'
 

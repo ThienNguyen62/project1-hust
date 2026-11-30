@@ -1,0 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
+
+.landing {
+  --landing-ink: #0f172a;
+  --landing-dark: #134e4a;
+  --landing-action: #0f766e;
+  --landing-tint: #f0fdfa;
+  --landing-width: 1200px;
+
+  color: var(--landing-ink);
+  background: #fff;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+}

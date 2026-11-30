@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { requestSchoolRecords } from '../api/school-records.js'
+import { requestSchoolRecords } from '../../api/school-records.js'
 
 export default function SchoolRecords({
   path, label, fields, toPayload, filter = () => true,

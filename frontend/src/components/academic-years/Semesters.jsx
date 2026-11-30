@@ -1,8 +1,10 @@
-import SchoolRecords from './SchoolRecords.jsx'
+import SchoolRecords from '../shared/SchoolRecords.jsx'
 
 const fields = [
-  { name: 'number', label: 'Học kỳ', options: [{ value: 1, text: 'I' }, { value: 2, text: 'II' }],
-    display: (value) => value === 1 ? 'I' : 'II' },
+  {
+    name: 'number', label: 'Học kỳ', options: [{ value: 1, text: 'I' }, { value: 2, text: 'II' }],
+    display: (value) => value === 1 ? 'I' : 'II'
+  },
   { name: 'startDate', label: 'Bắt đầu', type: 'date' },
   { name: 'endDate', label: 'Kết thúc', type: 'date' },
 ]

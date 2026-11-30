@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { listAcademicYears } from '../api/academic-years.js'
-import SchoolRecords from './SchoolRecords.jsx'
-import Icon from './Icon.jsx'
+import { listAcademicYears } from '../../api/academic-years.js'
+import SchoolRecords from '../shared/SchoolRecords.jsx'
+import Icon from '../shared/Icon.jsx'
 import './ClassroomsPage.css'
 
 const grades = [10, 11, 12]
