@@ -213,4 +213,3 @@ Theo [đề cương](documentation/requirements.md), các phần tiếp theo g�
 
 Khi đóng góp, đọc [AGENTS.md](AGENTS.md), cập nhật API và giao diện theo kiến trúc hiện có, thêm migration khi thay đổi schema đã triển khai và kiểm tra lại luồng trên web. Các màn hình quản lý danh sách dùng đủ CRUD theo quyền nghiệp vụ, với hộp thoại cho thao tác thêm và sửa.
 
-**Sinh viên thực hiện** Nguyễn Đức Thiện. **Giảng viên hướng dẫn** Đỗ Tuấn Anh. Thông tin lấy từ [đề cương dự án](documentation/requirements.md).
