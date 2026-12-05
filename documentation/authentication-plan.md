@@ -1,3 +1,5 @@
+> Tài liệu kế hoạch ban đầu. Xem [ghi chú xác thực](note/note6.md) để tra luồng hiện tại dùng MySQL.
+
 Kế hoạch học và xây dựng chức năng đăng nhập
 1. Bối cảnh và mục tiêu
 Dự án quản lý trường học, hiện hướng đến hai vai trò: Admin và Giáo viên. Admin quản lý toàn hệ thống; Giáo viên nhập và tra cứu thông tin trong phạm vi được cấp quyền.

@@ -4,7 +4,7 @@
 
 ## Theo luồng
 
-1. [AcademicYearsPage.jsx](../../frontend/src/components/AcademicYearsPage.jsx) sinh mã từ năm bắt đầu, mở modal thêm/sửa/xóa, tính trạng thái theo ngày Việt Nam và lọc danh sách.
+1. [AcademicYearsPage.jsx](../../frontend/src/components/academic-years/AcademicYearsPage.jsx) sinh mã từ năm bắt đầu, mở modal thêm/sửa/xóa, tính trạng thái theo ngày Việt Nam và lọc danh sách.
 2. [academic-years.js](../../frontend/src/api/academic-years.js) gọi `GET/POST /api/academic-years` hoặc `PUT/DELETE /api/academic-years/:id`.
 3. [Route](../../backend/src/routes/academic-year.routes.js) → [Controller](../../backend/src/controllers/academic-year.controller.js) → [Service](../../backend/src/services/academic-year.service.js) → [Repository](../../backend/src/repositories/academic-year.repository.js).
 4. Repository thao tác bảng `NAM_HOC`, đọc số học kỳ từ `HOC_KY` và trả `id, code, startDate, endDate, note, semesterCount`. Ngày qua API ở dạng `YYYY-MM-DD`.

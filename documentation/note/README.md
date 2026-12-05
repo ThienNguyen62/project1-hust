@@ -11,6 +11,6 @@ Mở note theo chức năng, sau đó chỉ đối chiếu các file nằm trên
 | Chạy app, MySQL, migration, seed, lỗi 404/500 | [Note 5 · Vận hành và dữ liệu mẫu](note5.md) |
 | F1.1, F1.2, đăng nhập, phiên và đăng xuất | [Note 6 · Xác thực](note6.md) |
 
-Khi bổ sung nghiệp vụ, tạo `note6.md`, `note7.md` theo thứ tự và cập nhật mục lục. Mỗi note ghi điểm vào, luồng xử lý, hợp đồng API, bảng liên quan, quy tắc, ca kiểm tra và phần còn thiếu. Khi đổi hành vi hoặc tên file, cập nhật note tương ứng.
+Khi bổ sung nghiệp vụ, tạo note theo số tiếp theo và cập nhật mục lục. Mỗi note ghi điểm vào, luồng xử lý, hợp đồng API, bảng liên quan, quy tắc, ca kiểm tra và phần còn thiếu. Khi đổi hành vi hoặc tên file, cập nhật note tương ứng.
 
-Tài liệu gốc gồm [đề cương](../requirements.md), [thiết kế cơ sở dữ liệu](../database.md) và [README dự án](../../README.md). Các note này được đối chiếu với mã nguồn hiện tại, chưa thay thế tài liệu cài đặt.
+Xem [tiến độ hiện tại](../status.md) khi bắt đầu phiên mới. Tài liệu gốc gồm [đề cương](../requirements.md), [thiết kế cơ sở dữ liệu](../database.md) và [README dự án](../../README.md). Các note này được đối chiếu với mã nguồn hiện tại, chưa thay thế tài liệu cài đặt.

@@ -4,7 +4,7 @@
 
 ## Theo luồng
 
-- [Semesters.jsx](../../frontend/src/components/Semesters.jsx) khai báo các trường số học kỳ, bắt đầu và kết thúc. [SchoolRecords.jsx](../../frontend/src/components/SchoolRecords.jsx) xử lý modal, danh sách và tải lại sau CRUD.
+- [Semesters.jsx](../../frontend/src/components/academic-years/Semesters.jsx) khai báo các trường số học kỳ, bắt đầu và kết thúc. [SchoolRecords.jsx](../../frontend/src/components/shared/SchoolRecords.jsx) xử lý modal, danh sách và tải lại sau CRUD.
 - [school-records.js](../../frontend/src/api/school-records.js) gọi `GET/POST /api/academic-years/:yearId/semesters` và `PUT/DELETE` cùng đường dẫn có thêm `/:id`.
 - [Router](../../backend/src/routes/school-record.routes.js) → [SemesterService](../../backend/src/services/semester.service.js) → [SemesterRepository](../../backend/src/repositories/semester.repository.js) → `NAM_HOC`, `HOC_KY`.
 - Payload gồm `number` là số 1 hoặc 2 và `startDate, endDate` ở dạng `YYYY-MM-DD`. Danh sách trả thêm `id`, sắp theo số học kỳ. Khi đóng hộp thoại học kỳ, danh sách năm học tải lại số học kỳ.

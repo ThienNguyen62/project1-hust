@@ -1,4 +1,6 @@
-﻿# Chạy và kiểm tra frontend
+> Hướng dẫn hiện hành nằm trong [README](../README.md#khởi-chạy) và [quy tắc cổng local](../rule.md). Các bước bên dưới được giữ để tham khảo giai đoạn thiết lập ban đầu.
+
+# Chạy và kiểm tra frontend
 
 Phần đầu hướng dẫn frontend; phần Backend bên dưới hướng dẫn kiểm tra API riêng, chưa cần SQL Server.
 

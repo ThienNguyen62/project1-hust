@@ -2,7 +2,7 @@
 
 ## Chạy và kiểm tra
 
-- Từ root chạy `.\start.ps1`. Launcher kiểm tra MySQL, API năm học, route học kỳ/lớp và frontend trước khi mở web. Nếu cổng mặc định có tiến trình cũ hoặc không tương thích, launcher chọn cặp cổng trống và in URL mới. Có thể chỉ định `-BackendPort 3001 -FrontendPort 5174`. `-NoBrowser` giữ trình duyệt đóng và `-Seed` nạp seed sau khi các bước kiểm tra đã đạt.
+- Xem [cách chạy trong README](../../README.md#khởi-chạy) và [quy tắc cổng local](../../rule.md). Launcher dùng cổng cố định 5173 và 3000, kiểm tra kết nối MySQL, xác thực, CORS và cấu hình API của frontend. Khi cổng trả phản hồi sai, kiểm tra tiến trình đang giữ cổng.
 - Chạy thủ công trong hai terminal: ở `backend` chạy `npm.cmd start`; ở `frontend` chạy `npm.cmd run dev -- --port 5173 --strictPort`. Mặc định backend dùng 3000 và CORS cho `http://localhost:5173`.
 - Backend chạy bằng `npm.cmd start` cần khởi động lại sau khi sửa server. Nếu API lớp hoặc học kỳ trả `404 Route not found` nhưng route đã có trong [app.js](../../backend/src/app.js), kiểm tra tiến trình cũ trước.
 - Dùng `npm.cmd run db:check` trong backend để kiểm tra kết nối MySQL. Dùng `GET /api/academic-years` để kiểm tra dữ liệu mà màn hình năm học và lớp học phụ thuộc. Frontend có `npm.cmd run lint` và `npm.cmd run build`.

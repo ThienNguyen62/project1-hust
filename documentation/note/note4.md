@@ -4,8 +4,8 @@
 
 ## Theo luồng
 
-1. [ClassroomsPage.jsx](../../frontend/src/components/ClassroomsPage.jsx) lấy danh sách năm học rồi chọn năm đầu tiên API trả về. Trang hiển thị thống kê theo năm, tìm mã/tên không phân biệt hoa thường và lọc khối 10–12 trên dữ liệu đã tải.
-2. [SchoolRecords.jsx](../../frontend/src/components/SchoolRecords.jsx) hiển thị bảng, phân trang 4 lớp/trang và modal CRUD. [ClassroomsPage.css](../../frontend/src/components/ClassroomsPage.css) định dạng riêng màn hình lớp. Năm học trong modal lấy từ bộ lọc; thao tác sửa giữ năm học gốc.
+1. [ClassroomsPage.jsx](../../frontend/src/components/classrooms/ClassroomsPage.jsx) lấy danh sách năm học rồi chọn năm đầu tiên API trả về. Trang hiển thị thống kê theo năm, tìm mã/tên không phân biệt hoa thường và lọc khối 10–12 trên dữ liệu đã tải.
+2. [SchoolRecords.jsx](../../frontend/src/components/shared/SchoolRecords.jsx) hiển thị bảng, phân trang 4 lớp/trang và modal CRUD. [ClassroomsPage.css](../../frontend/src/components/classrooms/ClassroomsPage.css) định dạng riêng màn hình lớp. Năm học trong modal lấy từ bộ lọc; thao tác sửa giữ năm học gốc.
 3. [school-records.js](../../frontend/src/api/school-records.js) gọi `GET/POST /api/academic-years/:yearId/classes` hoặc `PUT/DELETE` cùng đường dẫn có thêm `/:id`. Payload ghi gồm `code, name, grade`, trong đó `grade` là số. Danh sách trả thêm `id`.
 4. [Router](../../backend/src/routes/school-record.routes.js) → [ClassroomService](../../backend/src/services/classroom.service.js) → [ClassroomRepository](../../backend/src/repositories/classroom.repository.js) → `LOP_HOC`.
 

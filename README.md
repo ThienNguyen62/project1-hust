@@ -41,7 +41,7 @@ flowchart LR
     Repository -->|"mysql2 connection pool"| DB[("MySQL")]
 ```
 
-Frontend điều hướng theo URL hash. Lớp gọi API nằm riêng với component hiển thị. Backend kiểm tra dữ liệu đầu vào trước khi lưu, dùng truy vấn có tham số và dùng giao dịch cho thao tác ghi năm học cùng học kỳ.
+Frontend chọn trang theo pathname và điều hướng trong Dashboard theo URL hash. Lớp gọi API nằm riêng với component hiển thị. Backend kiểm tra dữ liệu đầu vào trước khi lưu, dùng truy vấn có tham số và dùng giao dịch cho thao tác ghi năm học cùng học kỳ.
 
 ## Cấu trúc repository
 
@@ -70,7 +70,8 @@ Frontend điều hướng theo URL hash. Lớp gọi API nằm riêng với comp
 │   ├── migrations/
 │   └── seed.sql
 ├── documentation/
-├── AGENTS.md
+├── .agents/
+│   └── AGENTS.md
 └── start.ps1
 ```
 
@@ -153,11 +154,11 @@ Set-Location frontend
 npm.cmd run dev -- --port 5173 --strictPort
 ```
 
-`npm.cmd run dev` trong backend bật Node watch mode. Frontend có thể build bằng `npm.cmd run build` và xem bản build cục bộ bằng `npm.cmd run preview`. Tại cổng preview `4173`, đặt `CLIENT_ORIGIN=http://localhost:4173` trước khi khởi động lại backend. Repository chưa có quy trình triển khai production, và API hiện chưa có xác thực.
+`npm.cmd run dev` ở backend bật Node watch mode. Frontend có thể tạo bản build bằng `npm.cmd run build`. Khi chạy Project I theo [quy tắc cổng local](rule.md), dùng frontend 5173 và backend 3000.
 
 ## API
 
-Địa chỉ mặc định là `http://localhost:3000`.
+API chạy tại `http://localhost:3000`. Các route dưới `/api/academic-years` yêu cầu phiên Admin. Xem [luồng xác thực](documentation/note/note6.md).
 
 | Phương thức | Đường dẫn | Kết quả thành công |
 | --- | --- | --- |
@@ -189,14 +190,13 @@ Khi sửa, gửi `code`, `startDate`, `endDate` và `note` nếu cần giữ ho�
 | `frontend` | `npm.cmd run lint` | Kiểm tra mã nguồn bằng Oxlint |
 | `frontend` | `npm.cmd run build` | Tạo bản build trong `frontend/dist/` |
 
-Khi hệ thống đang chạy, có thể kiểm tra hai API đọc từ PowerShell:
+Khi hệ thống đang chạy, kiểm tra health từ PowerShell:
 
 ```powershell
 Invoke-RestMethod http://localhost:3000/api/health
-Invoke-RestMethod http://localhost:3000/api/academic-years
 ```
 
-Kiểm thử thủ công trên trang **Quản lý năm học**:
+Đăng nhập Admin và kiểm thử thủ công trên trang **Quản lý năm học**:
 
 1. Tạo năm học bằng mã chưa tồn tại và bật tạo học kỳ. Sau khi tải lại trang, xác nhận ghi chú và số học kỳ vẫn đúng.
 2. Thử mã trùng và ngày kết thúc bằng hoặc trước ngày bắt đầu. Giao diện phải báo lỗi và giữ dữ liệu đã nhập.
@@ -207,9 +207,7 @@ Repository hiện chưa có script `npm test`.
 
 ## Lộ trình và đóng góp
 
-Phạm vi MVP xác định hai vai trò **Admin** và **GVCN (giáo viên chủ nhiệm)**. Hiện đã có dữ liệu danh mục vai trò trong schema. Chức năng đăng nhập và kiểm tra quyền chưa được triển khai.
+MVP có hai vai trò Admin và GVCN. Xem [tiến độ hiện tại](documentation/status.md) để biết chức năng đã có, kết quả kiểm tra và bước tiếp theo.
 
-Theo [đề cương](documentation/requirements.md), các phần tiếp theo gồm đặt năm học hiện hành, quản lý học kỳ và lớp, hồ sơ và xếp lớp học sinh, phân công chủ nhiệm, điểm danh, thống kê chuyên cần và nhật ký thao tác. Schema đã có bảng nền cho các nghiệp vụ này.
-
-Khi đóng góp, đọc [AGENTS.md](AGENTS.md), cập nhật API và giao diện theo kiến trúc hiện có, thêm migration khi thay đổi schema đã triển khai và kiểm tra lại luồng trên web. Các màn hình quản lý danh sách dùng đủ CRUD theo quyền nghiệp vụ, với hộp thoại cho thao tác thêm và sửa.
+Khi bắt đầu phiên làm việc hoặc đóng góp, mở [hướng dẫn AI trong .agents/AGENTS.md](.agents/AGENTS.md). File này dẫn tới tiến độ, ghi chú chức năng và quy tắc làm việc của dự án.
 

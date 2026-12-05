@@ -431,4 +431,5 @@ FodyWeavers.xsd
 .env
 .env.*
 !.env.example
-/.agents/
+/.agents/*
+!/.agents/AGENTS.md
