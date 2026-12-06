@@ -1,0 +1,55 @@
+import { isValidDate } from './academic-year.service.js';
+import { recordError } from './record-error.js';
+
+const genders = ['Nam', 'Nữ', 'Khác'];
+const schoolDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' });
+
+export class StudentService {
+  constructor(repository) {
+    this.repository = repository;
+  }
+
+  list() {
+    return this.repository.list();
+  }
+
+  async save(input, id) {
+    const { birthDate, gender, address } = input ?? {};
+    const code = typeof input?.code === 'string' ? input.code.trim() : '';
+    const name = typeof input?.name === 'string' ? input.name.trim() : '';
+    const cleanAddress = typeof address === 'string' ? address.trim() : '';
+
+    if (!code || [...code].length > 20 || !name || [...name].length > 100) {
+      throw recordError(400, 'Nhập mã học sinh tối đa 20 ký tự và họ tên tối đa 100 ký tự.');
+    }
+    if (!isValidDate(birthDate) || birthDate > schoolDate.format(new Date())) {
+      throw recordError(400, 'Nhập ngày sinh hợp lệ và không sau ngày hiện tại.');
+    }
+    if (!genders.includes(gender)) {
+      throw recordError(400, 'Chọn giới tính Nam, Nữ hoặc Khác.');
+    }
+    if ((address != null && typeof address !== 'string') || [...cleanAddress].length > 250) {
+      throw recordError(400, 'Nhập địa chỉ tối đa 250 ký tự.');
+    }
+
+    try {
+      const student = await this.repository.save({ code, name, birthDate, gender, address: cleanAddress || null }, id);
+      if (!student) throw recordError(404, 'Không tìm thấy học sinh.');
+      return student;
+    } catch (error) {
+      if (error.code === 'ER_DUP_ENTRY') throw recordError(409, 'Mã học sinh đã tồn tại.');
+      throw error;
+    }
+  }
+
+  async remove(id) {
+    try {
+      if (!await this.repository.remove(id)) throw recordError(404, 'Không tìm thấy học sinh.');
+    } catch (error) {
+      if (['ER_ROW_IS_REFERENCED', 'ER_ROW_IS_REFERENCED_2'].includes(error.code)) {
+        throw recordError(409, 'Không thể xóa học sinh đã có dữ liệu xếp lớp.');
+      }
+      throw error;
+    }
+  }
+}

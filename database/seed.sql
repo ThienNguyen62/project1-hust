@@ -129,4 +129,13 @@ VALUES
 ON DUPLICATE KEY UPDATE TaiKhoanID = TAI_KHOAN.TaiKhoanID;
 
 -- seed:statement
+-- Hồ sơ hư cấu để thử tìm kiếm và hiển thị địa chỉ tùy chọn.
+INSERT INTO HOC_SINH (MaHocSinh, HoTen, NgaySinh, GioiTinh, DiaChi)
+VALUES
+    ('HS-MAU-01', 'Nguyễn Minh An', '2010-03-12', 'Nam', NULL),
+    ('HS-MAU-02', 'Trần Khánh Linh', '2010-08-21', 'Nữ', 'Địa chỉ mẫu'),
+    ('HS-MAU-03', 'Lê Hoàng Minh', '2009-11-05', 'Khác', NULL)
+ON DUPLICATE KEY UPDATE HocSinhID = HOC_SINH.HocSinhID;
+
+-- seed:statement
 COMMIT;

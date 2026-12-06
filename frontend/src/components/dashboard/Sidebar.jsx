@@ -1,7 +1,9 @@
 ﻿import { useState } from 'react'
-import { academicYears, classrooms, home, tasks, utilities } from '../../navigation.js'
+import { academicYears, classrooms, home, students, tasks, utilities } from '../../navigation.js'
 import Icon from '../shared/Icon.jsx'
 import logo from '../../assets/logo.png'
+
+const adminTasks = new Set([academicYears, classrooms, students])
 
 function NavigationItem({ item, current, onNavigate }) {
   return (
@@ -32,7 +34,7 @@ export default function Sidebar({ page, collapsed, canManageSchool, onToggle, on
           <Icon name="chevron" className="chevron" />
         </button>
         <div className="task-links" id="task-links" hidden={!open}>
-          {tasks.filter((task) => canManageSchool || (task !== academicYears && task !== classrooms)).map((task) => (
+          {tasks.filter((task) => canManageSchool || !adminTasks.has(task)).map((task) => (
             <NavigationItem key={task.href} item={task} current={page === task} onNavigate={onNavigate} />
           ))}
         </div>

@@ -8,6 +8,8 @@ import { SemesterRepository } from './repositories/semester.repository.js';
 import { SemesterService } from './services/semester.service.js';
 import { ClassroomRepository } from './repositories/classroom.repository.js';
 import { ClassroomService } from './services/classroom.service.js';
+import { StudentRepository } from './repositories/student.repository.js';
+import { StudentService } from './services/student.service.js';
 import { getPool } from './config/database.js';
 import { AccountRepository } from './repositories/account.repository.js';
 import { AuthService } from './services/auth.service.js';
@@ -30,6 +32,8 @@ app.use('/api/academic-years', auth.requireSession, auth.requireAdmin);
 app.use('/api', academicYearRoutes);
 app.use('/api', recordRouter('/academic-years/:yearId/semesters', new SemesterService(new SemesterRepository(getPool))));
 app.use('/api', recordRouter('/academic-years/:yearId/classes', new ClassroomService(new ClassroomRepository(getPool))));
+app.use('/api/students', auth.requireSession, auth.requireAdmin);
+app.use('/api', recordRouter('/students', new StudentService(new StudentRepository(getPool))));
 
 app.use((req, res) => {
   res.status(404).json({ status: 'error', message: 'Route not found' });

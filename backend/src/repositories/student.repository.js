@@ -1,0 +1,37 @@
+export class StudentRepository {
+  constructor(getPool) {
+    this.getPool = getPool;
+  }
+
+  async list() {
+    const [rows] = await this.getPool().execute(
+      `SELECT HocSinhID AS id, MaHocSinh AS code, HoTen AS name,
+              DATE_FORMAT(NgaySinh, '%Y-%m-%d') AS birthDate,
+              GioiTinh AS gender, DiaChi AS address
+       FROM HOC_SINH ORDER BY MaHocSinh`,
+    );
+    return rows;
+  }
+
+  async save(student, id) {
+    const { code, name, birthDate, gender, address } = student;
+    const fields = [code, name, birthDate, gender, address];
+    if (id !== undefined) {
+      const [result] = await this.getPool().execute(
+        'UPDATE HOC_SINH SET MaHocSinh = ?, HoTen = ?, NgaySinh = ?, GioiTinh = ?, DiaChi = ? WHERE HocSinhID = ?',
+        [...fields, id],
+      );
+      return result.affectedRows ? { id, ...student } : null;
+    }
+    const [result] = await this.getPool().execute(
+      'INSERT INTO HOC_SINH (MaHocSinh, HoTen, NgaySinh, GioiTinh, DiaChi) VALUES (?, ?, ?, ?, ?)',
+      fields,
+    );
+    return { id: result.insertId, ...student };
+  }
+
+  async remove(id) {
+    const [result] = await this.getPool().execute('DELETE FROM HOC_SINH WHERE HocSinhID = ?', [id]);
+    return result.affectedRows > 0;
+  }
+}

@@ -116,13 +116,15 @@ export default function SchoolRecords({
             <fieldset disabled={saving}>
               {action.mode === 'delete' ? <p>Bạn xác nhận xóa {label} {action.row.code ?? action.row.number}?</p> : (
                 <div className="academic-years-fields">
-                  {fields.map(({ name, label: fieldLabel, options, display: _display, ...input }) => (
+                  {fields.map(({ name, label: fieldLabel, options, display: _display, required = true, ...input }) => (
                     <label key={name}>{fieldLabel}
                       {options ? (
-                        <select name={name} defaultValue={action.row?.[name] ?? options[0].value}>
+                        <select name={name} required={required} defaultValue={
+                          options.some(({ value }) => value === action.row?.[name]) ? action.row[name] : options[0].value
+                        }>
                           {options.map(({ value, text }) => <option key={value} value={value}>{text}</option>)}
                         </select>
-                      ) : <input {...input} name={name} defaultValue={action.row?.[name] ?? ''} required />}
+                      ) : <input {...input} name={name} defaultValue={action.row?.[name] ?? ''} required={required} />}
                     </label>
                   ))}
                   {formContext}
