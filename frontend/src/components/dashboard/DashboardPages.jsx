@@ -1,35 +1,15 @@
 ﻿import Icon from '../shared/Icon.jsx'
-import { home } from '../../navigation.js'
+import { home, homeroom } from '../../navigation.js'
+import AdminOverview from './AdminOverview.jsx'
 
-const sections = [
-  { label: 'Số liệu tổng quan', icon: 'chart', empty: 'Chưa có số liệu', tone: 'violet' },
-  { label: 'Hoạt động gần đây', icon: 'clock', empty: 'Chưa có hoạt động', tone: 'teal' },
-  { label: 'Thông báo', icon: 'bell', empty: 'Chưa có thông báo', tone: 'amber' },
-]
-
-export function HomePage() {
+export function HomePage({ role }) {
+  if (role === 'ADMIN') return <AdminOverview />
   return (
-    <>
-      <section className="welcome">
-        <div className="welcome-copy">
-          <h1>Chào mừng đến với<br className="welcome-break" /> trang quản lý trường THPT</h1>
-          <p>Mỗi ngày là một cơ hội để xây dựng môi trường học tập tốt hơn.</p>
-        </div>
-        <div className="welcome-art" aria-hidden="true"><Icon name="school" /></div>
-      </section>
-      <section className="overview" aria-labelledby="overview-heading">
-        <h2 id="overview-heading">Tổng quan</h2>
-        <div className="overview-grid">
-          {sections.map(({ label, icon, empty, tone }) => (
-            <section className="overview-card" key={label}>
-              <span className={`card-icon ${tone}`}><Icon name={icon} /></span>
-              <h3>{label}</h3>
-              <p>{empty}</p>
-            </section>
-          ))}
-        </div>
-      </section>
-    </>
+    <section className="placeholder">
+      <span className="card-icon teal"><Icon name="school" /></span>
+      <h1>Trang chủ giáo viên</h1>
+      <a className="return-link" href={homeroom.href}>Xem lớp tôi phụ trách</a>
+    </section>
   )
 }
 

@@ -3,8 +3,8 @@ export class ClassroomRepository {
     this.getPool = getPool;
   }
 
-  async list(yearId, date) {
-    const [rows] = await this.getPool().execute(
+  async list(yearId, date, connection = this.getPool()) {
+    const [rows] = await connection.execute(
       `WITH selected_year AS (
          SELECT NamHocID, GREATEST(TuNgay, LEAST(DenNgay, CAST(? AS DATE))) AS effectiveDate
          FROM NAM_HOC WHERE NamHocID = ?

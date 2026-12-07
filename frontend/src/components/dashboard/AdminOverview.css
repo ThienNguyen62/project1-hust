@@ -1,0 +1,153 @@
+.admin-overview {
+  --ink: #172744;
+  --muted: #55647a;
+  --line: #dbe4ef;
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  color: var(--ink);
+}
+.admin-overview-hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: clamp(20px, 4vw, 34px);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 89% 120%, #62a8eb45 0 28%, transparent 29%),
+    linear-gradient(112deg, #16335d, #24519a 66%, #2579a4);
+  color: white;
+}
+.admin-overview-hero h1 {
+  margin: 8px 0 10px;
+  font-size: clamp(1.65rem, 4vw, 2.55rem);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+.admin-overview-hero p { display: flex; gap: 8px; align-items: center; margin: 0; color: #dfecff; }
+.admin-overview-hero p svg { width: 17px; height: 17px; }
+.admin-overview-hero span { display: inline-block; padding: 4px 10px; border: 1px solid #a9ccff75; border-radius: 20px; }
+.admin-overview-hero button {
+  padding: 8px 14px;
+  border: 1px solid #bcd7f4;
+  border-radius: 9px;
+  background: #fff1;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+.admin-overview-hero button:disabled { opacity: .65; cursor: progress; }
+.admin-overview-stats, .admin-overview-rates, .admin-overview-work, .admin-overview-grades {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.admin-overview-stats, .admin-overview-grades { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.admin-overview-rates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.admin-overview-work { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; }
+.admin-overview :is(.blue, .teal, .amber, .brick) { --accent: #2451a1; --tint: #e9f1ff; }
+.admin-overview .teal { --accent: #117c70; --tint: #e1f5ef; }
+.admin-overview .amber { --accent: #875313; --tint: #fff1d7; }
+.admin-overview .brick { --accent: #a64736; --tint: #ffede8; }
+.admin-overview-stat, .admin-overview-rate, .admin-overview-panel {
+  min-width: 0;
+  padding: 16px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 4px 12px #152d4b08;
+}
+.admin-overview-stat, .admin-overview-rate { display: flex; gap: 14px; align-items: center; }
+.admin-overview-stat { color: inherit; text-decoration: none; }
+.admin-overview-stat:hover { border-color: var(--accent); }
+.admin-overview-stat div { display: grid; }
+.admin-overview-stat strong { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; margin: 4px 0; }
+.admin-overview-stat small, .admin-overview-rate p, .admin-overview-panel header span,
+.admin-overview-grades span, .admin-overview-empty { color: var(--muted); }
+.admin-overview-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  color: var(--accent);
+  background: var(--tint);
+}
+.admin-overview-icon svg { width: 21px; height: 21px; }
+.admin-overview-ring {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--ink);
+  background: radial-gradient(circle, white 58%, transparent 60%),
+    conic-gradient(var(--accent) var(--progress), var(--tint) 0);
+}
+.admin-overview-ring strong { font-size: .94rem; }
+.admin-overview h2 { font-size: 1.05rem; margin: 0; }
+.admin-overview-rate p { margin: 5px 0 0; }
+.admin-overview-panel > header { display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; align-items: baseline; }
+.admin-overview-panel a { color: #2451a1; }
+.admin-overview-chart { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 14px 0 10px; }
+.admin-overview-chart button {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  min-width: 0;
+  color: var(--muted);
+  padding: 5px 0;
+  font-size: .75rem;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+}
+.admin-overview-chart button[aria-pressed="true"] { background: #eef4ff; color: var(--ink); font-weight: 700; }
+.admin-overview-bar {
+  display: flex;
+  flex-direction: column-reverse;
+  width: clamp(12px, 4vw, 28px);
+  height: 112px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #f1f5f9;
+}
+.admin-overview .present { background: #198d7c; }
+.admin-overview .excused { background: #ecae51; }
+.admin-overview .unexcused { background: #cb6374; }
+.admin-overview-legend { display: flex; flex-wrap: wrap; gap: 8px 12px; padding: 0; margin: 0; list-style: none; }
+.admin-overview-legend li { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; color: var(--muted); font-size: .82rem; }
+.admin-overview-legend i { width: 8px; height: 8px; border-radius: 50%; }
+.admin-overview-tasks header { margin-bottom: 7px; }
+.admin-overview-tasks details + details { border-top: 1px solid var(--line); }
+.admin-overview-tasks summary {
+  list-style: none;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  cursor: pointer;
+}
+.admin-overview-tasks summary::-webkit-details-marker { display: none; }
+.admin-overview-tasks summary > svg { width: 15px; height: 15px; }
+.admin-overview-tasks details[open] summary > svg { transform: rotate(180deg); }
+.admin-overview-tasks summary strong { color: var(--accent); padding: 2px 6px; background: var(--tint); border-radius: 6px; }
+.admin-overview-tasks .admin-overview-icon { width: 32px; height: 32px; }
+.admin-overview-task-body { padding: 0 0 10px 12px; font-size: .9rem; }
+.admin-overview-task-body ul { max-height: 160px; overflow-y: auto; margin: 3px 0 5px; padding-left: 24px; }
+.admin-overview-grades { margin-top: 10px; }
+.admin-overview-grades div { display: grid; gap: 5px; padding: 12px; border-radius: 10px; background: #f5f8fd; }
+.admin-overview-grades progress { width: 100%; height: 8px; accent-color: #356bc0; }
+.admin-overview :is(a, button, summary):focus-visible { outline: 2px solid #3268c9; outline-offset: 2px; }
+@media (max-width: 860px) {
+  .admin-overview-work { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .admin-overview-stats, .admin-overview-rates, .admin-overview-grades { grid-template-columns: 1fr; }
+}

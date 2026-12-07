@@ -105,7 +105,7 @@ try {
         $authHeaders['Access-Control-Allow-Credentials'] -ne 'true') {
         throw "Backend on fixed port $apiPort failed the auth/CORS check for $appUrl. Check the listener and restart Project I on port $apiPort."
     }
-    foreach ($route in @('academic-years/0/classes', 'academic-years/0/semesters', 'teachers', 'homeroom-assignments')) {
+    foreach ($route in @('academic-years/0/classes', 'academic-years/0/semesters', 'teachers', 'homeroom-assignments', 'dashboard/overview')) {
         $statusCode = $null
         try {
             $result = Invoke-WebRequest -Uri "$apiUrl/$route" -UseBasicParsing -TimeoutSec 5

@@ -82,7 +82,7 @@ function App({ user, onLogout, loggingOut, logoutError }) {
           </section>
         </header>
         <main className="content">
-          {page === home && <HomePage />}
+          {page === home && <HomePage role={user.role} />}
           {page === academicYears && (canManageSchool ? <AcademicYearsPage /> : <p>Bạn không có quyền truy cập chức năng này.</p>)}
           {page === classrooms && (canManageSchool ? <ClassroomsPage /> : <p>Bạn không có quyền truy cập chức năng này.</p>)}
           {page === students && (canManageSchool ? <StudentsPage /> : <p>Bạn không có quyền truy cập chức năng này.</p>)}

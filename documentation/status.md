@@ -1,10 +1,35 @@
 # Tiến độ Project I
 
+## Nhật ký ngày 07/12/2026
+
+### Đã triển khai
+
+- **Dữ liệu và môi trường phát triển.** Đồng bộ thiết kế MySQL với các migration 002–004, bổ sung bảng phiên đăng nhập, ràng buộc khóa ghép cho chi tiết điểm danh và định dạng mã học sinh `HS-XXXX-YYYY`. Thêm chú thích bảng, dữ liệu mẫu theo chức năng và chế độ tự tải lại frontend/backend khi sửa mã. Backend vẫn lưu phiên đăng nhập trong bộ nhớ.
+- **Quản lý học sinh (F3.1–F3.4).** Chuẩn hóa mã học sinh và mở rộng dữ liệu mẫu. Thêm tra cứu theo lớp/năm học dành cho Admin, xếp lớp và chuyển lớp có lịch sử. Giao dịch chuyển lớp giữ liên kết điểm danh trước ngày chuyển. [Hồ sơ và tra cứu](note/note7.md) · [Xếp và chuyển lớp](note/note8.md)
+- **Giáo viên và chủ nhiệm (F4.1–F4.4).** Thêm CRUD giáo viên, phân công, thay GVCN và tra cứu lịch sử theo quyền. Màn phân công hiển thị cả lớp chưa có GVCN, có bộ lọc và thao tác trên từng lớp. Quản lý lớp học hiển thị sĩ số và GVCN theo ngày xem. [Giáo viên](note/note9.md) · [Phân công](note/note10.md) · [Lớp học](note/note4.md)
+- **Dashboard Admin.** Hiển thị số liệu học sinh, giáo viên chủ nhiệm và lớp theo năm học hiện tại, tỷ lệ chuyên cần, tiến độ điểm danh hôm nay, biểu đồ 7 ngày, phân bố theo khối và bốn nhóm việc cần xử lý. Trang chủ GVCN đã tách riêng và có lối vào các lớp được phân công. [Dashboard](note/note11.md)
+
+### Kiểm thử
+
+- Đã kiểm tra API trên MySQL cho xếp/chuyển lớp, tra cứu học sinh, CRUD giáo viên, phân công GVCN và dashboard. Đã kiểm tra các trường hợp xếp hoặc phân công trùng, giữ lịch sử, phân quyền và dữ liệu mẫu khi chạy lại seed.
+- Đã thao tác phân công, thay GVCN, mở lịch sử và tra cứu theo quyền trên Chrome headless. Đã kiểm tra hai cột sĩ số/GVCN theo ngày và dashboard ở chiều rộng máy tính, điện thoại. Lint và build frontend đều đạt.
+- Các hộp thoại xếp/chuyển lớp và thao tác CRUD giáo viên vẫn cần nghiệm thu qua trình duyệt. Backend chạy trên cổng 3000 đã được khởi động lại và xác nhận API giáo viên trả dữ liệu mẫu.
+
+### Việc còn lại
+
+- Dùng lịch sử phân công để giới hạn tra cứu học sinh của GVCN, rồi triển khai lịch buổi, ghi/sửa, chốt/mở khóa và lịch sử điểm danh. Dashboard hiện đọc dữ liệu điểm danh từ MySQL và có dữ liệu seed để minh họa.
+- Bổ sung quản lý tài khoản/mật khẩu, chuyển lưu phiên sang MySQL, thao tác đặt năm học hiện hành, thống kê riêng của GVCN và báo cáo chuyên cần.
+
+---
+
+## Các ghi chú đã lưu trước đó
+
+
 Cập nhật 05/12/2026. MVP quản lý trường THPT có hai vai trò Admin và GVCN. React/Vite phục vụ giao diện, Express cung cấp API và MySQL lưu dữ liệu qua `mysql2`. Xem [điểm vào mã nguồn](note/note1.md) và [cách chạy](../README.md#khởi-chạy).
 
 | Phạm vi | Hiện trạng |
 | --- | --- |
-| Trang công khai và Dashboard | Có trang giới thiệu, trang đăng nhập và Dashboard. Thẻ tổng quan và một số mục Tác vụ đang giữ chỗ. |
+| Trang công khai và Dashboard | Có trang giới thiệu, đăng nhập và dashboard Admin lấy số liệu từ MySQL. Trang chủ GVCN có lối vào các lớp được phân công. [Dashboard Admin](note/note11.md) |
 | F1.1, F1.2 | Có đăng nhập, kiểm tra phiên và đăng xuất. API quản lý năm học, học kỳ và lớp yêu cầu Admin. [Xác thực](note/note6.md) |
 | F2.1–F2.3 | Đã có CRUD năm học, học kỳ và lớp. Danh sách lớp hiển thị sĩ số và GVCN theo ngày xem. Chưa có thao tác đặt năm hiện hành. [Năm học](note/note2.md) · [Học kỳ](note/note3.md) · [Lớp học](note/note4.md) |
 | F3.1 | Admin có thể thêm, xem, sửa, tìm và xóa hồ sơ chưa xếp lớp. Hồ sơ có liên kết xếp lớp được giữ lại. [Hồ sơ học sinh](note/note7.md) |
@@ -18,6 +43,7 @@ Cập nhật 05/12/2026. MVP quản lý trường THPT có hai vai trò Admin v�
 - F4.1 có CRUD hồ sơ giáo viên cho Admin. Đã xác minh API trên MySQL, seed chạy lại, lint và build. Hộp thoại chưa được kiểm tra qua trình duyệt. [Quản lý giáo viên](note/note9.md)
 - F4.2–F4.4 có phân công, thay GVCN và tra cứu lịch sử theo quyền. Đã kiểm tra API trên MySQL và thao tác trên Chrome headless. Seed chạy lại, lint và build đều đạt. [Phân công chủ nhiệm](note/note10.md)
 - Màn phân công hiển thị toàn bộ lớp trong năm học cho Admin, có trạng thái theo ngày và lịch sử theo lớp. Đã kiểm tra lại màn phân công và hai cột sĩ số/GVCN trên Chrome headless.
+- Dashboard Admin hiển thị tổng số theo năm hiện tại, chỉ số chuyên cần/điểm danh, biểu đồ 7 ngày và công việc cần xử lý. Đã kiểm tra API MySQL và Chrome headless ở hai chiều rộng. Luồng ghi/chốt điểm danh và thống kê riêng của GVCN thuộc các bước tiếp theo.
 
 ## Kiểm tra gần nhất
 

@@ -14,6 +14,7 @@ Mở note theo chức năng, sau đó chỉ đối chiếu các file nằm trên
 | F3.3, F3.4, xếp lớp, chuyển lớp, lịch sử và khoảng hiệu lực | [Note 8 · Xếp lớp và chuyển lớp](note8.md) |
 | F4.1, hồ sơ giáo viên và tài khoản liên kết | [Note 9 · Quản lý hồ sơ giáo viên](note9.md) |
 | F4.2–F4.4, phân công, thay GVCN và tra cứu lịch sử | [Note 10 · Phân công chủ nhiệm](note10.md) |
+| Dashboard Admin, năm hiện tại, chỉ số và công việc | [Note 11 · Dashboard Admin](note11.md) |
 
 Khi bổ sung nghiệp vụ, tạo note theo số tiếp theo và cập nhật mục lục. Mỗi note ghi điểm vào, luồng xử lý, hợp đồng API, bảng liên quan, quy tắc, ca kiểm tra và phần còn thiếu. Khi đổi hành vi hoặc tên file, cập nhật note tương ứng.
 

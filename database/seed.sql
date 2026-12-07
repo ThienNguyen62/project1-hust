@@ -294,5 +294,86 @@ WHERE h.MaHocSinh IN ('HS-2025-0032', 'HS-2025-0033')
   AND NOT EXISTS (SELECT 1 FROM XEP_LOP x WHERE x.HocSinhID = h.HocSinhID);
 
 -- seed:statement
+-- Ba lớp đầu vào cho Dashboard năm 2026-2027, cùng một lớp thiếu GVCN.
+INSERT INTO LOP_HOC (NamHocID, MaLop, TenLop, Khoi)
+SELECT n.NamHocID, m.MaLop, m.TenLop, m.Khoi
+FROM NAM_HOC n
+CROSS JOIN (
+    SELECT '10-DB-MAU' AS MaLop, 'Lớp mẫu Dashboard 10' AS TenLop, 10 AS Khoi
+    UNION ALL SELECT '11-DB-MAU', 'Lớp mẫu Dashboard 11', 11
+    UNION ALL SELECT '12-DB-MAU', 'Lớp mẫu Dashboard 12', 12
+) AS m
+WHERE n.MaNamHoc = '2026-2027'
+ON DUPLICATE KEY UPDATE LopHocID = LOP_HOC.LopHocID;
+
+-- seed:statement
+INSERT INTO HOC_SINH (MaHocSinh, HoTen, NgaySinh, GioiTinh)
+VALUES
+    ('HS-2026-9001', 'Nguyễn Khánh An', '2011-03-10', 'Nữ'),
+    ('HS-2026-9002', 'Trần Đức Bảo', '2011-07-04', 'Nam'),
+    ('HS-2025-9001', 'Lê Thùy Chi', '2010-06-19', 'Nữ'),
+    ('HS-2025-9002', 'Phạm Minh Duy', '2010-08-24', 'Nam'),
+    ('HS-2024-9001', 'Vũ Hải Yến', '2009-05-16', 'Nữ'),
+    ('HS-2024-9002', 'Đỗ Thiên Phúc', '2009-09-21', 'Nam'),
+    ('HS-2026-9003', 'Hoàng Minh Châu', '2011-02-15', 'Nữ')
+ON DUPLICATE KEY UPDATE HocSinhID = HOC_SINH.HocSinhID;
+
+-- seed:statement
+INSERT INTO XEP_LOP (HocSinhID, LopHocID, TuNgay, DenNgay)
+SELECT h.HocSinhID, l.LopHocID, n.TuNgay, NULL
+FROM NAM_HOC n JOIN LOP_HOC l ON l.NamHocID = n.NamHocID
+JOIN HOC_SINH h ON (
+    (l.MaLop = '10-DB-MAU' AND h.MaHocSinh IN ('HS-2026-9001', 'HS-2026-9002'))
+    OR (l.MaLop = '11-DB-MAU' AND h.MaHocSinh IN ('HS-2025-9001', 'HS-2025-9002'))
+    OR (l.MaLop = '12-DB-MAU' AND h.MaHocSinh IN ('HS-2024-9001', 'HS-2024-9002'))
+)
+WHERE n.MaNamHoc = '2026-2027'
+  AND NOT EXISTS (SELECT 1 FROM XEP_LOP x WHERE x.HocSinhID = h.HocSinhID);
+
+-- seed:statement
+INSERT INTO PHAN_CONG_CHU_NHIEM (GiaoVienID, LopHocID, TuNgay, DenNgay)
+SELECT g.GiaoVienID, l.LopHocID, n.TuNgay, NULL
+FROM NAM_HOC n JOIN LOP_HOC l ON l.NamHocID = n.NamHocID
+JOIN GIAO_VIEN g ON (
+    (l.MaLop = '10-DB-MAU' AND g.MaGiaoVien = 'GV-MAU-01')
+    OR (l.MaLop = '11-DB-MAU' AND g.MaGiaoVien = 'GV-MAU-02')
+)
+WHERE n.MaNamHoc = '2026-2027'
+  AND NOT EXISTS (SELECT 1 FROM PHAN_CONG_CHU_NHIEM p WHERE p.LopHocID = l.LopHocID);
+
+-- seed:statement
+-- Buổi minh họa đã chốt, đã ghi chưa chốt và chưa ghi trong ngày 07/12/2026.
+INSERT INTO BUOI_DIEM_DANH (LopHocID, NgayHoc, Buoi, TrangThai)
+SELECT l.LopHocID, m.NgayHoc, 'AM', m.TrangThai
+FROM NAM_HOC n JOIN LOP_HOC l ON l.NamHocID = n.NamHocID
+JOIN (
+    SELECT '10-DB-MAU' AS MaLop, '2026-12-04' AS NgayHoc, 'LOCKED' AS TrangThai
+    UNION ALL SELECT '10-DB-MAU', '2026-12-07', 'LOCKED'
+    UNION ALL SELECT '11-DB-MAU', '2026-12-07', 'OPEN'
+    UNION ALL SELECT '12-DB-MAU', '2026-12-07', 'PLANNED'
+) AS m ON m.MaLop = l.MaLop
+WHERE n.MaNamHoc = '2026-2027' AND m.NgayHoc BETWEEN n.TuNgay AND n.DenNgay
+ON DUPLICATE KEY UPDATE BuoiDiemDanhID = BUOI_DIEM_DANH.BuoiDiemDanhID;
+
+-- seed:statement
+INSERT INTO CHI_TIET_DIEM_DANH (BuoiDiemDanhID, HocSinhID, LopHocID, XepLopID, TrangThai)
+SELECT b.BuoiDiemDanhID, x.HocSinhID, b.LopHocID, x.XepLopID,
+       CASE WHEN b.NgayHoc = '2026-12-07' AND h.MaHocSinh IN ('HS-2026-9002', 'HS-2025-9002')
+            THEN 'E' ELSE 'P' END
+FROM NAM_HOC n JOIN LOP_HOC l ON l.NamHocID = n.NamHocID
+JOIN BUOI_DIEM_DANH b ON b.LopHocID = l.LopHocID
+JOIN XEP_LOP x ON x.LopHocID = l.LopHocID
+JOIN HOC_SINH h ON h.HocSinhID = x.HocSinhID
+WHERE n.MaNamHoc = '2026-2027' AND b.Buoi = 'AM' AND x.TuNgay <= b.NgayHoc
+  AND (x.DenNgay IS NULL OR x.DenNgay > b.NgayHoc)
+  AND (
+      (l.MaLop = '10-DB-MAU' AND b.NgayHoc IN ('2026-12-04', '2026-12-07')
+       AND b.TrangThai = 'LOCKED' AND h.MaHocSinh IN ('HS-2026-9001', 'HS-2026-9002'))
+      OR (l.MaLop = '11-DB-MAU' AND b.NgayHoc = '2026-12-07'
+          AND b.TrangThai = 'OPEN' AND h.MaHocSinh IN ('HS-2025-9001', 'HS-2025-9002'))
+  )
+ON DUPLICATE KEY UPDATE BuoiDiemDanhID = CHI_TIET_DIEM_DANH.BuoiDiemDanhID;
+
+-- seed:statement
 -- Lưu các thay đổi sau khi nạp xong dữ liệu mẫu.
 COMMIT;
