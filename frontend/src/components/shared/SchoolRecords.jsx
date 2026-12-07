@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { requestSchoolRecords } from '../../api/school-records.js'
 
 export default function SchoolRecords({
-  path, label, fields, toPayload, filter = () => true,
+  path, listPath = path, label, fields, toPayload, filter = () => true,
   columns = fields, renderHeader, renderRowActions, formContext, pageSize, filterKey,
 }) {
   const [rows, setRows] = useState([])
@@ -18,12 +18,12 @@ export default function SchoolRecords({
 
   useEffect(() => {
     const controller = new AbortController()
-    requestSchoolRecords(path, { signal: controller.signal })
+    requestSchoolRecords(listPath, { signal: controller.signal })
       .then((data) => { if (!controller.signal.aborted) setRows(data) })
       .catch((error) => { if (!controller.signal.aborted) setLoadError(error.message) })
       .finally(() => { if (!controller.signal.aborted) setLoading(false) })
     return () => controller.abort()
-  }, [path, attempt])
+  }, [listPath, attempt])
 
   function reload() {
     setLoadError('')

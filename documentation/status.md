@@ -8,11 +8,13 @@ Cập nhật 05/12/2026. MVP quản lý trường THPT có hai vai trò Admin v�
 | F1.1, F1.2 | Có đăng nhập, kiểm tra phiên và đăng xuất. API quản lý năm học, học kỳ và lớp yêu cầu Admin. [Xác thực](note/note6.md) |
 | F2.1–F2.3 | Đã có CRUD năm học, học kỳ và lớp. Chưa có thao tác đặt năm hiện hành. Sĩ số và GVCN trên danh sách lớp chưa nối dữ liệu. [Năm học](note/note2.md) · [Học kỳ](note/note3.md) · [Lớp học](note/note4.md) |
 | F3.1 | Admin có thể thêm, xem, sửa, tìm và xóa hồ sơ chưa xếp lớp. Hồ sơ có liên kết xếp lớp được giữ lại. [Hồ sơ học sinh](note/note7.md) |
-| Phần còn lại | Chưa có luồng hoàn chỉnh cho quản lý tài khoản/mật khẩu, chuyển lớp và tra cứu theo lớp/năm học, quản lý giáo viên và phân công GVCN, điểm danh, báo cáo và tra cứu nhật ký thao tác. Một số nghiệp vụ đã có bảng nền. [Đề cương](requirements.md) |
+| Phần còn lại | Chưa có luồng hoàn chỉnh cho quản lý tài khoản/mật khẩu, tra cứu học sinh theo phạm vi GVCN, quản lý giáo viên và phân công GVCN, điểm danh, báo cáo và tra cứu nhật ký thao tác. [Đề cương](requirements.md) |
 
 ## Cập nhật 07/12/2026
 
 - F3.3 có hộp thoại xếp lớp cho Admin và lịch sử theo học sinh. Giao dịch MySQL kiểm tra khoảng trùng và ghi nhật ký cùng bản ghi xếp lớp. Đã kiểm tra API trên MySQL, lint và build. Hộp thoại chưa được kiểm tra qua trình duyệt. [Xếp lớp học sinh](note/note8.md)
+- F3.4 có hộp thoại chuyển lớp trong cùng năm học. API lưu hai giai đoạn và nhật ký trong một giao dịch, từ chối chuyển làm ảnh hưởng điểm danh và giữ lịch sử cũ. Đã kiểm tra API trên MySQL, lint và build. Hộp thoại chưa được kiểm tra qua trình duyệt. [Chuyển lớp học sinh](note/note8.md#chuyển-lớp)
+- F3.2 có bộ lọc theo lớp/năm học cho Admin, kết hợp tìm mã/tên và tra cứu được lịch sử lớp. Đã xác minh API trên MySQL, seed chạy lại, lint và build. Bộ lọc chưa được kiểm tra qua trình duyệt. [Tra cứu học sinh](note/note7.md)
 
 ## Kiểm tra gần nhất
 
@@ -23,5 +25,5 @@ Cập nhật 05/12/2026. MVP quản lý trường THPT có hai vai trò Admin v�
 
 ## Bước tiếp theo
 
-- Tiếp tục F3 với chuyển lớp và tra cứu theo lớp/năm học. Phạm vi tra cứu của GVCN phụ thuộc vào dữ liệu phân công chủ nhiệm.
+- Tiếp tục hồ sơ giáo viên và phân công chủ nhiệm để có dữ liệu giới hạn phạm vi tra cứu của GVCN.
 - Theo dõi phần còn thiếu của F2.1 là chọn năm học hiện hành. Khi làm báo cáo, đối chiếu lại đề cương vì tài liệu còn nhắc Giáo vụ và SQL Server, trong khi MVP hiện dùng Admin/GVCN và MySQL.

@@ -188,11 +188,13 @@ VALUES
 ON DUPLICATE KEY UPDATE HocSinhID = HOC_SINH.HocSinhID;
 
 -- seed:statement
--- Hai hồ sơ dành riêng cho ca xếp lớp thành công và ca xếp chồng thời gian.
+-- Hồ sơ dành cho xếp lớp thành công, xếp chồng thời gian và chuyển lớp.
 INSERT INTO HOC_SINH (MaHocSinh, HoTen, NgaySinh, GioiTinh)
 VALUES
     ('HS-2029-0001', 'Mai Anh Thư', '2014-03-12', 'Nữ'),
-    ('HS-2029-0002', 'Đỗ Minh Phúc', '2014-08-21', 'Nam')
+    ('HS-2029-0002', 'Đỗ Minh Phúc', '2014-08-21', 'Nam'),
+    ('HS-2029-0003', 'Vũ Gia Hân', '2014-10-12', 'Nữ'),
+    ('HS-2029-0004', 'Lê Minh Tâm', '2014-04-18', 'Nam')
 ON DUPLICATE KEY UPDATE HocSinhID = HOC_SINH.HocSinhID;
 
 -- seed:statement
@@ -208,13 +210,28 @@ WHERE n.MaNamHoc = '2029-2030'
 ON DUPLICATE KEY UPDATE LopHocID = LOP_HOC.LopHocID;
 
 -- seed:statement
--- Học sinh thứ hai đã có lớp để thử xếp trùng. Giữ nguyên lịch sử nếu hồ sơ đã có lớp.
+-- Hai học sinh đã có lớp để thử xếp trùng và chuyển lớp. Giữ nguyên lịch sử đã có.
 INSERT INTO XEP_LOP (HocSinhID, LopHocID, TuNgay, DenNgay)
 SELECT h.HocSinhID, l.LopHocID, n.TuNgay, NULL
 FROM HOC_SINH h
 JOIN NAM_HOC n ON n.MaNamHoc = '2029-2030'
 JOIN LOP_HOC l ON l.NamHocID = n.NamHocID AND l.MaLop = '10-XL-MAU-1'
-WHERE h.MaHocSinh = 'HS-2029-0002'
+WHERE h.MaHocSinh IN ('HS-2029-0002', 'HS-2029-0003')
+  AND NOT EXISTS (SELECT 1 FROM XEP_LOP x WHERE x.HocSinhID = h.HocSinhID);
+
+-- seed:statement
+-- Một học sinh có lịch sử ở hai lớp để thử bộ lọc F3.2.
+INSERT INTO XEP_LOP (HocSinhID, LopHocID, TuNgay, DenNgay)
+SELECT h.HocSinhID, l.LopHocID,
+       CASE WHEN l.MaLop = '10-XL-MAU-1' THEN n.TuNgay ELSE DATE_ADD(n.TuNgay, INTERVAL 1 DAY) END,
+       CASE WHEN l.MaLop = '10-XL-MAU-1' THEN DATE_ADD(n.TuNgay, INTERVAL 1 DAY) ELSE NULL END
+FROM HOC_SINH h
+JOIN NAM_HOC n ON n.MaNamHoc = '2029-2030'
+JOIN LOP_HOC l ON l.NamHocID = n.NamHocID AND l.MaLop IN ('10-XL-MAU-1', '10-XL-MAU-2')
+WHERE h.MaHocSinh = 'HS-2029-0004'
+  AND n.TuNgay < n.DenNgay
+  AND (SELECT COUNT(*) FROM LOP_HOC mau
+       WHERE mau.NamHocID = n.NamHocID AND mau.MaLop IN ('10-XL-MAU-1', '10-XL-MAU-2')) = 2
   AND NOT EXISTS (SELECT 1 FROM XEP_LOP x WHERE x.HocSinhID = h.HocSinhID);
 
 -- seed:statement

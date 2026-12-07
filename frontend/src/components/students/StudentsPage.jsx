@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import SchoolRecords from '../shared/SchoolRecords.jsx'
 import Icon from '../shared/Icon.jsx'
 import EnrollmentDialog from './EnrollmentDialog.jsx'
+import { requestSchoolRecords } from '../../api/school-records.js'
 
 const genderOptions = [
   { value: '', text: 'Chọn giới tính' },
@@ -25,13 +26,47 @@ function toPayload(form) {
 export default function StudentsPage() {
   const [search, setSearch] = useState('')
   const [student, setStudent] = useState(null)
+  const [years, setYears] = useState([])
+  const [classes, setClasses] = useState([])
+  const [yearId, setYearId] = useState('')
+  const [classroomId, setClassroomId] = useState('')
+  const [loadingClasses, setLoadingClasses] = useState(false)
+  const [filterError, setFilterError] = useState('')
+  const [filterAttempt, setFilterAttempt] = useState(0)
   const keyword = search.trim().toLocaleLowerCase('vi')
+  const query = new URLSearchParams()
+  if (yearId) query.set('yearId', yearId)
+  if (classroomId) query.set('classroomId', classroomId)
+  const listPath = query.size ? `/students?${query}` : '/students'
+
+  useEffect(() => {
+    const controller = new AbortController()
+    const { signal } = controller
+    requestSchoolRecords('/academic-years', { signal })
+      .then((rows) => { if (!signal.aborted) setYears(rows) })
+      .catch((error) => { if (!signal.aborted) setFilterError(error.message) })
+    return () => controller.abort()
+  }, [filterAttempt])
+
+  useEffect(() => {
+    if (!yearId) return
+    const controller = new AbortController()
+    const { signal } = controller
+    requestSchoolRecords(`/academic-years/${yearId}/classes`, { signal })
+      .then((rows) => { if (!signal.aborted) setClasses(rows) })
+      .catch((error) => { if (!signal.aborted) setFilterError(error.message) })
+      .finally(() => { if (!signal.aborted) setLoadingClasses(false) })
+    return () => controller.abort()
+  }, [yearId, filterAttempt])
 
   return (
     <section className="academic-years classrooms" aria-labelledby="students-heading">
-      <SchoolRecords path="/students" label="học sinh" fields={fields} toPayload={toPayload}
+      <SchoolRecords key={listPath} path="/students" listPath={listPath} label="học sinh" fields={fields} toPayload={toPayload}
         pageSize={10} filterKey={keyword}
-        renderRowActions={(row) => <button type="button" onClick={() => setStudent(row)}>Xếp lớp</button>}
+        renderRowActions={(row) => <>
+          <button type="button" onClick={() => setStudent({ row, transfer: false })}>Xếp lớp</button>
+          <button type="button" onClick={() => setStudent({ row, transfer: true })}>Chuyển lớp</button>
+        </>}
         filter={(row) => [row.code, row.name].some((value) => value.toLocaleLowerCase('vi').includes(keyword))}
         renderHeader={({ addButton }) => (
           <>
@@ -46,10 +81,34 @@ export default function StudentsPage() {
                   placeholder="Tìm theo mã hoặc tên học sinh" value={search}
                   onChange={(event) => setSearch(event.target.value)} />
               </label>
+              <select aria-label="Lọc theo năm học" value={yearId} onChange={(event) => {
+                setYearId(event.target.value)
+                setClassroomId('')
+                setClasses([])
+                setFilterError('')
+                setLoadingClasses(Boolean(event.target.value))
+              }}>
+                <option value="">Tất cả học sinh</option>
+                {years.map(({ id, code }) => <option key={id} value={id}>{code}</option>)}
+              </select>
+              <select aria-label="Lọc theo lớp" value={classroomId} disabled={!yearId || loadingClasses || !classes.length}
+                onChange={(event) => setClassroomId(event.target.value)}>
+                <option value="">{loadingClasses ? 'Đang tải lớp…' : 'Tất cả lớp'}</option>
+                {classes.map(({ id, code, name }) => <option key={id} value={id}>{code} · {name}</option>)}
+              </select>
             </div>
+            {yearId && <p>Kết quả gồm học sinh từng được xếp vào lớp trong năm đã chọn.</p>}
+            {filterError && <div>
+              <p role="alert">{filterError}</p>
+              <button type="button" onClick={() => {
+                setFilterError('')
+                setLoadingClasses(Boolean(yearId))
+                setFilterAttempt((previous) => previous + 1)
+              }}>Tải lại bộ lọc</button>
+            </div>}
           </>
         )} />
-      {student && <EnrollmentDialog student={student} onClose={() => setStudent(null)} />}
+      {student && <EnrollmentDialog student={student.row} transfer={student.transfer} onClose={() => setStudent(null)} />}
     </section>
   )
 }

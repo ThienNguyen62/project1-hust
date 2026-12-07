@@ -5,7 +5,7 @@ export class EnrollmentRepository {
 
   async list(studentId) {
     const [rows] = await this.getPool().execute(`
-      SELECT x.XepLopID AS id, l.MaLop AS classroomCode, l.TenLop AS classroomName,
+      SELECT x.XepLopID AS id, l.LopHocID AS classroomId, l.MaLop AS classroomCode, l.TenLop AS classroomName,
              n.MaNamHoc AS yearCode, DATE_FORMAT(x.TuNgay, '%Y-%m-%d') AS startDate,
              DATE_FORMAT(x.DenNgay, '%Y-%m-%d') AS endDate
       FROM XEP_LOP x
@@ -55,28 +55,49 @@ export class EnrollmentRepository {
     return rows;
   }
 
-  async overlaps(connection, studentId, startDate, lastDate) {
+  async overlaps(connection, studentId, startDate, lastDate, endDate = null) {
     const [[row]] = await connection.execute(`
       SELECT x.XepLopID
       FROM XEP_LOP x
       JOIN LOP_HOC l ON l.LopHocID = x.LopHocID
       JOIN NAM_HOC n ON n.NamHocID = l.NamHocID
       WHERE x.HocSinhID = ? AND x.TuNgay <= ?
+        AND (? IS NULL OR x.TuNgay < ?)
         AND (x.DenNgay > ? OR (x.DenNgay IS NULL AND n.DenNgay >= ?))
-      LIMIT 1`, [studentId, lastDate, startDate, startDate]);
+      LIMIT 1`, [studentId, lastDate, endDate, endDate, startDate, startDate]);
     return Boolean(row);
   }
 
-  async insert(connection, { studentId, classroomId, startDate }, accountId) {
+  async hasAffectedAttendance(connection, source, classroomId, startDate, lastDate) {
+    const [[row]] = await connection.execute(`
+      SELECT 1 FROM BUOI_DIEM_DANH b
+      WHERE b.LopHocID IN (?, ?) AND b.NgayHoc BETWEEN ? AND ?
+        AND (? IS NULL OR b.NgayHoc < ?)
+        AND (b.TrangThai = 'LOCKED' OR EXISTS (
+          SELECT 1 FROM CHI_TIET_DIEM_DANH d
+          WHERE d.BuoiDiemDanhID = b.BuoiDiemDanhID AND d.XepLopID = ?
+        ))
+      LIMIT 1`, [source.classroomId, classroomId, startDate, lastDate,
+      source.endDate, source.endDate, source.id]);
+    return Boolean(row);
+  }
+
+  async close(connection, enrollmentId, endDate) {
+    await connection.execute('UPDATE XEP_LOP SET DenNgay = ? WHERE XepLopID = ?', [endDate, enrollmentId]);
+  }
+
+  async insert(connection, { studentId, classroomId, startDate, endDate = null }, accountId, source = null) {
     const [result] = await connection.execute(
-      'INSERT INTO XEP_LOP (HocSinhID, LopHocID, TuNgay, DenNgay) VALUES (?, ?, ?, NULL)',
-      [studentId, classroomId, startDate],
+      'INSERT INTO XEP_LOP (HocSinhID, LopHocID, TuNgay, DenNgay) VALUES (?, ?, ?, ?)',
+      [studentId, classroomId, startDate, endDate],
     );
-    const enrollment = { id: result.insertId, studentId, classroomId, startDate, endDate: null };
+    const enrollment = { id: result.insertId, studentId, classroomId, startDate, endDate };
+    const after = source ? { previous: { ...source, endDate: startDate }, enrollment } : enrollment;
     await connection.execute(`
-      INSERT INTO NHAT_KY_THAO_TAC (TaiKhoanID, ThoiDiem, HanhDong, LoaiDoiTuong, KhoaDoiTuong, DuLieuSau)
-      VALUES (?, UTC_TIMESTAMP(3), 'ENROLL_CREATE', 'XEP_LOP', ?, ?)`,
-    [accountId, String(enrollment.id), JSON.stringify(enrollment)]);
+      INSERT INTO NHAT_KY_THAO_TAC (TaiKhoanID, ThoiDiem, HanhDong, LoaiDoiTuong, KhoaDoiTuong, DuLieuTruoc, DuLieuSau)
+      VALUES (?, UTC_TIMESTAMP(3), ?, 'XEP_LOP', ?, ?, ?)`,
+    [accountId, source ? 'ENROLL_TRANSFER' : 'ENROLL_CREATE', String(enrollment.id),
+      source ? JSON.stringify(source) : null, JSON.stringify(after)]);
     return enrollment;
   }
 }

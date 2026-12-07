@@ -9,8 +9,8 @@ export class StudentService {
     this.repository = repository;
   }
 
-  list() {
-    return this.repository.list();
+  list(filters) {
+    return this.repository.list(filters);
   }
 
   async save(input, id) {

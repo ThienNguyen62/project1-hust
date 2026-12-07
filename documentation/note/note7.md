@@ -23,4 +23,12 @@ Admin mở **Tác vụ → Quản lý học sinh** tại `/dashboard#/tac-vu/3`.
 
 - Ngày 05/12/2026, kiểm tra API với hai vai trò, Origin, CRUD, mã trùng, ngày sai và xóa hồ sơ đã xếp lớp. Kiểm tra hồi quy API học kỳ và lớp.
 - Edge headless đã kiểm tra đăng nhập, thêm, tìm theo mã và họ tên, sửa, tải lại, xóa và chặn GVCN khi mở trực tiếp màn hình. Hồ sơ và tài khoản sinh riêng cho bài kiểm tra đã được dọn sau khi chạy. Frontend qua lint và build.
-- [Seed](../../database/seed.sql) có 33 hồ sơ mẫu mang mã `HS-2025-0001` đến `HS-2025-0033` để thử tìm kiếm và phân trang. Dùng `HS-2025-0001` để thử nhập mã trùng và `HS-2025-0000` để thử nhập sai định dạng. Hai hồ sơ còn lại dành cho [kiểm thử xếp lớp](note8.md).
+- [Seed](../../database/seed.sql) có 33 hồ sơ mẫu mang mã `HS-2025-0001` đến `HS-2025-0033` để thử tìm kiếm và phân trang. Dùng `HS-2025-0001` để thử nhập mã trùng và `HS-2025-0000` để thử nhập sai định dạng. Nhóm hồ sơ `HS-2029-*` phục vụ kiểm thử tra cứu, [xếp lớp và chuyển lớp](note8.md).
+
+## F3.2 · Tra cứu theo năm học và lớp
+
+Admin có thể lọc năm học và lớp trên cùng màn hình, kết hợp với ô tìm theo mã hoặc tên. Khi đổi năm, bộ lọc lớp được xóa và danh sách lớp được nạp lại. Nếu bỏ bộ lọc năm, danh sách gồm cả học sinh chưa xếp lớp.
+
+`GET /api/students` nhận `yearId` và `classroomId` tùy chọn. Điều kiện `EXISTS` dò lịch sử `XEP_LOP` qua `LOP_HOC`, nên mỗi hồ sơ xuất hiện một lần trong kết quả. Bộ lọc tra cứu tất cả giai đoạn từng thuộc lớp. Phạm vi GVCN sẽ nối khi có phân công chủ nhiệm.
+
+Seed có `HS-2029-0004` thuộc hai lớp ở hai giai đoạn trong năm `2029-2030`. Tìm mã đó, chọn từng lớp `10-XL-MAU-1` và `10-XL-MAU-2`: mỗi bộ lọc đều hiện đúng một hồ sơ. Đã xác minh API trên MySQL, bộ lọc sai, quyền và seed chạy lại. Frontend qua lint và build. Chưa kiểm tra bộ lọc bằng trình duyệt.

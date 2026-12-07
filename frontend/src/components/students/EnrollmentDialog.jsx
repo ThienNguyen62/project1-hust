@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { requestSchoolRecords } from '../../api/school-records.js'
 
-export default function EnrollmentDialog({ student, onClose }) {
+export default function EnrollmentDialog({ student, onClose, transfer = false }) {
   const dialog = useRef(null)
   const path = `/students/${student.id}/enrollments`
   const [years, setYears] = useState([])
@@ -14,7 +14,11 @@ export default function EnrollmentDialog({ student, onClose }) {
   const [loadingClasses, setLoadingClasses] = useState(false)
   const [saving, setSaving] = useState(false)
   const [showYearHint, setShowYearHint] = useState(false)
+  const [sourceId, setSourceId] = useState('')
   const year = years.find(({ id }) => String(id) === yearId)
+  const source = history.find(({ id }) => String(id) === sourceId)
+  const availableClasses = classes.filter(({ id }) => id !== source?.classroomId)
+  const action = transfer ? 'Chuyển lớp' : 'Xếp lớp'
 
   useEffect(() => {
     dialog.current.showModal()
@@ -54,15 +58,18 @@ export default function EnrollmentDialog({ student, onClose }) {
     setError('')
     setNotice('')
     try {
-      const enrollment = await requestSchoolRecords(path, {
+      const enrollment = await requestSchoolRecords(transfer ? `${path}/transfer` : path, {
         method: 'POST',
-        body: { yearId: Number(yearId), classroomId, startDate: form.get('startDate') },
+        body: { yearId: Number(yearId), classroomId, startDate: form.get('startDate'),
+          ...(transfer && { sourceId: Number(sourceId) }) },
       })
       const classroom = classes.find(({ id }) => id === classroomId)
-      setHistory((rows) => [...rows, {
+      setHistory((rows) => [...rows.map((row) => transfer && row.id === Number(sourceId)
+        ? { ...row, endDate: enrollment.startDate } : row), {
         ...enrollment, classroomCode: classroom.code, classroomName: classroom.name, yearCode: year.code,
       }].sort((a, b) => b.startDate.localeCompare(a.startDate) || b.id - a.id))
-      setNotice('Đã xếp lớp cho học sinh.')
+      if (transfer) setSourceId('')
+      setNotice(transfer ? 'Đã chuyển lớp cho học sinh.' : 'Đã xếp lớp cho học sinh.')
     } catch (failure) {
       setError(failure.message)
     } finally {
@@ -71,10 +78,10 @@ export default function EnrollmentDialog({ student, onClose }) {
   }
 
   return (
-    <dialog ref={dialog} className="academic-years-dialog" aria-label="Xếp lớp cho học sinh" onClose={onClose}
+    <dialog ref={dialog} className="academic-years-dialog" aria-label={`${action} cho học sinh`} onClose={onClose}
       onCancel={(event) => { if (saving) event.preventDefault() }}>
       <form onSubmit={submit}>
-        <h3>Xếp lớp cho {student.name}</h3>
+        <h3>{action} cho {student.name}</h3>
         {loading && <p role="status">Đang tải dữ liệu…</p>}
         <fieldset disabled={saving || loading}>
           <div className="academic-years-fields">
@@ -85,30 +92,44 @@ export default function EnrollmentDialog({ student, onClose }) {
                 setNotice('')
                 setLoadingClasses(Boolean(event.target.value))
                 setShowYearHint(false)
+                setSourceId('')
                 setYearId(event.target.value)
               }}>
                 <option value="">Chọn năm học</option>
                 {years.map(({ id, code }) => <option key={id} value={id}>{code}</option>)}
               </select>
             </label>
+            {transfer && (
+              <label>Lớp đang học vào ngày chuyển
+                <select value={sourceId} required disabled={!year}
+                  onChange={(event) => setSourceId(event.target.value)}>
+                  <option value="">Chọn lớp cũ</option>
+                  {history.filter((row) => row.yearCode === year?.code).map((row) => (
+                    <option key={row.id} value={row.id}>
+                      {row.classroomCode} · {row.startDate} đến {row.endDate || 'hết năm học'}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
             <div>
               <label>
-                Lớp
+                {transfer ? 'Lớp đích' : 'Lớp'}
                 {!yearId ? (
                   <button type="button" onClick={() => setShowYearHint(true)}>
                     Chọn lớp
                   </button>
                 ) : (
                   <select
-                    key={yearId}
+                    key={`${yearId}-${sourceId}`}
                     name="classroomId"
                     required
-                    disabled={loadingClasses || !classes.length}
+                    disabled={loadingClasses || !availableClasses.length || (transfer && !source)}
                   >
                     <option value="">
                       {loadingClasses ? 'Đang tải lớp…' : 'Chọn lớp'}
                     </option>
-                    {classes.map(({ id, code, name }) => (
+                    {availableClasses.map(({ id, code, name }) => (
                       <option key={id} value={id}>{code} · {name}</option>
                     ))}
                   </select>
@@ -119,16 +140,20 @@ export default function EnrollmentDialog({ student, onClose }) {
                 {showYearHint && <small>Vui lòng chọn năm học trước.</small>}
               </div>
             </div>
-            <label>Ngày vào lớp
+            <label>{transfer ? 'Ngày chuyển lớp' : 'Ngày vào lớp'}
               <input key={yearId} type="date" name="startDate" min={year?.startDate} max={year?.endDate} required />
             </label>
           </div>
           <div className="academic-years-actions">
             <button type="button" onClick={() => dialog.current.close()}>Đóng</button>
-            <button type="submit" disabled={loadingClasses || !classes.length}>{saving ? 'Đang lưu…' : 'Xếp lớp'}</button>
+            <button type="submit" disabled={loadingClasses || !availableClasses.length || (transfer && !source)}>
+              {saving ? 'Đang lưu…' : action}
+            </button>
           </div>
         </fieldset>
         {yearId && !loadingClasses && !classes.length && !error && <p>Năm học này chưa có lớp.</p>}
+        {transfer && year && !history.some((row) => row.yearCode === year.code) &&
+          <p>Học sinh chưa có bản ghi xếp lớp trong năm học này.</p>}
         {notice && <p role="status">{notice}</p>}
         {error && <p role="alert">{error}</p>}
         {!loading && history.length > 0 && <>

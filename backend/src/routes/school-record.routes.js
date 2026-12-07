@@ -2,20 +2,21 @@ import { Router } from 'express';
 import { recordError } from '../services/record-error.js';
 
 function readId(value) {
-  if (!/^[1-9]\d*$/.test(value) || Number(value) > 2147483647) {
+  if (typeof value !== 'string' || !/^[1-9]\d*$/.test(value) || Number(value) > 2147483647) {
     throw recordError(400, 'ID không hợp lệ.');
   }
   return Number(value);
 }
 
-export function recordRouter(path, service, { createOnly = false } = {}) {
+export function recordRouter(path, service, { createOnly = false, listFilters } = {}) {
   const router = Router();
   const scope = (req) => {
     const id = req.params.yearId ?? req.params.studentId;
     return id === undefined ? [] : [readId(id)];
   };
   router.get(path, async (req, res) => {
-    res.json({ data: await service.list(...scope(req)) });
+    const args = listFilters ? [listFilters(req.query)] : scope(req);
+    res.json({ data: await service.list(...args) });
   });
   router.post(path, async (req, res) => {
     const data = createOnly
@@ -37,5 +38,30 @@ export function recordRouter(path, service, { createOnly = false } = {}) {
     if (!error.recordStatus) return next(error);
     res.status(error.recordStatus).json({ message: error.message });
   });
+  return router;
+}
+
+export function studentRouter(service) {
+  return recordRouter('/students', service, {
+    listFilters: ({ yearId, classroomId }) => ({
+      yearId: yearId === undefined ? null : readId(yearId),
+      classroomId: classroomId === undefined ? null : readId(classroomId),
+    }),
+  });
+}
+
+export function enrollmentRouter(service) {
+  const path = '/students/:studentId/enrollments';
+  const router = Router();
+  router.post(path + '/transfer', async (req, res, next) => {
+    try {
+      const data = await service.save(readId(req.params.studentId), req.body, req.user.id, true);
+      res.status(201).json({ data });
+    } catch (error) {
+      if (!error.recordStatus) return next(error);
+      res.status(error.recordStatus).json({ message: error.message });
+    }
+  });
+  router.use(recordRouter(path, service, { createOnly: true }));
   return router;
 }

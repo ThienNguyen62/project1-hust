@@ -3,12 +3,21 @@ export class StudentRepository {
     this.getPool = getPool;
   }
 
-  async list() {
+  async list({ yearId = null, classroomId = null } = {}) {
     const [rows] = await this.getPool().execute(
       `SELECT HocSinhID AS id, MaHocSinh AS code, HoTen AS name,
               DATE_FORMAT(NgaySinh, '%Y-%m-%d') AS birthDate,
               GioiTinh AS gender, DiaChi AS address
-       FROM HOC_SINH ORDER BY MaHocSinh`,
+       FROM HOC_SINH h
+       WHERE (? IS NULL AND ? IS NULL) OR EXISTS (
+         SELECT 1 FROM XEP_LOP x
+         JOIN LOP_HOC l ON l.LopHocID = x.LopHocID
+         WHERE x.HocSinhID = h.HocSinhID
+           AND (? IS NULL OR l.NamHocID = ?)
+           AND (? IS NULL OR l.LopHocID = ?)
+       )
+       ORDER BY MaHocSinh`,
+      [yearId, classroomId, yearId, yearId, classroomId, classroomId],
     );
     return rows;
   }
