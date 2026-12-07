@@ -115,7 +115,12 @@ CREATE TABLE IF NOT EXISTS HOC_SINH (
     GioiTinh VARCHAR(20) NOT NULL,
     DiaChi VARCHAR(250) NULL,
     PRIMARY KEY (HocSinhID),
-    CONSTRAINT uq_hoc_sinh_ma UNIQUE (MaHocSinh)
+    CONSTRAINT uq_hoc_sinh_ma UNIQUE (MaHocSinh),
+    CONSTRAINT chk_hoc_sinh_ma_dinh_dang CHECK (
+        CHAR_LENGTH(MaHocSinh) = 12
+        AND REGEXP_LIKE(MaHocSinh, '^HS-[0-9]{4}-[0-9]{4}$', 'c')
+        AND RIGHT(MaHocSinh, 4) <> '0000'
+    )
 ) ENGINE = InnoDB;
 
 -- Lưu từng giai đoạn học sinh thuộc một lớp để giữ lịch sử chuyển lớp.

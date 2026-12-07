@@ -15,12 +15,15 @@ export class StudentService {
 
   async save(input, id) {
     const { birthDate, gender, address } = input ?? {};
-    const code = typeof input?.code === 'string' ? input.code.trim() : '';
+    const code = typeof input?.code === 'string' ? input.code.trim().toUpperCase() : '';
     const name = typeof input?.name === 'string' ? input.name.trim() : '';
     const cleanAddress = typeof address === 'string' ? address.trim() : '';
 
-    if (!code || [...code].length > 20 || !name || [...name].length > 100) {
-      throw recordError(400, 'Nhập mã học sinh tối đa 20 ký tự và họ tên tối đa 100 ký tự.');
+    if (!/^HS-[0-9]{4}-(?!0000)[0-9]{4}$/.test(code)) {
+      throw recordError(400, 'Mã học sinh phải có dạng HS-2026-0001, với số thứ tự từ 0001 đến 9999.');
+    }
+    if (!name || [...name].length > 100) {
+      throw recordError(400, 'Nhập họ tên tối đa 100 ký tự.');
     }
     if (!isValidDate(birthDate) || birthDate > schoolDate.format(new Date())) {
       throw recordError(400, 'Nhập ngày sinh hợp lệ và không sau ngày hiện tại.');

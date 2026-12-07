@@ -73,7 +73,7 @@ try {
         try {
             $env:PORT = "$apiPort"
             $env:CLIENT_ORIGIN = $appUrl
-            $backendProcess = Start-Process -FilePath $node -ArgumentList 'src/server.js' `
+            $backendProcess = Start-Process -FilePath $node -ArgumentList '--watch src/server.js' `
                 -WorkingDirectory $backend -WindowStyle Hidden -PassThru `
                 -RedirectStandardOutput (Join-Path $logs 'backend.log') `
                 -RedirectStandardError (Join-Path $logs 'backend-error.log')
@@ -170,9 +170,11 @@ try {
     }
     throw "A server stopped unexpectedly. Check logs in $logs."
 } finally {
-    foreach ($process in @($frontendProcess, $backendProcess)) {
-        if ($process -and -not $process.HasExited) {
-            Stop-Process -InputObject $process -ErrorAction SilentlyContinue
-        }
+    if ($frontendProcess -and -not $frontendProcess.HasExited) {
+        Stop-Process -InputObject $frontendProcess -ErrorAction SilentlyContinue
+    }
+    if ($backendProcess -and -not $backendProcess.HasExited) {
+        # Stop the Node watcher and the server process it spawned.
+        taskkill.exe /PID $backendProcess.Id /T /F 2>$null | Out-Null
     }
 }

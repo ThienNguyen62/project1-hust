@@ -11,6 +11,7 @@ Mở note theo chức năng, sau đó chỉ đối chiếu các file nằm trên
 | Chạy app, MySQL, migration, seed, lỗi 404/500 | [Note 5 · Vận hành và dữ liệu mẫu](note5.md) |
 | F1.1, F1.2, đăng nhập, phiên và đăng xuất | [Note 6 · Xác thực](note6.md) |
 | F3.1, hồ sơ học sinh, tìm mã/tên, bảo vệ hồ sơ đã xếp lớp | [Note 7 · Quản lý hồ sơ học sinh](note7.md) |
+| F3.3, ngày vào lớp, lịch sử và khoảng xếp lớp trùng | [Note 8 · Xếp lớp học sinh](note8.md) |
 
 Khi bổ sung nghiệp vụ, tạo note theo số tiếp theo và cập nhật mục lục. Mỗi note ghi điểm vào, luồng xử lý, hợp đồng API, bảng liên quan, quy tắc, ca kiểm tra và phần còn thiếu. Khi đổi hành vi hoặc tên file, cập nhật note tương ứng.
 

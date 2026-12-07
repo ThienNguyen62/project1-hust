@@ -49,6 +49,7 @@
 
 ## Dữ liệu mẫu và kiểm thử
 
-- Lưu bộ dữ liệu mẫu từng chức năng trong `database/seed.sql`. Đặt dữ liệu cha trước dữ liệu phụ thuộc và giữ dòng `-- seed:statement` giữa các câu lệnh để chạy được từ terminal.
+- Trước khi bàn giao mỗi chức năng, tự bổ sung vào `database/seed.sql` đủ dữ liệu nền và các trạng thái mẫu để người học có thể kiểm thử ngay trên web sau khi chạy seed. Ghi rõ mã mẫu, vị trí thao tác và kết quả mong đợi. Nếu chức năng không cần thêm dữ liệu lưu trữ, ghi rõ bộ dữ liệu mẫu có sẵn dùng để kiểm thử.
+- Đặt dữ liệu cha trước dữ liệu phụ thuộc và giữ dòng `-- seed:statement` giữa các câu lệnh để chạy được từ terminal.
 - Bao phủ CRUD, trạng thái, bộ lọc và các ràng buộc liên quan. Ghi rõ các ca cần thử riêng trên web như danh sách trống, nhập sai, trùng khóa, lỗi mạng và phân quyền.
 - Nạp dữ liệu mẫu trên database phát triển bằng `npm.cmd run db:seed` trong backend. Chạy lại phải giữ nguyên bản ghi đã có và không ghi đè dữ liệu người dùng.

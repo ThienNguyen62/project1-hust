@@ -3,7 +3,7 @@ import { requestSchoolRecords } from '../../api/school-records.js'
 
 export default function SchoolRecords({
   path, label, fields, toPayload, filter = () => true,
-  columns = fields, renderHeader, formContext, pageSize, filterKey,
+  columns = fields, renderHeader, renderRowActions, formContext, pageSize, filterKey,
 }) {
   const [rows, setRows] = useState([])
   const [loading, setLoading] = useState(true)
@@ -86,6 +86,7 @@ export default function SchoolRecords({
               <tr key={row.id}>
                 {columns.map((field) => <td key={field.name}>{field.display?.(row[field.name]) ?? row[field.name]}</td>)}
                 <td className="academic-years-row-actions">
+                  {renderRowActions?.(row)}
                   <button type="button" onClick={() => open('edit', row)}>Sửa</button>
                   <button type="button" onClick={() => open('delete', row)}>Xóa</button>
                 </td>

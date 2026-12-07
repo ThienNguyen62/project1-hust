@@ -140,6 +140,8 @@ Chạy từ thư mục gốc:
 
 Launcher kiểm tra kết nối MySQL, API và frontend rồi mở `http://localhost:5173`. Thêm `-Seed` để nạp dữ liệu mẫu hoặc `-NoBrowser` để giữ trình duyệt đóng. Nhấn **Ctrl+C** để dừng các server do launcher khởi động. Trên web, chọn **Tác vụ → Quản lý năm học**.
 
+Vite tự cập nhật giao diện khi lưu mã frontend. Khi launcher khởi động backend, Node chạy ở chế độ theo dõi và tự khởi động lại khi mã backend thay đổi. Phiên đăng nhập đang lưu trong bộ nhớ có thể hết sau lần khởi động lại. Nếu launcher đang tái sử dụng một backend được mở trước đó, hãy dừng lượt chạy cũ rồi chạy lại `start.ps1` để bật chế độ theo dõi.
+
 Có thể chạy thủ công từ hai terminal ở thư mục gốc:
 
 ```powershell
