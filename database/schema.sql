@@ -1,15 +1,18 @@
 -- Chạy bằng tài khoản quản trị MySQL.
+-- bản hướng dẫn dựng cả cuốn sổ từ đầu
 CREATE DATABASE IF NOT EXISTS school_management
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 USE school_management;
 
+-- Danh mục vai trò Admin và giáo viên chủ nhiệm (GVCN).
 CREATE TABLE IF NOT EXISTS VAI_TRO (
     MaVaiTro VARCHAR(12) NOT NULL,
     TenVaiTro VARCHAR(50) NOT NULL,
     PRIMARY KEY (MaVaiTro)
 ) ENGINE = InnoDB;
 
+-- Lưu thông tin đăng nhập, mật khẩu đã băm, vai trò và trạng thái tài khoản.
 CREATE TABLE IF NOT EXISTS TAI_KHOAN (
     TaiKhoanID INT NOT NULL AUTO_INCREMENT,
     MaVaiTro VARCHAR(12) NOT NULL,
@@ -23,6 +26,25 @@ CREATE TABLE IF NOT EXISTS TAI_KHOAN (
     CONSTRAINT chk_tai_khoan_trang_thai CHECK (BINARY TrangThai IN ('ACTIVE', 'LOCKED'))
 ) ENGINE = InnoDB;
 
+-- Lưu phiên đăng nhập, mã phiên đã băm, hạn dùng và thời điểm thu hồi.
+CREATE TABLE IF NOT EXISTS PHIEN_DANG_NHAP (
+    PhienID BIGINT NOT NULL AUTO_INCREMENT,
+    TaiKhoanID INT NOT NULL,
+    MaPhienBam BINARY(32) NOT NULL,
+    TaoLuc DATETIME(3) NOT NULL,
+    HetHanLuc DATETIME(3) NOT NULL,
+    ThuHoiLuc DATETIME(3) NULL,
+    PRIMARY KEY (PhienID),
+    CONSTRAINT uq_phien_dang_nhap_ma_bam UNIQUE (MaPhienBam),
+    CONSTRAINT fk_phien_dang_nhap_tai_khoan
+        FOREIGN KEY (TaiKhoanID)
+        REFERENCES TAI_KHOAN (TaiKhoanID)
+        ON DELETE RESTRICT,
+    CONSTRAINT chk_phien_dang_nhap_het_han
+        CHECK (HetHanLuc > TaoLuc)
+) ENGINE = InnoDB;
+
+-- Lưu hồ sơ giáo viên và tài khoản liên kết nếu đã được cấp.
 CREATE TABLE IF NOT EXISTS GIAO_VIEN (
     GiaoVienID INT NOT NULL AUTO_INCREMENT,
     TaiKhoanID INT NULL,
@@ -37,6 +59,7 @@ CREATE TABLE IF NOT EXISTS GIAO_VIEN (
         REFERENCES TAI_KHOAN (TaiKhoanID) ON DELETE RESTRICT
 ) ENGINE = InnoDB;
 
+-- Lưu niên khóa, thời gian và ghi chú. Tối đa một năm được đánh dấu hiện hành.
 CREATE TABLE IF NOT EXISTS NAM_HOC (
     NamHocID INT NOT NULL AUTO_INCREMENT,
     MaNamHoc CHAR(9) NOT NULL,
@@ -54,6 +77,7 @@ CREATE TABLE IF NOT EXISTS NAM_HOC (
     CONSTRAINT chk_nam_hoc_hien_hanh CHECK (HienHanh IN (0, 1))
 ) ENGINE = InnoDB;
 
+-- Lưu thời gian học kỳ I và II của từng năm học.
 CREATE TABLE IF NOT EXISTS HOC_KY (
     HocKyID INT NOT NULL AUTO_INCREMENT,
     NamHocID INT NOT NULL,
@@ -68,6 +92,7 @@ CREATE TABLE IF NOT EXISTS HOC_KY (
     CONSTRAINT chk_hoc_ky_ngay CHECK (TuNgay <= DenNgay)
 ) ENGINE = InnoDB;
 
+-- Lưu mã lớp, tên lớp và khối. Mã lớp là duy nhất trong từng năm học.
 CREATE TABLE IF NOT EXISTS LOP_HOC (
     LopHocID INT NOT NULL AUTO_INCREMENT,
     NamHocID INT NOT NULL,
@@ -81,6 +106,7 @@ CREATE TABLE IF NOT EXISTS LOP_HOC (
     CONSTRAINT chk_lop_hoc_khoi CHECK (Khoi IN (10, 11, 12))
 ) ENGINE = InnoDB;
 
+-- Lưu hồ sơ cá nhân của học sinh xuyên suốt các năm học.
 CREATE TABLE IF NOT EXISTS HOC_SINH (
     HocSinhID INT NOT NULL AUTO_INCREMENT,
     MaHocSinh VARCHAR(20) NOT NULL,
@@ -92,6 +118,7 @@ CREATE TABLE IF NOT EXISTS HOC_SINH (
     CONSTRAINT uq_hoc_sinh_ma UNIQUE (MaHocSinh)
 ) ENGINE = InnoDB;
 
+-- Lưu từng giai đoạn học sinh thuộc một lớp để giữ lịch sử chuyển lớp.
 CREATE TABLE IF NOT EXISTS XEP_LOP (
     XepLopID INT NOT NULL AUTO_INCREMENT,
     HocSinhID INT NOT NULL,
@@ -99,6 +126,7 @@ CREATE TABLE IF NOT EXISTS XEP_LOP (
     TuNgay DATE NOT NULL,
     DenNgay DATE NULL,
     PRIMARY KEY (XepLopID),
+    CONSTRAINT uq_xep_lop_id_hoc_sinh_lop UNIQUE (XepLopID, HocSinhID, LopHocID),
     KEY ix_xep_lop_hoc_sinh_ngay (HocSinhID, TuNgay),
     KEY ix_xep_lop_lop_ngay (LopHocID, TuNgay),
     CONSTRAINT fk_xep_lop_hoc_sinh FOREIGN KEY (HocSinhID)
@@ -108,6 +136,7 @@ CREATE TABLE IF NOT EXISTS XEP_LOP (
     CONSTRAINT chk_xep_lop_ngay CHECK (DenNgay IS NULL OR TuNgay < DenNgay)
 ) ENGINE = InnoDB;
 
+-- Lưu từng giai đoạn giáo viên phụ trách một lớp.
 CREATE TABLE IF NOT EXISTS PHAN_CONG_CHU_NHIEM (
     PhanCongID INT NOT NULL AUTO_INCREMENT,
     GiaoVienID INT NOT NULL,
@@ -123,6 +152,7 @@ CREATE TABLE IF NOT EXISTS PHAN_CONG_CHU_NHIEM (
     CONSTRAINT chk_phan_cong_ngay CHECK (DenNgay IS NULL OR TuNgay < DenNgay)
 ) ENGINE = InnoDB;
 
+-- Lưu lịch và trạng thái điểm danh theo lớp, ngày và buổi sáng hoặc chiều.
 CREATE TABLE IF NOT EXISTS BUOI_DIEM_DANH (
     BuoiDiemDanhID INT NOT NULL AUTO_INCREMENT,
     LopHocID INT NOT NULL,
@@ -130,6 +160,7 @@ CREATE TABLE IF NOT EXISTS BUOI_DIEM_DANH (
     Buoi CHAR(2) NOT NULL,
     TrangThai VARCHAR(12) NOT NULL,
     PRIMARY KEY (BuoiDiemDanhID),
+    CONSTRAINT uq_buoi_diem_danh_id_lop UNIQUE (BuoiDiemDanhID, LopHocID),
     CONSTRAINT uq_buoi_diem_danh_lop_ngay_buoi UNIQUE (LopHocID, NgayHoc, Buoi),
     CONSTRAINT fk_buoi_diem_danh_lop_hoc FOREIGN KEY (LopHocID)
         REFERENCES LOP_HOC (LopHocID) ON DELETE RESTRICT,
@@ -138,19 +169,25 @@ CREATE TABLE IF NOT EXISTS BUOI_DIEM_DANH (
         CHECK (BINARY TrangThai IN ('PLANNED', 'OPEN', 'LOCKED', 'CANCELLED'))
 ) ENGINE = InnoDB;
 
+-- Lưu một kết quả cho mỗi học sinh trong một buổi. Khóa ngoại ghép kiểm tra lớp và lần xếp lớp khớp nhau.
 CREATE TABLE IF NOT EXISTS CHI_TIET_DIEM_DANH (
     BuoiDiemDanhID INT NOT NULL,
+    HocSinhID INT NOT NULL,
+    LopHocID INT NOT NULL,
     XepLopID INT NOT NULL,
     TrangThai CHAR(1) NOT NULL,
     GhiChu VARCHAR(500) NULL,
-    PRIMARY KEY (BuoiDiemDanhID, XepLopID),
-    CONSTRAINT fk_chi_tiet_diem_danh_buoi FOREIGN KEY (BuoiDiemDanhID)
-        REFERENCES BUOI_DIEM_DANH (BuoiDiemDanhID) ON DELETE RESTRICT,
-    CONSTRAINT fk_chi_tiet_diem_danh_xep_lop FOREIGN KEY (XepLopID)
-        REFERENCES XEP_LOP (XepLopID) ON DELETE RESTRICT,
+    PRIMARY KEY (BuoiDiemDanhID, HocSinhID),
+    CONSTRAINT fk_chi_tiet_diem_danh_buoi_lop
+        FOREIGN KEY (BuoiDiemDanhID, LopHocID)
+        REFERENCES BUOI_DIEM_DANH (BuoiDiemDanhID, LopHocID) ON DELETE RESTRICT,
+    CONSTRAINT fk_chi_tiet_diem_danh_xep_lop_hoc_sinh_lop
+        FOREIGN KEY (XepLopID, HocSinhID, LopHocID)
+        REFERENCES XEP_LOP (XepLopID, HocSinhID, LopHocID) ON DELETE RESTRICT,
     CONSTRAINT chk_chi_tiet_diem_danh_trang_thai CHECK (BINARY TrangThai IN ('P', 'E', 'U'))
 ) ENGINE = InnoDB;
 
+-- Lưu người thao tác, thời điểm, đối tượng và dữ liệu trước hoặc sau thay đổi.
 CREATE TABLE IF NOT EXISTS NHAT_KY_THAO_TAC (
     NhatKyID BIGINT NOT NULL AUTO_INCREMENT,
     TaiKhoanID INT NOT NULL,
@@ -165,6 +202,7 @@ CREATE TABLE IF NOT EXISTS NHAT_KY_THAO_TAC (
         REFERENCES TAI_KHOAN (TaiKhoanID) ON DELETE RESTRICT
 ) ENGINE = InnoDB;
 
+-- Khởi tạo hai vai trò cần dùng khi tạo tài khoản.
 INSERT INTO VAI_TRO (MaVaiTro, TenVaiTro)
 VALUES ('ADMIN', 'Quản trị viên'), ('GVCN', 'Giáo viên chủ nhiệm')
 ON DUPLICATE KEY UPDATE TenVaiTro = VAI_TRO.TenVaiTro;
