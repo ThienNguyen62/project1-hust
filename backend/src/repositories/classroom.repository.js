@@ -3,10 +3,28 @@ export class ClassroomRepository {
     this.getPool = getPool;
   }
 
-  async list(yearId) {
+  async list(yearId, date) {
     const [rows] = await this.getPool().execute(
-      'SELECT LopHocID AS id, MaLop AS code, TenLop AS name, Khoi AS grade FROM LOP_HOC WHERE NamHocID = ? ORDER BY Khoi, MaLop',
-      [yearId],
+      `WITH selected_year AS (
+         SELECT NamHocID, GREATEST(TuNgay, LEAST(DenNgay, CAST(? AS DATE))) AS effectiveDate
+         FROM NAM_HOC WHERE NamHocID = ?
+       )
+       SELECT l.LopHocID AS id, l.MaLop AS code, l.TenLop AS name, l.Khoi AS grade,
+              DATE_FORMAT(n.effectiveDate, '%Y-%m-%d') AS effectiveDate,
+              (SELECT COUNT(DISTINCT x.HocSinhID) FROM XEP_LOP x
+               WHERE x.LopHocID = l.LopHocID AND x.TuNgay <= n.effectiveDate
+                 AND (x.DenNgay IS NULL OR x.DenNgay > n.effectiveDate)) AS size,
+              p.PhanCongID AS homeroomAssignmentId, g.HoTen AS teacher, g.MaGiaoVien AS teacherCode
+       FROM selected_year n JOIN LOP_HOC l ON l.NamHocID = n.NamHocID
+       LEFT JOIN PHAN_CONG_CHU_NHIEM p ON p.PhanCongID = (
+         SELECT current_assignment.PhanCongID FROM PHAN_CONG_CHU_NHIEM current_assignment
+         WHERE current_assignment.LopHocID = l.LopHocID AND current_assignment.TuNgay <= n.effectiveDate
+           AND (current_assignment.DenNgay IS NULL OR current_assignment.DenNgay > n.effectiveDate)
+         ORDER BY current_assignment.TuNgay DESC, current_assignment.PhanCongID DESC LIMIT 1
+       )
+       LEFT JOIN GIAO_VIEN g ON g.GiaoVienID = p.GiaoVienID
+       ORDER BY l.Khoi, l.MaLop`,
+      [date, yearId],
     );
     return rows;
   }

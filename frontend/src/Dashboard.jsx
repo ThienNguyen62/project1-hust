@@ -5,9 +5,11 @@ import Sidebar from './components/dashboard/Sidebar.jsx'
 import AcademicYearsPage from './components/academic-years/AcademicYearsPage.jsx'
 import ClassroomsPage from './components/classrooms/ClassroomsPage.jsx'
 import StudentsPage from './components/students/StudentsPage.jsx'
+import TeachersPage from './components/teachers/TeachersPage.jsx'
+import HomeroomPage from './components/teachers/HomeroomPage.jsx'
 import { HomePage, PlaceholderPage } from './components/dashboard/DashboardPages.jsx'
 import Icon from './components/shared/Icon.jsx'
-import { pages, home, academicYears, classrooms, students } from './navigation.js'
+import { pages, home, academicYears, classrooms, students, teachers, homeroom } from './navigation.js'
 import './App.css'
 
 function currentPage() {
@@ -84,7 +86,10 @@ function App({ user, onLogout, loggingOut, logoutError }) {
           {page === academicYears && (canManageSchool ? <AcademicYearsPage /> : <p>Bạn không có quyền truy cập chức năng này.</p>)}
           {page === classrooms && (canManageSchool ? <ClassroomsPage /> : <p>Bạn không có quyền truy cập chức năng này.</p>)}
           {page === students && (canManageSchool ? <StudentsPage /> : <p>Bạn không có quyền truy cập chức năng này.</p>)}
-          {page !== home && page !== academicYears && page !== classrooms && page !== students && <PlaceholderPage page={page} />}
+          {page === teachers && (canManageSchool ? <TeachersPage /> : <p>Bạn không có quyền truy cập chức năng này.</p>)}
+          {page === homeroom && <HomeroomPage canManage={canManageSchool} />}
+          {page !== home && page !== academicYears && page !== classrooms && page !== students && page !== teachers && page !== homeroom &&
+            <PlaceholderPage page={page} />}
         </main>
       </div>
     </div>

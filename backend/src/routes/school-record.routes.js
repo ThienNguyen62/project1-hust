@@ -15,7 +15,8 @@ export function recordRouter(path, service, { createOnly = false, listFilters } 
     return id === undefined ? [] : [readId(id)];
   };
   router.get(path, async (req, res) => {
-    const args = listFilters ? [listFilters(req.query)] : scope(req);
+    const args = scope(req);
+    if (listFilters) args.push(listFilters(req.query));
     res.json({ data: await service.list(...args) });
   });
   router.post(path, async (req, res) => {

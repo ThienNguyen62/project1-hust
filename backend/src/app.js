@@ -10,6 +10,11 @@ import { ClassroomRepository } from './repositories/classroom.repository.js';
 import { ClassroomService } from './services/classroom.service.js';
 import { StudentRepository } from './repositories/student.repository.js';
 import { StudentService } from './services/student.service.js';
+import { TeacherRepository } from './repositories/teacher.repository.js';
+import { TeacherService } from './services/teacher.service.js';
+import { HomeroomRepository } from './repositories/homeroom.repository.js';
+import { HomeroomService } from './services/homeroom.service.js';
+import { homeroomRouter } from './routes/homeroom.routes.js';
 import { EnrollmentRepository } from './repositories/enrollment.repository.js';
 import { EnrollmentService } from './services/enrollment.service.js';
 import { getPool } from './config/database.js';
@@ -33,10 +38,14 @@ app.use('/api', createAuthRouter(auth));
 app.use('/api/academic-years', auth.requireSession, auth.requireAdmin);
 app.use('/api', academicYearRoutes);
 app.use('/api', recordRouter('/academic-years/:yearId/semesters', new SemesterService(new SemesterRepository(getPool))));
-app.use('/api', recordRouter('/academic-years/:yearId/classes', new ClassroomService(new ClassroomRepository(getPool))));
+app.use('/api', recordRouter('/academic-years/:yearId/classes', new ClassroomService(new ClassroomRepository(getPool)),
+  { listFilters: ({ date }) => date }));
 app.use('/api/students', auth.requireSession, auth.requireAdmin);
 app.use('/api', studentRouter(new StudentService(new StudentRepository(getPool))));
 app.use('/api', enrollmentRouter(new EnrollmentService(new EnrollmentRepository(getPool))));
+app.use('/api/teachers', auth.requireSession, auth.requireAdmin);
+app.use('/api', recordRouter('/teachers', new TeacherService(new TeacherRepository(getPool))));
+app.use('/api', homeroomRouter(new HomeroomService(new HomeroomRepository(getPool)), auth));
 
 app.use((req, res) => {
   res.status(404).json({ status: 'error', message: 'Route not found' });

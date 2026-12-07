@@ -1,0 +1,80 @@
+.homeroom-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.homeroom-controls label {
+  align-items: start;
+  display: grid;
+  gap: 5px;
+  font-weight: 600;
+}
+.homeroom-controls :is(input, select) {
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid var(--classroom-border);
+  border-radius: 8px;
+  background: white;
+  font: inherit;
+  font-weight: 400;
+  color: inherit;
+}
+.homeroom-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.homeroom-overview div {
+  padding: 12px 16px;
+  border: 1px solid var(--classroom-border);
+  border-radius: 12px;
+  background: white;
+}
+.homeroom-overview div:first-child { background: #eaf2ff; }
+.homeroom-overview dd { margin: 4px 0 0; font-size: 1.55rem; font-weight: 750; }
+.homeroom-workspace, .homeroom-teacher-history { display: grid; gap: 16px; align-items: start; }
+.homeroom-workspace.has-history { grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr); }
+.homeroom-panel {
+  min-width: 0;
+  border: 1px solid var(--classroom-border);
+  border-radius: 12px;
+  background: white;
+  overflow: hidden;
+}
+.homeroom-panel > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--classroom-border);
+}
+.homeroom-panel h2 { font-size: 1rem; margin: 0; }
+.homeroom-panel :is(small, header > span, .homeroom-history span) { color: #53637b; }
+.homeroom-table { overflow-x: auto; }
+.homeroom-table table { width: 100%; border-collapse: collapse; min-width: 440px; }
+.homeroom-table thead { background: #f1f5fc; text-align: left; }
+.homeroom-table :is(th, td) { padding: 12px 16px; border-bottom: 1px solid var(--classroom-border); }
+.homeroom-table small { display: block; margin-top: 3px; }
+.homeroom-table tr:last-child td { border-bottom: 0; }
+.homeroom-unassigned { color: #765015; background: #fff4dd; border-radius: 6px; padding: 3px 7px; }
+.homeroom-actions { white-space: nowrap; }
+.homeroom .homeroom-actions button, .homeroom button.homeroom-link {
+  margin: 0 6px 0 0;
+  padding: 6px 9px;
+  border: 1px solid #aac3f3;
+  background: #eef4ff;
+  color: #1748b3;
+}
+.homeroom button.homeroom-link { border-color: transparent; background: transparent; }
+.homeroom-history { margin: 0; padding: 0 16px; list-style: none; }
+.homeroom-history li { display: grid; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--classroom-border); }
+.homeroom-history li:last-child { border-bottom: 0; }
+.homeroom-history p { margin: 0; }
+.homeroom-history button { justify-self: start; }
+.homeroom-empty { margin: 16px; }
+.homeroom-message { margin: 0; color: #146342; }
+@media (max-width: 900px) {
+  .homeroom-workspace.has-history { grid-template-columns: 1fr; }
+}

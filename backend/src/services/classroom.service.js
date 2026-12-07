@@ -1,12 +1,16 @@
 import { recordError } from './record-error.js';
+import { isValidDate } from './academic-year.service.js';
+
+const schoolDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' });
 
 export class ClassroomService {
   constructor(repository) {
     this.repository = repository;
   }
 
-  list(yearId) {
-    return this.repository.list(yearId);
+  list(yearId, date = schoolDate.format(new Date())) {
+    if (!isValidDate(date)) throw recordError(400, 'Ngày xem lớp không hợp lệ.');
+    return this.repository.list(yearId, date);
   }
 
   async save(yearId, input, id) {

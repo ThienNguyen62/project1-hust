@@ -139,7 +139,8 @@ WHERE @seed_nam_hoc_id IS NOT NULL;
 INSERT INTO TAI_KHOAN (MaVaiTro, TenDangNhap, MatKhauBam, TrangThai)
 VALUES
     ('ADMIN', 'admin-demo', 'scrypt$8622bd8cc2f4882cf0e6f3c6d0aa34a0$e8317582b222314d41eab91f2af4cd0a9f0744cf665fe6a3011e3096b8abd08aa903ff8d12f840334b5bad79e8c3d3ee60b18e509b210650c739d9603cc7ee9c', 'ACTIVE'),
-    ('GVCN', 'gvcn-demo-locked', 'scrypt$2ce7f3b7991c663c39637abfd11cc61b$83979436b02f0e855ba351a1aebde8ef0a1983c5bcf531ccad41263c54e9196495b752435edbd39968a26f3eaf21d8b9aa8e47d522f5dc35b3f3ab1fd281dd98', 'LOCKED')
+    ('GVCN', 'gvcn-demo-locked', 'scrypt$2ce7f3b7991c663c39637abfd11cc61b$83979436b02f0e855ba351a1aebde8ef0a1983c5bcf531ccad41263c54e9196495b752435edbd39968a26f3eaf21d8b9aa8e47d522f5dc35b3f3ab1fd281dd98', 'LOCKED'),
+    ('GVCN', 'gvcn-phancong-demo', 'scrypt$db18b8624f03483ec38d749df0d2350b$0e5279e9e6cc9c1d1525f0155a790b4d69755e0381c0d04caa25e5acb76600d129538d196a65492b0eb3668ce0de1f2fe78acfb2c8e2475bceed4aaf1c88d939', 'ACTIVE')
 ON DUPLICATE KEY UPDATE TaiKhoanID = TAI_KHOAN.TaiKhoanID;
 
 -- seed:statement
@@ -232,6 +233,64 @@ WHERE h.MaHocSinh = 'HS-2029-0004'
   AND n.TuNgay < n.DenNgay
   AND (SELECT COUNT(*) FROM LOP_HOC mau
        WHERE mau.NamHocID = n.NamHocID AND mau.MaLop IN ('10-XL-MAU-1', '10-XL-MAU-2')) = 2
+  AND NOT EXISTS (SELECT 1 FROM XEP_LOP x WHERE x.HocSinhID = h.HocSinhID);
+
+-- seed:statement
+-- Hồ sơ giáo viên để thử tìm kiếm, sửa và xóa. Email và điện thoại có thể bỏ trống.
+INSERT INTO GIAO_VIEN (MaGiaoVien, HoTen, Email, SoDienThoai)
+VALUES
+    ('GV-MAU-01', 'Nguyễn Thị Minh Hà', 'minhha@example.test', '0900000001'),
+    ('GV-MAU-02', 'Trần Quốc Dũng', NULL, NULL)
+ON DUPLICATE KEY UPDATE GiaoVienID = GIAO_VIEN.GiaoVienID;
+
+-- seed:statement
+-- Hồ sơ đã liên kết tài khoản mẫu để thử hiển thị và chặn xóa.
+INSERT INTO GIAO_VIEN (MaGiaoVien, HoTen, Email, TaiKhoanID)
+SELECT 'GV-MAU-03', 'Lê Thanh Hương', 'thanhhuong@example.test', t.TaiKhoanID
+FROM TAI_KHOAN t
+WHERE t.TenDangNhap = 'gvcn-demo-locked' AND t.MaVaiTro = 'GVCN'
+  AND NOT EXISTS (
+      SELECT 1 FROM GIAO_VIEN g WHERE g.MaGiaoVien = 'GV-MAU-03' OR g.TaiKhoanID = t.TaiKhoanID
+  );
+
+-- seed:statement
+-- Liên kết hồ sơ riêng với tài khoản GVCN thử quyền tra cứu trên database phát triển.
+INSERT INTO GIAO_VIEN (MaGiaoVien, HoTen, TaiKhoanID)
+SELECT 'GV-PC-MAU-01', 'Phạm Mai Lan', t.TaiKhoanID
+FROM TAI_KHOAN t
+WHERE t.TenDangNhap = 'gvcn-phancong-demo' AND t.MaVaiTro = 'GVCN'
+  AND NOT EXISTS (
+      SELECT 1 FROM GIAO_VIEN g WHERE g.MaGiaoVien = 'GV-PC-MAU-01' OR g.TaiKhoanID = t.TaiKhoanID
+  );
+
+-- seed:statement
+-- Phân công đầu kỳ để thử thay GVCN và xem lịch sử. Giữ nguyên lịch sử đã có.
+INSERT INTO PHAN_CONG_CHU_NHIEM (GiaoVienID, LopHocID, TuNgay, DenNgay)
+SELECT g.GiaoVienID, l.LopHocID, n.TuNgay, NULL
+FROM GIAO_VIEN g
+JOIN NAM_HOC n ON n.MaNamHoc = '2029-2030'
+JOIN LOP_HOC l ON l.NamHocID = n.NamHocID AND l.MaLop = '10-XL-MAU-1'
+WHERE g.MaGiaoVien = 'GV-PC-MAU-01'
+  AND NOT EXISTS (SELECT 1 FROM PHAN_CONG_CHU_NHIEM p WHERE p.LopHocID = l.LopHocID);
+
+-- seed:statement
+-- Lớp 10A1 năm 2030-2031 có dữ liệu để thử cột GVCN trong danh sách lớp.
+INSERT INTO PHAN_CONG_CHU_NHIEM (GiaoVienID, LopHocID, TuNgay, DenNgay)
+SELECT g.GiaoVienID, l.LopHocID, n.TuNgay, NULL
+FROM GIAO_VIEN g
+JOIN NAM_HOC n ON n.MaNamHoc = '2030-2031'
+JOIN LOP_HOC l ON l.NamHocID = n.NamHocID AND l.MaLop = '10A1'
+WHERE g.MaGiaoVien = 'GV-MAU-01'
+  AND NOT EXISTS (SELECT 1 FROM PHAN_CONG_CHU_NHIEM p WHERE p.LopHocID = l.LopHocID);
+
+-- seed:statement
+-- Hai học sinh mẫu chưa xếp lớp giúp kiểm tra sĩ số 10A1.
+INSERT INTO XEP_LOP (HocSinhID, LopHocID, TuNgay, DenNgay)
+SELECT h.HocSinhID, l.LopHocID, n.TuNgay, NULL
+FROM HOC_SINH h
+JOIN NAM_HOC n ON n.MaNamHoc = '2030-2031'
+JOIN LOP_HOC l ON l.NamHocID = n.NamHocID AND l.MaLop = '10A1'
+WHERE h.MaHocSinh IN ('HS-2025-0032', 'HS-2025-0033')
   AND NOT EXISTS (SELECT 1 FROM XEP_LOP x WHERE x.HocSinhID = h.HocSinhID);
 
 -- seed:statement

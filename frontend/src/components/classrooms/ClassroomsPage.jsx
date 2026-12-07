@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { listAcademicYears } from '../../api/academic-years.js'
 import SchoolRecords from '../shared/SchoolRecords.jsx'
 import Icon from '../shared/Icon.jsx'
+import { defaultClassDate } from './school-date.js'
 import './ClassroomsPage.css'
 
 const grades = [10, 11, 12]
@@ -18,6 +19,7 @@ function toPayload(form) {
 export default function ClassroomsPage() {
   const [years, setYears] = useState(null)
   const [yearId, setYearId] = useState('')
+  const [date, setDate] = useState('')
   const [grade, setGrade] = useState('')
   const [search, setSearch] = useState('')
   const [error, setError] = useState('')
@@ -36,6 +38,7 @@ export default function ClassroomsPage() {
   }, [attempt])
 
   const year = years?.find((item) => String(item.id) === yearId)
+  const viewDate = date || defaultClassDate(year)
   const keyword = search.trim().toLocaleLowerCase('vi')
   const title = <h1 id="classrooms-heading"><Icon name="users" /> Quản lý lớp học</h1>
 
@@ -49,13 +52,14 @@ export default function ClassroomsPage() {
       {!years && !error && <p role="status">Đang tải năm học…</p>}
       {years?.length === 0 && <p>Hãy tạo năm học trước khi thêm lớp.</p>}
       {year && (
-        <SchoolRecords key={yearId} path={`/academic-years/${yearId}/classes`} label="lớp học"
+        <SchoolRecords key={`${yearId}:${viewDate}`} path={`/academic-years/${yearId}/classes`}
+          listPath={`/academic-years/${yearId}/classes?date=${viewDate}`} label="lớp học"
           fields={fields} toPayload={toPayload} pageSize={4} filterKey={`${grade}:${keyword}`}
           columns={[
             ...fields,
             { name: 'year', label: 'Năm học', display: () => year.code },
-            { name: 'size', label: 'Sĩ số', display: () => '—' },
-            { name: 'teacher', label: 'GVCN', display: () => '—' },
+            { name: 'size', label: 'Sĩ số' },
+            { name: 'teacher', label: 'GVCN', display: (value) => value || 'Chưa phân công' },
           ]}
           formContext={<label>Năm học <input value={year.code} readOnly /></label>}
           filter={(row) => (!grade || row.grade === Number(grade)) &&
@@ -80,10 +84,20 @@ export default function ClassroomsPage() {
                   <option value="">Tất cả khối</option>
                   {grades.map((value) => <option key={value} value={value}>Khối {value}</option>)}
                 </select>
-                <select aria-label="Năm học" value={yearId} onChange={(event) => setYearId(event.target.value)}>
+                <select aria-label="Năm học" value={yearId} onChange={(event) => {
+                  setYearId(event.target.value)
+                  setDate('')
+                }}>
                   {years.map((item) => <option key={item.id} value={item.id}>Năm học: {item.code}</option>)}
                 </select>
               </div>
+              <label className="classrooms-date">Ngày xem sĩ số và GVCN
+                <input type="date" value={viewDate} min={year.startDate} max={year.endDate}
+                  onChange={(event) => {
+                    const next = event.target.value
+                    if (next >= year.startDate && next <= year.endDate) setDate(next)
+                  }} />
+              </label>
             </>
           )} />
       )}

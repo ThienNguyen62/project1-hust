@@ -1,9 +1,9 @@
 ﻿import { useState } from 'react'
-import { academicYears, classrooms, home, students, tasks, utilities } from '../../navigation.js'
+import { academicYears, classrooms, home, students, tasks, teachers, utilities } from '../../navigation.js'
 import Icon from '../shared/Icon.jsx'
 import logo from '../../assets/logo.png'
 
-const adminTasks = new Set([academicYears, classrooms, students])
+const adminTasks = new Set([academicYears, classrooms, students, teachers])
 
 function NavigationItem({ item, current, onNavigate }) {
   return (

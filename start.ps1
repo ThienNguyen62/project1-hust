@@ -105,17 +105,17 @@ try {
         $authHeaders['Access-Control-Allow-Credentials'] -ne 'true') {
         throw "Backend on fixed port $apiPort failed the auth/CORS check for $appUrl. Check the listener and restart Project I on port $apiPort."
     }
-    foreach ($resource in @('classes', 'semesters')) {
+    foreach ($route in @('academic-years/0/classes', 'academic-years/0/semesters', 'teachers', 'homeroom-assignments')) {
         $statusCode = $null
         try {
-            $result = Invoke-WebRequest -Uri "$apiUrl/academic-years/0/$resource" -UseBasicParsing -TimeoutSec 5
+            $result = Invoke-WebRequest -Uri "$apiUrl/$route" -UseBasicParsing -TimeoutSec 5
             $statusCode = [int]$result.StatusCode
         } catch {
             if (-not $_.Exception.Response) { throw }
             $statusCode = [int]$_.Exception.Response.StatusCode
         }
         if ($statusCode -ne 401) {
-            throw "Backend on fixed port $apiPort failed the authentication check for $resource (HTTP $statusCode)."
+            throw "Backend on fixed port $apiPort failed the check for /api/$route (HTTP $statusCode). Restart the Project I backend if an older version is running."
         }
     }
 
