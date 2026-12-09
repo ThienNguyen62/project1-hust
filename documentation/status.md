@@ -2,7 +2,8 @@
 
 ## Cập nhật 09/12/2026
 
-- Các bảng dashboard dùng chung phân trang tối đa 10 dòng, căn giữa nội dung và viền đậm hơn. Menu Admin có mục chờ **Phân quyền người dùng**. Nhóm **Tiện ích** có hai mục chờ **Chức năng 1** và **Chức năng 2**.
+- Các bảng dashboard dùng chung phân trang tối đa 10 dòng, căn giữa nội dung và viền đậm hơn. Sidebar cho nhãn dài xuống dòng và ẩn biểu tượng cấp 2/3 khi mở rộng. Nhóm **Tiện ích** có hai mục chờ **Chức năng 1** và **Chức năng 2**.
+- F1.5 đã triển khai **Danh sách vai trò** và **Phân cấp cho tài khoản**. Admin có các quyền nghiệp vụ cố định. Backend kiểm tra quyền từng API, bảo vệ Admin hoạt động cuối cùng và ghi nhật ký. Đã kiểm thử HTTP trên MySQL riêng, xác nhận migration 005 trên database phát triển, đăng nhập GVCN và đọc danh sách với phiên Admin qua API. Lint và build đạt. Còn nghiệm thu thao tác trên trình duyệt. [Phân quyền người dùng](note/note13.md)
 
 - F3.2 đã có API tra cứu học sinh theo lớp và ngày cho GVCN, dùng lịch sử phân công và xếp lớp. Đã kiểm tra HTTP trên MySQL với dữ liệu mẫu, gồm ngày chuyển lớp, ngoài phạm vi, thiếu phiên và đầu vào sai. Giao diện **Lớp tôi phụ trách** đã nối API, qua lint và build. Còn nghiệm thu thao tác trên web. [Tra cứu học sinh](note/note7.md)
 - Bảng học sinh của GVCN đã có thêm ngày sinh và giới tính. Đã đối chiếu hai trường với hồ sơ mẫu trên MySQL và kiểm tra lại phạm vi phân công.

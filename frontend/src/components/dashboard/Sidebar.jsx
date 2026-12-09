@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react'
-import { academicYears, classrooms, home, students, tasks, teachers, userPermissions, utilities, utilityItems } from '../../navigation.js'
+import { academicYears, classrooms, home, students, tasks, teachers, userPermissions, permissionItems, utilities, utilityItems } from '../../navigation.js'
 import Icon from '../shared/Icon.jsx'
 import logo from '../../assets/logo.png'
 
@@ -17,6 +17,7 @@ function NavigationItem({ item, current, onNavigate }) {
 
 export default function Sidebar({ page, collapsed, canManageSchool, onToggle, onClose, onNavigate }) {
   const [open, setOpen] = useState(true)
+  const [permissionsOpen, setPermissionsOpen] = useState(() => [userPermissions, ...permissionItems].includes(page))
   const [utilitiesOpen, setUtilitiesOpen] = useState(true)
   const toggleLabel = collapsed ? 'Mở rộng thanh điều hướng' : 'Thu gọn thanh điều hướng'
 
@@ -36,7 +37,20 @@ export default function Sidebar({ page, collapsed, canManageSchool, onToggle, on
         </button>
         <div className="task-links" id="task-links" hidden={!open}>
           {tasks.filter((task) => canManageSchool || !adminTasks.has(task)).map((task) => (
-            <NavigationItem key={task.href} item={task} current={page === task} onNavigate={onNavigate} />
+            task === userPermissions ? <div key={task.href}>
+              <button className="nav-item task-toggle" type="button" aria-controls="permission-links"
+                aria-expanded={permissionsOpen} aria-label={task.label} title={task.label}
+                onClick={() => setPermissionsOpen(!permissionsOpen)}>
+                <Icon name={task.icon} />
+                <span className="nav-label">{task.label}</span>
+                <Icon name="chevron" className="chevron" />
+              </button>
+              <div className="task-links" id="permission-links" hidden={!permissionsOpen}>
+                {permissionItems.map((item) => (
+                  <NavigationItem key={item.href} item={item} current={page === item} onNavigate={onNavigate} />
+                ))}
+              </div>
+            </div> : <NavigationItem key={task.href} item={task} current={page === task} onNavigate={onNavigate} />
           ))}
         </div>
         <button className="nav-item task-toggle" type="button" aria-controls="utility-links"

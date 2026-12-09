@@ -63,6 +63,7 @@ export default function AttendancePanel({ classroomId, minDate, maxDate, initial
   const current = result?.key === key ? result : null
   const sessionStatus = current?.session?.status
   const editable = current?.canWrite && !['LOCKED', 'CANCELLED'].includes(sessionStatus)
+  const canLock = current?.canLock && !['LOCKED', 'CANCELLED'].includes(sessionStatus)
   const entries = (current?.students ?? []).flatMap((student) => {
     const value = draft[student.id]
     if (!value || (value.status === (student.status ?? '') && value.note === (student.note ?? ''))) return []
@@ -146,7 +147,7 @@ export default function AttendancePanel({ classroomId, minDate, maxDate, initial
           {sessionStatuses[sessionStatus] || 'Chưa có buổi điểm danh.'}
           {' · '}{current.students.filter(({ status }) => status).length}/{current.students.length} học sinh đã ghi
         </p>
-        {!current.canWrite && <p className="homeroom-empty">Bạn có quyền xem theo lịch sử phân công.</p>}
+        {!current.canWrite && !current.canLock && <p className="homeroom-empty">Bạn có quyền xem buổi điểm danh này.</p>}
         {current.students.length ? <PaginatedTable className="homeroom-table" rows={current.students} filterKey={key}>
           {(shown) => <table aria-label="Kết quả điểm danh">
             <thead><tr><th>Mã học sinh</th><th>Họ và tên</th><th>Trạng thái</th><th>Ghi chú</th></tr></thead>
@@ -167,18 +168,18 @@ export default function AttendancePanel({ classroomId, minDate, maxDate, initial
           </table>}
         </PaginatedTable> : <p className="homeroom-empty">Không có học sinh trong phạm vi buổi.</p>}
         <div className="homeroom-controls homeroom-actions">
-          {editable && current.students.length > 0 && <>
-            <button type="button" disabled={busy || !entries.length} onClick={() => submit('results')}>Lưu điểm danh</button>
-            <button type="button" disabled={busy || Boolean(entries.length)} onClick={() => submit('lock')}>Chốt buổi</button>
-          </>}
+          {editable && current.students.length > 0 &&
+            <button type="button" disabled={busy || !entries.length} onClick={() => submit('results')}>Lưu điểm danh</button>}
+          {canLock && current.students.length > 0 &&
+            <button type="button" disabled={busy || Boolean(entries.length)} onClick={() => submit('lock')}>Chốt buổi</button>}
           {isAdmin && sessionStatus === 'LOCKED' &&
             <button type="button" disabled={busy} onClick={() => submit('unlock')}>Mở khóa</button>}
-          {current.session && <button type="button" aria-expanded={showHistory} onClick={() => setShowHistory(!showHistory)}>
+          {current.session && current.canViewHistory && <button type="button" aria-expanded={showHistory} onClick={() => setShowHistory(!showHistory)}>
             {showHistory ? 'Ẩn lịch sử điểm danh' : 'Lịch sử điểm danh'}
           </button>}
           <button type="button" disabled={busy} onClick={() => changeScope(setAttempt, attempt + 1)}>Tải lại</button>
         </div>
-        {current.session && showHistory && <History key={`${key}:${historyRevision}`}
+        {current.session && current.canViewHistory && showHistory && <History key={`${key}:${historyRevision}`}
           classroomId={classroomId} date={date} period={period} />}
       </>}
     </section>

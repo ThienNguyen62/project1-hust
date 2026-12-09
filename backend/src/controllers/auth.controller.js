@@ -13,7 +13,7 @@ function cookieOptions(req) {
   return { httpOnly: true, sameSite: 'lax', secure: req.secure, path: '/api' };
 }
 
-export function createAuthController(authService, accountRepository, clientOrigin) {
+export function createAuthController(authService, accountRepository, clientOrigin, permissionRepository) {
   function checkOrigin(req, res, next) {
     if (req.get('Origin') !== clientOrigin) {
       return res.status(403).json({ message: 'Nguồn yêu cầu không hợp lệ.' });
@@ -70,7 +70,16 @@ export function createAuthController(authService, accountRepository, clientOrigi
       endSession(id);
       return res.status(401).json({ message: 'Vui lòng đăng nhập lại.' });
     }
-    req.user = user;
+    let permissions = [];
+    if (user.role === 'GVCN') {
+      try {
+        permissions = await permissionRepository.listEnabled(user.role);
+      } catch (error) {
+        // A database awaiting migration never grants configurable permissions.
+        if (error.code !== 'ER_NO_SUCH_TABLE') throw error;
+      }
+    }
+    req.user = { ...user, permissions };
     next();
   }
 
@@ -82,11 +91,18 @@ export function createAuthController(authService, accountRepository, clientOrigi
     return checkOrigin(req, res, next);
   }
 
+  function requirePermission(code) {
+    return (req, res, next) => {
+      if (req.user.role === 'ADMIN' || req.user.permissions.includes(code)) return next();
+      return res.status(403).json({ message: 'Vai trò của bạn chưa được cấp quyền thực hiện thao tác này.' });
+    };
+  }
+
   function logout(req, res) {
     endSession(readSessionId(req));
     res.clearCookie(cookieName, cookieOptions(req));
     return res.sendStatus(204);
   }
 
-  return { checkOrigin, login, requireSession, requireAdmin, logout };
+  return { checkOrigin, login, requireSession, requireAdmin, requirePermission, logout };
 }

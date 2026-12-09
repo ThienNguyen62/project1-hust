@@ -8,6 +8,7 @@ Các file đánh số dùng để cập nhật database đã có từ trước. 
 | [002_login_sessions.sql](002_login_sessions.sql) | Tạo bảng phiên cho schema; luồng xác thực hiện dùng phiên trong bộ nhớ. | [schema.sql](../schema.sql), [session.service.js](../../backend/src/services/session.service.js) |
 | [003_attendance_detail_keys.sql](003_attendance_detail_keys.sql) | Bổ sung khóa ghép để chi tiết điểm danh khớp lớp và bản ghi xếp lớp. | [schema.sql](../schema.sql), [attendance.repository.js](../../backend/src/repositories/attendance.repository.js) |
 | [004_student_code_format.sql](004_student_code_format.sql) | Cập nhật ràng buộc định dạng mã học sinh cho database cũ. | [schema.sql](../schema.sql), [student.service.js](../../backend/src/services/student.service.js) |
+| [005_role_permissions.sql](005_role_permissions.sql) | Tạo bảng cấu hình quyền và khởi tạo các quyền GVCN hiện có. | [schema.sql](../schema.sql), [permission.repository.js](../../backend/src/repositories/permission.repository.js) |
 
 Quay lại [Cơ sở dữ liệu](../README.md).
 

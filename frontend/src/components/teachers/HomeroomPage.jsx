@@ -82,7 +82,7 @@ function HomeroomStudents({ assignment }) {
   )
 }
 
-export default function HomeroomPage({ canManage }) {
+export default function HomeroomPage({ canManage, permissions = [] }) {
   const [history, setHistory] = useState([])
   const [years, setYears] = useState([])
   const [yearId, setYearId] = useState('')
@@ -256,20 +256,20 @@ export default function HomeroomPage({ canManage }) {
               <header><h2>{row.classroomCode} · {row.classroomName}</h2><span>{row.yearCode}</span></header>
               <History rows={[row]} />
               <div className="homeroom-controls">
-                <button type="button" className="homeroom-link" aria-expanded={selectedId === row.id}
+                {permissions.includes('students.read') && <button type="button" className="homeroom-link" aria-expanded={selectedId === row.id}
                   onClick={() => {
                     setAttendanceId(null)
                     setSelectedId(selectedId === row.id ? null : row.id)
                   }}>
                   {selectedId === row.id ? 'Ẩn danh sách học sinh' : 'Xem danh sách học sinh'}
-                </button>
-                <button type="button" className="homeroom-link" aria-expanded={attendanceId === row.id}
+                </button>}
+                {permissions.includes('attendance.read') && <button type="button" className="homeroom-link" aria-expanded={attendanceId === row.id}
                   onClick={() => {
                     setSelectedId(null)
                     setAttendanceId(attendanceId === row.id ? null : row.id)
                   }}>
                   {attendanceId === row.id ? 'Đóng điểm danh' : 'Điểm danh'}
-                </button>
+                </button>}
               </div>
               {selectedId === row.id && <HomeroomStudents assignment={row} />}
               {attendanceId === row.id && <AttendancePanel classroomId={row.classroomId} minDate={row.startDate}

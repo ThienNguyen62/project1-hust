@@ -7,9 +7,10 @@ import ClassroomsPage from './components/classrooms/ClassroomsPage.jsx'
 import StudentsPage from './components/students/StudentsPage.jsx'
 import TeachersPage from './components/teachers/TeachersPage.jsx'
 import HomeroomPage from './components/teachers/HomeroomPage.jsx'
+import UserPermissionsPage from './components/permissions/UserPermissionsPage.jsx'
 import { HomePage, PlaceholderPage } from './components/dashboard/DashboardPages.jsx'
 import Icon from './components/shared/Icon.jsx'
-import { pages, home, academicYears, classrooms, students, teachers, homeroom, userPermissions } from './navigation.js'
+import { pages, home, academicYears, classrooms, students, teachers, homeroom, userPermissions, permissionItems } from './navigation.js'
 import './App.css'
 
 function currentPage() {
@@ -87,11 +88,13 @@ function App({ user, onLogout, loggingOut, logoutError }) {
           {page === classrooms && (canManageSchool ? <ClassroomsPage /> : <p>Bạn không có quyền truy cập chức năng này.</p>)}
           {page === students && (canManageSchool ? <StudentsPage /> : <p>Bạn không có quyền truy cập chức năng này.</p>)}
           {page === teachers && (canManageSchool ? <TeachersPage /> : <p>Bạn không có quyền truy cập chức năng này.</p>)}
-          {page === homeroom && <HomeroomPage canManage={canManageSchool} />}
-          {page !== home && page !== academicYears && page !== classrooms && page !== students && page !== teachers && page !== homeroom &&
-            (page === userPermissions && !canManageSchool
+          {page === homeroom && <HomeroomPage canManage={canManageSchool} permissions={user.permissions} />}
+          {[userPermissions, ...permissionItems].includes(page) &&
+            (!canManageSchool
               ? <p>Bạn không có quyền truy cập chức năng này.</p>
-              : <PlaceholderPage page={page} />)}
+              : <UserPermissionsPage key={page.href} accounts={page === permissionItems[1]} userId={user.id} />)}
+          {![home, academicYears, classrooms, students, teachers, homeroom, userPermissions, ...permissionItems].includes(page) &&
+            <PlaceholderPage page={page} />}
         </main>
       </div>
     </div>

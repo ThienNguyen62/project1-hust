@@ -12,6 +12,17 @@ CREATE TABLE IF NOT EXISTS VAI_TRO (
     PRIMARY KEY (MaVaiTro)
 ) ENGINE = InnoDB;
 
+-- Lưu các quyền bật/tắt cho vai trò có thể cấu hình.
+CREATE TABLE IF NOT EXISTS VAI_TRO_QUYEN (
+    MaVaiTro VARCHAR(12) NOT NULL,
+    MaQuyen VARCHAR(40) NOT NULL,
+    Bat BOOLEAN NOT NULL DEFAULT TRUE,
+    PRIMARY KEY (MaVaiTro, MaQuyen),
+    CONSTRAINT fk_vai_tro_quyen_vai_tro FOREIGN KEY (MaVaiTro)
+        REFERENCES VAI_TRO (MaVaiTro) ON DELETE RESTRICT,
+    CONSTRAINT chk_vai_tro_quyen_bat CHECK (Bat IN (0, 1))
+) ENGINE = InnoDB;
+
 -- Lưu thông tin đăng nhập, mật khẩu đã băm, vai trò và trạng thái tài khoản.
 CREATE TABLE IF NOT EXISTS TAI_KHOAN (
     TaiKhoanID INT NOT NULL AUTO_INCREMENT,
@@ -211,3 +222,11 @@ CREATE TABLE IF NOT EXISTS NHAT_KY_THAO_TAC (
 INSERT INTO VAI_TRO (MaVaiTro, TenVaiTro)
 VALUES ('ADMIN', 'Quản trị viên'), ('GVCN', 'Giáo viên chủ nhiệm')
 ON DUPLICATE KEY UPDATE TenVaiTro = VAI_TRO.TenVaiTro;
+
+INSERT INTO VAI_TRO_QUYEN (MaVaiTro, MaQuyen, Bat) VALUES
+    ('GVCN', 'students.read', 1),
+    ('GVCN', 'attendance.read', 1),
+    ('GVCN', 'attendance.write', 1),
+    ('GVCN', 'attendance.lock', 1),
+    ('GVCN', 'attendance.history', 1)
+ON DUPLICATE KEY UPDATE Bat = VAI_TRO_QUYEN.Bat;

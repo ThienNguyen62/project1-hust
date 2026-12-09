@@ -16,6 +16,7 @@ Mở service để tìm quy tắc nghiệp vụ, điều kiện từ chối và 
 | [session.service.js](session.service.js) | Tạo, tra cứu, hết hạn và hủy phiên trong bộ nhớ của tiến trình API. | [auth.controller.js](../controllers/auth.controller.js) |
 | [student.service.js](student.service.js) | Kiểm tra hồ sơ học sinh và quyền gọi tra cứu theo phân công GVCN. | [school-record.routes.js](../routes/school-record.routes.js), [student.repository.js](../repositories/student.repository.js) |
 | [teacher.service.js](teacher.service.js) | Kiểm tra đầu vào hồ sơ giáo viên và xử lý lỗi khi lưu hoặc xóa. | [school-record.routes.js](../routes/school-record.routes.js), [teacher.repository.js](../repositories/teacher.repository.js) |
+| [permission.service.js](permission.service.js) | Định nghĩa quyền GVCN, kiểm tra thay đổi vai trò và bảo vệ Admin hoạt động cuối cùng. | [permission.routes.js](../routes/permission.routes.js), [permission.repository.js](../repositories/permission.repository.js) |
 
 Quay lại [Mã nguồn backend](../README.md).
 

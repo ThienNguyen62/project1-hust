@@ -44,7 +44,7 @@ export function recordRouter(path, service, { createOnly = false, listFilters } 
 
 export function studentRouter(service, auth) {
   const router = Router();
-  router.get('/homeroom/students', auth.requireSession, async (req, res, next) => {
+  router.get('/homeroom/students', auth.requireSession, auth.requirePermission('students.read'), async (req, res, next) => {
     try {
       const classroomId = readId(req.query.classroomId);
       const data = await service.listForHomeroom(req.user, { classroomId, date: req.query.date });
@@ -72,14 +72,22 @@ export function attendanceRouter(service, auth) {
       const classroomId = readId(write && Number.isInteger(source.classroomId)
         ? String(source.classroomId) : source.classroomId);
       const { date, period, entries } = source;
-      res.json({ data: await service[operation](req.user, { classroomId, date, period, entries }) });
+      const data = await service[operation](req.user, { classroomId, date, period, entries });
+      if (operation !== 'listHistory') {
+        const allowed = (code) => req.user.role === 'ADMIN' || req.user.permissions.includes(code);
+        data.canLock = data.canWrite && allowed('attendance.lock');
+        data.canWrite = data.canWrite && allowed('attendance.write');
+        data.canViewHistory = allowed('attendance.history');
+      }
+      res.json({ data });
     };
   }
+  router.use('/attendance', auth.requirePermission('attendance.read'));
   router.get('/attendance/scope', handle('findScope'));
-  router.get('/attendance/history', handle('listHistory'));
-  router.put('/attendance/results', auth.checkOrigin, handle('save', true));
-  router.post('/attendance/lock', auth.checkOrigin, handle('lock', true));
-  router.post('/attendance/unlock', auth.checkOrigin, handle('unlock', true));
+  router.get('/attendance/history', auth.requirePermission('attendance.history'), handle('listHistory'));
+  router.put('/attendance/results', auth.checkOrigin, auth.requirePermission('attendance.write'), handle('save', true));
+  router.post('/attendance/lock', auth.checkOrigin, auth.requirePermission('attendance.lock'), handle('lock', true));
+  router.post('/attendance/unlock', auth.requireAdmin, handle('unlock', true));
   router.use('/attendance', (error, req, res, next) => {
     if (!error.recordStatus) return next(error);
     res.status(error.recordStatus).json({ message: error.message });

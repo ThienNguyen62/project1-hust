@@ -14,6 +14,7 @@ Các file ở đây chứa SQL và giao dịch. Đối chiếu tên bảng, khó
 | [semester.repository.js](semester.repository.js) | Truy vấn và lưu học kỳ; phối hợp khóa dòng năm học khi ghi. | [semester.service.js](../services/semester.service.js), [schema.sql](../../../database/schema.sql) |
 | [student.repository.js](student.repository.js) | Đọc, thêm, sửa, xóa hồ sơ học sinh; giới hạn danh sách GVCN theo lớp và ngày. | [student.service.js](../services/student.service.js), [schema.sql](../../../database/schema.sql) |
 | [teacher.repository.js](teacher.repository.js) | Đọc và ghi hồ sơ giáo viên, gồm thông tin tài khoản liên kết khi tra cứu. | [teacher.service.js](../services/teacher.service.js), [schema.sql](../../../database/schema.sql) |
+| [permission.repository.js](permission.repository.js) | Đọc quyền, lưu cấu hình và gán vai trò cùng nhật ký trong giao dịch. | [permission.service.js](../services/permission.service.js), [migration 005](../../../database/migrations/005_role_permissions.sql) |
 
 Quay lại [Mã nguồn backend](../README.md).
 

@@ -10,7 +10,8 @@
   position: sticky;
   top: 0;
   height: 100dvh;
-  overflow: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
   background: #202043;
   color: #fff;
   padding: 24px 14px;
@@ -41,12 +42,13 @@
 .nav-item:hover { background: #33325a; color: #fff; }
 .nav-item[aria-current='page'] { background: #5644bb; color: #fff; font-weight: 650; }
 .nav-item svg { flex: 0 0 auto; width: 20px; height: 20px; }
-.nav-label { flex: 1; white-space: nowrap; }
+.nav-label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .task-toggle .chevron { width: 15px; height: 15px; }
 .task-toggle[aria-expanded='true'] .chevron { transform: rotate(180deg); }
 .task-links { margin: 0 0 8px 20px; padding-left: 8px; border-left: 1px solid #45446b; }
 .task-links .nav-item { font-size: .9rem; }
 .task-links .nav-item svg { width: 17px; height: 17px; }
+.task-links .nav-item > svg:not(.chevron) { display: none; }
 .sidebar-toggle { margin-top: 16px; font-size: .85rem; }
 
 .workspace { min-width: 0; }
@@ -154,6 +156,7 @@
 @media (min-width: 761px) {
   .is-collapsed .brand-label, .is-collapsed .nav-label, .is-collapsed .chevron { display: none; }
   .is-collapsed .nav-item { justify-content: center; padding-inline: 0; }
+  .is-collapsed .task-links .nav-item > svg:not(.chevron) { display: block; }
   .is-collapsed .task-links { margin-left: 0; padding: 0; border: 0; }
 }
 

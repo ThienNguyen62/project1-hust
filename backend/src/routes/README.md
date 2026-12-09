@@ -9,6 +9,7 @@ Tìm endpoint bằng đường dẫn từ tab Network. Route xác định hàm x
 | [health.routes.js](health.routes.js) | Định tuyến GET /api/health. | [health.controller.js](../controllers/health.controller.js), [BackendStatus.jsx](../../../frontend/src/components/BackendStatus.jsx), [start.ps1](../../../start.ps1) |
 | [homeroom.routes.js](homeroom.routes.js) | Định tuyến xem, tạo và thay phân công GVCN, áp dụng kiểm tra phiên và quyền ghi. | [app.js](../app.js), [homeroom.service.js](../services/homeroom.service.js), [HomeroomPage.jsx](../../../frontend/src/components/teachers/HomeroomPage.jsx) |
 | [school-record.routes.js](school-record.routes.js) | Tạo route CRUD dùng chung và nhận yêu cầu tra cứu học sinh, xếp lớp, chuyển lớp, điểm danh. | [app.js](../app.js), [services](../services/README.md), [school-records.js](../../../frontend/src/api/school-records.js) |
+| [permission.routes.js](permission.routes.js) | Ánh xạ các endpoint xem và sửa quyền, gán vai trò chỉ dành cho Admin. | [permission.service.js](../services/permission.service.js), [UserPermissionsPage.jsx](../../../frontend/src/components/permissions/UserPermissionsPage.jsx) |
 
 Quay lại [Mã nguồn backend](../README.md).
 
