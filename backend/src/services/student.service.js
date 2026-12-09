@@ -13,6 +13,16 @@ export class StudentService {
     return this.repository.list(filters);
   }
 
+  listForHomeroom(user, { classroomId, date }) {
+    if (user.role !== 'GVCN') {
+      throw recordError(403, 'Bạn không có quyền tra cứu học sinh theo phân công chủ nhiệm.');
+    }
+    if (!isValidDate(date)) {
+      throw recordError(400, 'Chọn ngày tra cứu hợp lệ.');
+    }
+    return this.repository.listForHomeroom({ accountId: user.id, classroomId, date });
+  }
+
   async save(input, id) {
     const { birthDate, gender, address } = input ?? {};
     const code = typeof input?.code === 'string' ? input.code.trim().toUpperCase() : '';

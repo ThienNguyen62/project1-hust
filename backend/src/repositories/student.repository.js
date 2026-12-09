@@ -22,6 +22,33 @@ export class StudentRepository {
     return rows;
   }
 
+  async listForHomeroom({ accountId, classroomId, date }) {
+    const [rows] = await this.getPool().execute(
+      `SELECT h.HocSinhID AS id, h.MaHocSinh AS code, h.HoTen AS name,
+              DATE_FORMAT(h.NgaySinh, '%Y-%m-%d') AS birthDate, h.GioiTinh AS gender
+       FROM HOC_SINH h
+       JOIN XEP_LOP x ON x.HocSinhID = h.HocSinhID
+       JOIN LOP_HOC l ON l.LopHocID = x.LopHocID
+       JOIN NAM_HOC n ON n.NamHocID = l.NamHocID
+       WHERE l.LopHocID = ?
+         AND ? BETWEEN n.TuNgay AND n.DenNgay
+         AND x.TuNgay <= ?
+         AND (x.DenNgay IS NULL OR x.DenNgay > ?)
+         AND EXISTS (
+           SELECT 1
+           FROM PHAN_CONG_CHU_NHIEM p
+           JOIN GIAO_VIEN g ON g.GiaoVienID = p.GiaoVienID
+           WHERE p.LopHocID = l.LopHocID
+             AND g.TaiKhoanID = ?
+             AND p.TuNgay <= ?
+             AND (p.DenNgay IS NULL OR p.DenNgay > ?)
+         )
+       ORDER BY h.MaHocSinh`,
+      [classroomId, date, date, date, accountId, date, date],
+    );
+    return rows;
+  }
+
   async save(student, id) {
     const { code, name, birthDate, gender, address } = student;
     const fields = [code, name, birthDate, gender, address];

@@ -29,6 +29,14 @@ Admin mở **Tác vụ → Quản lý học sinh** tại `/dashboard#/tac-vu/3`.
 
 Admin có thể lọc năm học và lớp trên cùng màn hình, kết hợp với ô tìm theo mã hoặc tên. Khi đổi năm, bộ lọc lớp được xóa và danh sách lớp được nạp lại. Nếu bỏ bộ lọc năm, danh sách gồm cả học sinh chưa xếp lớp.
 
-`GET /api/students` nhận `yearId` và `classroomId` tùy chọn. Điều kiện `EXISTS` dò lịch sử `XEP_LOP` qua `LOP_HOC`, nên mỗi hồ sơ xuất hiện một lần trong kết quả. Bộ lọc tra cứu tất cả giai đoạn từng thuộc lớp. Phạm vi GVCN sẽ nối khi có phân công chủ nhiệm.
+`GET /api/students` nhận `yearId` và `classroomId` tùy chọn. Điều kiện `EXISTS` dò lịch sử `XEP_LOP` qua `LOP_HOC`, nên mỗi hồ sơ xuất hiện một lần trong kết quả. Bộ lọc tra cứu tất cả giai đoạn từng thuộc lớp.
+
+GVCN gọi `GET /api/homeroom/students?classroomId=…&date=YYYY-MM-DD`. Route kiểm tra ID lớp và phiên, service kiểm tra vai trò và ngày. Repository lấy tài khoản từ phiên để đối chiếu `GIAO_VIEN` và `PHAN_CONG_CHU_NHIEM`, rồi trả ID, mã, họ tên, ngày sinh và giới tính của học sinh có bản ghi `XEP_LOP` hiệu lực trong cùng lớp, cùng ngày. Lớp ngoài phạm vi trả danh sách rỗng.
+
+Ngày 09/12/2026 đã kiểm tra API trên MySQL với tài khoản mẫu `gvcn-phancong-demo`, lớp `10-XL-MAU-1` và học sinh `HS-2029-0004`. Học sinh xuất hiện trước ngày chuyển và rời danh sách lớp cũ vào đúng ngày chuyển. Ca ngoài phạm vi, thiếu phiên, đầu vào sai và GVCN gọi API Admin đều đạt.
+
+Trên web, mở **Lớp tôi phụ trách**, tìm lớp `10-XL-MAU-1` và bấm **Xem danh sách học sinh**. Ngày xem mặc định là ngày bắt đầu của phân công đã mở. Với seed gốc, xem ngày 05/09/2029 sẽ thấy `HS-2029-0004`, đổi sang 06/09/2029 thì học sinh rời danh sách lớp cũ. Giao diện hiển thị trạng thái tải, danh sách trống và lỗi có nút thử lại. Frontend đã qua lint và build. Thao tác trên trình duyệt còn chờ nghiệm thu.
+
+Bảng GVCN hiển thị ngày sinh theo dạng `DD/MM/YYYY` và giới tính. Kiểm tra trực tiếp trên MySQL cho `HS-2029-0004` đã xác nhận hai trường khớp hồ sơ và tài khoản ngoài phạm vi vẫn nhận danh sách rỗng. Dùng dữ liệu mẫu hiện có.
 
 Seed có `HS-2029-0004` thuộc hai lớp ở hai giai đoạn trong năm `2029-2030`. Tìm mã đó, chọn từng lớp `10-XL-MAU-1` và `10-XL-MAU-2`: mỗi bộ lọc đều hiện đúng một hồ sơ. Đã xác minh API trên MySQL, bộ lọc sai, quyền và seed chạy lại. Frontend qua lint và build. Chưa kiểm tra bộ lọc bằng trình duyệt.

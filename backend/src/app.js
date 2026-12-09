@@ -45,7 +45,7 @@ app.use('/api', recordRouter('/academic-years/:yearId/semesters', new SemesterSe
 app.use('/api', recordRouter('/academic-years/:yearId/classes', new ClassroomService(classrooms),
   { listFilters: ({ date }) => date }));
 app.use('/api/students', auth.requireSession, auth.requireAdmin);
-app.use('/api', studentRouter(new StudentService(new StudentRepository(getPool))));
+app.use('/api', studentRouter(new StudentService(new StudentRepository(getPool)), auth));
 app.use('/api', enrollmentRouter(new EnrollmentService(new EnrollmentRepository(getPool))));
 app.use('/api/teachers', auth.requireSession, auth.requireAdmin);
 app.use('/api', recordRouter('/teachers', new TeacherService(new TeacherRepository(getPool))));

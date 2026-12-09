@@ -42,13 +42,25 @@ export function recordRouter(path, service, { createOnly = false, listFilters } 
   return router;
 }
 
-export function studentRouter(service) {
-  return recordRouter('/students', service, {
+export function studentRouter(service, auth) {
+  const router = Router();
+  router.get('/homeroom/students', auth.requireSession, async (req, res, next) => {
+    try {
+      const classroomId = readId(req.query.classroomId);
+      const data = await service.listForHomeroom(req.user, { classroomId, date: req.query.date });
+      res.json({ data });
+    } catch (error) {
+      if (!error.recordStatus) return next(error);
+      res.status(error.recordStatus).json({ message: error.message });
+    }
+  });
+  router.use(recordRouter('/students', service, {
     listFilters: ({ yearId, classroomId }) => ({
       yearId: yearId === undefined ? null : readId(yearId),
       classroomId: classroomId === undefined ? null : readId(classroomId),
     }),
-  });
+  }));
+  return router;
 }
 
 export function enrollmentRouter(service) {

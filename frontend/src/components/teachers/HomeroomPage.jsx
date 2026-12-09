@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { requestSchoolRecords } from '../../api/school-records.js'
+import { listHomeroomStudents, requestSchoolRecords } from '../../api/school-records.js'
 import { defaultClassDate, displaySchoolDate } from '../classrooms/school-date.js'
 import Icon from '../shared/Icon.jsx'
 import HomeroomDialog from './HomeroomDialog.jsx'
@@ -21,6 +21,63 @@ function History({ rows, onReplace }) {
         </li>
       ))}
     </ol>
+  )
+}
+
+function HomeroomStudents({ assignment }) {
+  const { classroomId, startDate, yearEndDate } = assignment
+  const [date, setDate] = useState(startDate)
+  const [result, setResult] = useState(null)
+  const [attempt, setAttempt] = useState(0)
+  const requestKey = `${date}:${attempt}`
+  const current = result?.key === requestKey ? result : null
+
+  useEffect(() => {
+    if (!date) return
+    const controller = new AbortController()
+    const { signal } = controller
+    listHomeroomStudents(classroomId, date, signal)
+      .then((rows) => { if (!signal.aborted) setResult({ key: requestKey, rows }) })
+      .catch((error) => { if (!signal.aborted) setResult({ key: requestKey, error: error.message }) })
+    return () => controller.abort()
+  }, [classroomId, date, requestKey])
+
+  return (
+    <div>
+      <div className="homeroom-controls">
+        <label>Ngày xem học sinh
+          <input type="date" value={date} min={startDate} max={yearEndDate}
+            onChange={(event) => {
+              setDate(event.target.value)
+              setResult(null)
+            }} />
+        </label>
+      </div>
+      {!date ? <p className="homeroom-empty">Chọn ngày để xem danh sách.</p>
+        : !current ? <p role="status" className="homeroom-empty">Đang tải danh sách học sinh…</p>
+          : current.error ? <div className="homeroom-empty">
+            <p role="alert">{current.error}</p>
+            <button type="button" onClick={() => setAttempt((value) => value + 1)}>Thử lại</button>
+          </div>
+            : current.rows.length ? <div className="homeroom-table">
+              <table aria-label="Danh sách học sinh">
+                <thead><tr>
+                  <th scope="col">Mã học sinh</th>
+                  <th scope="col">Họ và tên</th>
+                  <th scope="col">Ngày sinh</th>
+                  <th scope="col">Giới tính</th>
+                </tr></thead>
+                <tbody>{current.rows.map(({ id, code, name, birthDate, gender }) => (
+                  <tr key={id}>
+                    <td>{code}</td>
+                    <td>{name}</td>
+                    <td>{birthDate ? displaySchoolDate(birthDate) : '—'}</td>
+                    <td>{gender || '—'}</td>
+                  </tr>
+                ))}</tbody>
+              </table>
+            </div> : <p className="homeroom-empty">Không có học sinh để hiển thị vào ngày đã chọn.</p>}
+    </div>
   )
 }
 
@@ -186,6 +243,13 @@ export default function HomeroomPage({ canManage }) {
             <article className="homeroom-panel" key={row.id}>
               <header><h2>{row.classroomCode} · {row.classroomName}</h2><span>{row.yearCode}</span></header>
               <History rows={[row]} />
+              <div className="homeroom-controls">
+                <button type="button" className="homeroom-link" aria-expanded={selectedId === row.id}
+                  onClick={() => setSelectedId(selectedId === row.id ? null : row.id)}>
+                  {selectedId === row.id ? 'Ẩn danh sách học sinh' : 'Xem danh sách học sinh'}
+                </button>
+              </div>
+              {selectedId === row.id && <HomeroomStudents assignment={row} />}
             </article>
           )) : <p>Không có phân công phù hợp.</p>}
         </div>)}

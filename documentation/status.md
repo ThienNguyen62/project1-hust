@@ -1,5 +1,10 @@
 # Tiến độ Project I
 
+## Cập nhật 09/12/2026
+
+- F3.2 đã có API tra cứu học sinh theo lớp và ngày cho GVCN, dùng lịch sử phân công và xếp lớp. Đã kiểm tra HTTP trên MySQL với dữ liệu mẫu, gồm ngày chuyển lớp, ngoài phạm vi, thiếu phiên và đầu vào sai. Giao diện **Lớp tôi phụ trách** đã nối API, qua lint và build. Còn nghiệm thu thao tác trên web. [Tra cứu học sinh](note/note7.md)
+- Bảng học sinh của GVCN đã có thêm ngày sinh và giới tính. Đã đối chiếu hai trường với hồ sơ mẫu trên MySQL và kiểm tra lại phạm vi phân công. Bước tiếp theo là F5.1: chọn lớp, ngày và buổi sáng/chiều, tải danh sách hiệu lực và đọc trạng thái buổi từ `BUOI_DIEM_DANH`. Ca thử cần có ngày chưa có buổi và hai buổi khác nhau của cùng lớp, cùng ngày.
+
 ## Nhật ký ngày 07/12/2026
 
 ### Đã triển khai

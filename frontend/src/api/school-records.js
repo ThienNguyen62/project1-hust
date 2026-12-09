@@ -11,3 +11,8 @@ export async function requestSchoolRecords(path, { signal, method = 'GET', body 
   if (!response.ok) throw new Error(payload.message || 'Không xử lý được yêu cầu.')
   return payload.data
 }
+
+export function listHomeroomStudents(classroomId, date, signal) {
+  const query = new URLSearchParams({ classroomId, date })
+  return requestSchoolRecords(`/homeroom/students?${query}`, { signal })
+}
