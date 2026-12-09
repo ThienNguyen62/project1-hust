@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { requestSchoolRecords } from '../../api/school-records.js'
+import PaginatedTable from './PaginatedTable.jsx'
 
 export default function SchoolRecords({
   path, listPath = path, label, fields, toPayload, filter = () => true,
-  columns = fields, renderHeader, renderRowActions, formContext, pageSize, filterKey,
+  columns = fields, renderHeader, renderRowActions, formContext, filterKey,
 }) {
   const [rows, setRows] = useState([])
   const [loading, setLoading] = useState(true)
@@ -13,7 +14,6 @@ export default function SchoolRecords({
   const [notice, setNotice] = useState('')
   const [action, setAction] = useState(null)
   const [saving, setSaving] = useState(false)
-  const [pagination, setPagination] = useState({ key: filterKey, page: 1 })
   const dialog = useRef(null)
 
   useEffect(() => {
@@ -60,12 +60,6 @@ export default function SchoolRecords({
   }
 
   const visible = rows.filter(filter)
-  const size = pageSize || Math.max(1, visible.length)
-  const pages = Math.max(1, Math.ceil(visible.length / size))
-  const page = Math.min(pages, pagination.key === filterKey ? pagination.page : 1)
-  const offset = (page - 1) * size
-  const shown = visible.slice(offset, offset + size)
-  const goTo = (number) => setPagination({ key: filterKey, page: number })
   const formTitle = action ? `${{ add: 'Thêm', edit: 'Sửa', delete: 'Xóa' }[action.mode]} ${label}` : ''
   const addButton = <button type="button" className="records-add" onClick={() => open('add')}
     disabled={loading || Boolean(loadError)}>+ Thêm {label}</button>
@@ -78,8 +72,8 @@ export default function SchoolRecords({
       {loadError && <div><p role="alert">{loadError}</p><button type="button" onClick={reload}>Thử lại</button></div>}
       {!loading && !loadError && visible.length === 0 && <p>Không có {label} phù hợp.</p>}
       {!loading && !loadError && visible.length > 0 && (
-        <div className="academic-years-table">
-          <table>
+        <PaginatedTable className="academic-years-table" rows={visible} filterKey={JSON.stringify([listPath, filterKey])}>
+          {(shown) => <table>
             <thead><tr>{columns.map((field) => <th key={field.name} scope="col">{field.label}</th>)}
               <th scope="col">Thao tác</th></tr></thead>
             <tbody>{shown.map((row) => (
@@ -92,21 +86,8 @@ export default function SchoolRecords({
                 </td>
               </tr>
             ))}</tbody>
-          </table>
-        </div>
-      )}
-      {pageSize && !loading && !loadError && visible.length > 0 && (
-        <footer className="records-pagination">
-          <span>Hiển thị {offset + 1}–{offset + shown.length} trên {visible.length} {label}</span>
-          {pages > 1 && <nav aria-label="Phân trang">
-            <button type="button" aria-label="Trang trước" disabled={page === 1} onClick={() => goTo(page - 1)}>‹</button>
-            {Array.from({ length: pages }, (_, index) => index + 1).map((number) => (
-              <button key={number} type="button" aria-current={number === page ? 'page' : undefined}
-                aria-label={`Trang ${number}`} onClick={() => goTo(number)}>{number}</button>
-            ))}
-            <button type="button" aria-label="Trang sau" disabled={page === pages} onClick={() => goTo(page + 1)}>›</button>
-          </nav>}
-        </footer>
+          </table>}
+        </PaginatedTable>
       )}
       <dialog ref={dialog} className="academic-years-dialog" aria-label={formTitle}
         onClose={() => setAction(null)}

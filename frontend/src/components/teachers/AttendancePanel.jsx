@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getAttendanceHistory, getAttendanceScope, updateAttendance } from '../../api/school-records.js'
+import PaginatedTable from '../shared/PaginatedTable.jsx'
 
 const statuses = { P: 'Có mặt', E: 'Nghỉ có phép', U: 'Nghỉ không phép' }
 const sessionStatuses = { PLANNED: 'Đã lên lịch', OPEN: 'Đang mở', LOCKED: 'Đã chốt', CANCELLED: 'Đã hủy' }
@@ -32,18 +33,18 @@ function History({ classroomId, date, period }) {
   </div>
   if (!result.rows.length) return <p>Chưa có lịch sử điểm danh.</p>
   return (
-    <div className="homeroom-table">
-      <table aria-label="Lịch sử điểm danh">
+    <PaginatedTable className="homeroom-table" rows={result.rows}>
+      {(shown) => <table aria-label="Lịch sử điểm danh">
         <thead><tr><th>Thời điểm</th><th>Tài khoản</th><th>Thao tác</th><th>Học sinh</th><th>Trước</th><th>Sau</th></tr></thead>
-        <tbody>{result.rows.map(({ id, username, time, action, previous, current }) => (
+        <tbody>{shown.map(({ id, username, time, action, previous, current }) => (
           <tr key={id}>
             <td>{formatTime.format(new Date(time))}</td><td>{username}</td><td>{actions[action] || action}</td>
             <td>{current?.code ? `${current.code} · ${current.name}` : '—'}</td>
             <td>{describe(previous)}</td><td>{describe(current)}</td>
           </tr>
         ))}</tbody>
-      </table>
-    </div>
+      </table>}
+    </PaginatedTable>
   )
 }
 
@@ -146,10 +147,10 @@ export default function AttendancePanel({ classroomId, minDate, maxDate, initial
           {' · '}{current.students.filter(({ status }) => status).length}/{current.students.length} học sinh đã ghi
         </p>
         {!current.canWrite && <p className="homeroom-empty">Bạn có quyền xem theo lịch sử phân công.</p>}
-        {current.students.length ? <div className="homeroom-table">
-          <table aria-label="Kết quả điểm danh">
+        {current.students.length ? <PaginatedTable className="homeroom-table" rows={current.students} filterKey={key}>
+          {(shown) => <table aria-label="Kết quả điểm danh">
             <thead><tr><th>Mã học sinh</th><th>Họ và tên</th><th>Trạng thái</th><th>Ghi chú</th></tr></thead>
-            <tbody>{current.students.map((student) => {
+            <tbody>{shown.map((student) => {
               const { id, code, name, status, note } = student
               return <tr key={id}>
                 <td>{code}</td><td>{name}</td>
@@ -163,8 +164,8 @@ export default function AttendancePanel({ classroomId, minDate, maxDate, initial
                   : note || '—'}</td>
               </tr>
             })}</tbody>
-          </table>
-        </div> : <p className="homeroom-empty">Không có học sinh trong phạm vi buổi.</p>}
+          </table>}
+        </PaginatedTable> : <p className="homeroom-empty">Không có học sinh trong phạm vi buổi.</p>}
         <div className="homeroom-controls homeroom-actions">
           {editable && current.students.length > 0 && <>
             <button type="button" disabled={busy || !entries.length} onClick={() => submit('results')}>Lưu điểm danh</button>

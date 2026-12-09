@@ -4,12 +4,18 @@ export const classrooms = { href: '#/tac-vu/2', label: 'Quản lý lớp học',
 export const students = { href: '#/tac-vu/3', label: 'Quản lý học sinh', icon: 'users' }
 export const teachers = { href: '#/tac-vu/4', label: 'Quản lý giáo viên', icon: 'users' }
 export const homeroom = { href: '#/tac-vu/5', label: 'Phân công chủ nhiệm', icon: 'clipboard' }
+export const userPermissions = { href: '#/tac-vu/6', label: 'Phân quyền người dùng', icon: 'users' }
 export const tasks = [
   academicYears,
   classrooms,
   students,
   teachers,
   homeroom,
+  userPermissions,
 ]
 export const utilities = { href: '#/tien-ich', label: 'Tiện ích', icon: 'grid' }
-export const pages = [home, ...tasks, utilities]
+export const utilityItems = [
+  { href: '#/tien-ich/1', label: 'Chức năng 1', icon: 'grid' },
+  { href: '#/tien-ich/2', label: 'Chức năng 2', icon: 'grid' },
+]
+export const pages = [home, ...tasks, utilities, ...utilityItems]

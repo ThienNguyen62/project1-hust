@@ -1,9 +1,9 @@
 ﻿import { useState } from 'react'
-import { academicYears, classrooms, home, students, tasks, teachers, utilities } from '../../navigation.js'
+import { academicYears, classrooms, home, students, tasks, teachers, userPermissions, utilities, utilityItems } from '../../navigation.js'
 import Icon from '../shared/Icon.jsx'
 import logo from '../../assets/logo.png'
 
-const adminTasks = new Set([academicYears, classrooms, students, teachers])
+const adminTasks = new Set([academicYears, classrooms, students, teachers, userPermissions])
 
 function NavigationItem({ item, current, onNavigate }) {
   return (
@@ -17,6 +17,7 @@ function NavigationItem({ item, current, onNavigate }) {
 
 export default function Sidebar({ page, collapsed, canManageSchool, onToggle, onClose, onNavigate }) {
   const [open, setOpen] = useState(true)
+  const [utilitiesOpen, setUtilitiesOpen] = useState(true)
   const toggleLabel = collapsed ? 'Mở rộng thanh điều hướng' : 'Thu gọn thanh điều hướng'
 
   return (
@@ -38,7 +39,18 @@ export default function Sidebar({ page, collapsed, canManageSchool, onToggle, on
             <NavigationItem key={task.href} item={task} current={page === task} onNavigate={onNavigate} />
           ))}
         </div>
-        <NavigationItem item={utilities} current={page === utilities} onNavigate={onNavigate} />
+        <button className="nav-item task-toggle" type="button" aria-controls="utility-links"
+          aria-expanded={utilitiesOpen} aria-label={utilities.label} title={utilities.label}
+          onClick={() => setUtilitiesOpen(!utilitiesOpen)}>
+          <Icon name={utilities.icon} />
+          <span className="nav-label">{utilities.label}</span>
+          <Icon name="chevron" className="chevron" />
+        </button>
+        <div className="task-links" id="utility-links" hidden={!utilitiesOpen}>
+          {utilityItems.map((item) => (
+            <NavigationItem key={item.href} item={item} current={page === item} onNavigate={onNavigate} />
+          ))}
+        </div>
       </nav>
       <button className="nav-item sidebar-toggle desktop-toggle" type="button"
         aria-expanded={!collapsed} aria-label={toggleLabel} title={toggleLabel} onClick={onToggle}>

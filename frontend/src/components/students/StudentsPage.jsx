@@ -62,7 +62,7 @@ export default function StudentsPage() {
   return (
     <section className="academic-years classrooms" aria-labelledby="students-heading">
       <SchoolRecords key={listPath} path="/students" listPath={listPath} label="học sinh" fields={fields} toPayload={toPayload}
-        pageSize={10} filterKey={keyword}
+        filterKey={keyword}
         renderRowActions={(row) => <>
           <button type="button" onClick={() => setStudent({ row, transfer: false })}>Xếp lớp</button>
           <button type="button" onClick={() => setStudent({ row, transfer: true })}>Chuyển lớp</button>

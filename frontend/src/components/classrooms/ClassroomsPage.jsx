@@ -54,7 +54,7 @@ export default function ClassroomsPage() {
       {year && (
         <SchoolRecords key={`${yearId}:${viewDate}`} path={`/academic-years/${yearId}/classes`}
           listPath={`/academic-years/${yearId}/classes?date=${viewDate}`} label="lớp học"
-          fields={fields} toPayload={toPayload} pageSize={4} filterKey={`${grade}:${keyword}`}
+          fields={fields} toPayload={toPayload} filterKey={`${grade}:${keyword}`}
           columns={[
             ...fields,
             { name: 'year', label: 'Năm học', display: () => year.code },

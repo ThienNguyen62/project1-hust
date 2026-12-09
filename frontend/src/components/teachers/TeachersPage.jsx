@@ -18,7 +18,7 @@ export default function TeachersPage() {
   return (
     <section className="academic-years classrooms" aria-labelledby="teachers-heading">
       <SchoolRecords path="/teachers" label="giáo viên" fields={fields} columns={columns}
-        toPayload={(form) => Object.fromEntries(form)} pageSize={10} filterKey={keyword}
+        toPayload={(form) => Object.fromEntries(form)} filterKey={keyword}
         filter={(row) => [row.code, row.name].some((value) => value.toLocaleLowerCase('vi').includes(keyword))}
         renderHeader={({ addButton }) => (
           <>

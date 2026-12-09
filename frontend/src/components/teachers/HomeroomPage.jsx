@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { listHomeroomStudents, requestSchoolRecords } from '../../api/school-records.js'
 import { defaultClassDate, displaySchoolDate } from '../classrooms/school-date.js'
 import Icon from '../shared/Icon.jsx'
+import PaginatedTable from '../shared/PaginatedTable.jsx'
 import HomeroomDialog from './HomeroomDialog.jsx'
 import AttendancePanel from './AttendancePanel.jsx'
 import './HomeroomPage.css'
@@ -60,14 +61,14 @@ function HomeroomStudents({ assignment }) {
             <p role="alert">{current.error}</p>
             <button type="button" onClick={() => setAttempt((value) => value + 1)}>Thử lại</button>
           </div>
-            : current.students.length ? <div className="homeroom-table">
-              <table aria-label="Danh sách học sinh">
+            : current.students.length ? <PaginatedTable className="homeroom-table" rows={current.students}>
+              {(shown) => <table aria-label="Danh sách học sinh">
                 <thead><tr>
                   <th scope="col">Mã học sinh</th>
                   <th scope="col">Họ và tên</th>
                   <th scope="col">Ngày sinh</th><th scope="col">Giới tính</th>
                 </tr></thead>
-                <tbody>{current.students.map(({ id, code, name, birthDate, gender }) => (
+                <tbody>{shown.map(({ id, code, name, birthDate, gender }) => (
                   <tr key={id}>
                     <td>{code}</td>
                     <td>{name}</td>
@@ -75,8 +76,8 @@ function HomeroomStudents({ assignment }) {
                     <td>{gender || '—'}</td>
                   </tr>
                 ))}</tbody>
-              </table>
-            </div> : <p className="homeroom-empty">Không có học sinh để hiển thị vào ngày đã chọn.</p>}
+              </table>}
+            </PaginatedTable> : <p className="homeroom-empty">Không có học sinh để hiển thị vào ngày đã chọn.</p>}
     </div>
   )
 }
@@ -212,10 +213,11 @@ export default function HomeroomPage({ canManage }) {
           <div className={selected ? 'homeroom-workspace has-history' : 'homeroom-workspace'}>
             <div className="homeroom-panel">
               <header><h2>Danh sách lớp</h2><span>{visible.length} lớp</span></header>
-              {visible.length ? <div className="homeroom-table">
-                <table>
+              {visible.length ? <PaginatedTable className="homeroom-table" rows={visible}
+                filterKey={`${viewKey}:${status}:${keyword}`}>
+                {(shown) => <table>
                   <thead><tr><th scope="col">Lớp</th><th scope="col">GVCN theo ngày</th><th scope="col">Thao tác</th></tr></thead>
-                  <tbody>{visible.map((row) => {
+                  <tbody>{shown.map((row) => {
                     const assignment = history.find(({ id }) => id === row.homeroomAssignmentId)
                     return (
                       <tr key={row.id}>
@@ -233,8 +235,8 @@ export default function HomeroomPage({ canManage }) {
                       </tr>
                     )
                   })}</tbody>
-                </table>
-              </div> : <p className="homeroom-empty">{chosenYear ? 'Không có lớp phù hợp.' : 'Chưa có năm học.'}</p>}
+                </table>}
+              </PaginatedTable> : <p className="homeroom-empty">{chosenYear ? 'Không có lớp phù hợp.' : 'Chưa có năm học.'}</p>}
             </div>
             {selected && <aside className="homeroom-panel" aria-label={`Lịch sử lớp ${selected.code}`}>
               <header><h2>Lịch sử · {selected.code}</h2>

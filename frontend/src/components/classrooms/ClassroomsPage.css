@@ -41,13 +41,6 @@
 .classrooms .academic-years-row-actions button { border: 1px solid #aac3f3; background: #eef4ff; color: #1748b3; }
 .classrooms .academic-years-row-actions button:last-child { border-color: #f4a3ac; background: #fff0f2; color: #a82133; }
 .classrooms .academic-years-dialog .academic-years-fields { grid-template-columns: 1fr; margin-bottom: 12px; }
-.records-pagination, .records-pagination nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.records-pagination { justify-content: space-between; }
-.classrooms .records-pagination button {
-  margin: 0; min-width: 36px; padding: 5px 8px; background: #fff;
-  color: inherit; border: 1px solid var(--classroom-border);
-}
-.classrooms .records-pagination button[aria-current] { background: var(--classroom-blue); color: #fff; }
 @media (max-width: 1020px) {
   .classrooms-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

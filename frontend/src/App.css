@@ -204,7 +204,25 @@
 .dashboard table {
   width: 100%;
   border-collapse: collapse;
-  border: 1px solid #d8d2e8;
+  border: 1px solid #bcb3d1;
 }
-.dashboard table :is(th, td) { border: 1px solid #d8d2e8; }
-.dashboard table thead th { text-align: center; }
+.dashboard table :is(th, td) {
+  border: 1px solid #bcb3d1;
+  text-align: center;
+  vertical-align: middle;
+}
+.dashboard table :is(input, select) { text-align: center; }
+.dashboard .records-pagination,
+.dashboard .records-pagination nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.dashboard .records-pagination { justify-content: space-between; padding: 8px 12px; }
+.dashboard .records-pagination button {
+  margin: 0;
+  min-width: 36px;
+  padding: 5px 8px;
+  border: 1px solid #bcb3d1;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+}
+.dashboard .records-pagination button[aria-current] { background: #5738a1; color: #fff; }
+.dashboard .records-pagination button:disabled { opacity: .55; cursor: default; }

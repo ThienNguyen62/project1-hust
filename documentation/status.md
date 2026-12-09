@@ -2,6 +2,8 @@
 
 ## Cập nhật 09/12/2026
 
+- Các bảng dashboard dùng chung phân trang tối đa 10 dòng, căn giữa nội dung và viền đậm hơn. Menu Admin có mục chờ **Phân quyền người dùng**. Nhóm **Tiện ích** có hai mục chờ **Chức năng 1** và **Chức năng 2**.
+
 - F3.2 đã có API tra cứu học sinh theo lớp và ngày cho GVCN, dùng lịch sử phân công và xếp lớp. Đã kiểm tra HTTP trên MySQL với dữ liệu mẫu, gồm ngày chuyển lớp, ngoài phạm vi, thiếu phiên và đầu vào sai. Giao diện **Lớp tôi phụ trách** đã nối API, qua lint và build. Còn nghiệm thu thao tác trên web. [Tra cứu học sinh](note/note7.md)
 - Bảng học sinh của GVCN đã có thêm ngày sinh và giới tính. Đã đối chiếu hai trường với hồ sơ mẫu trên MySQL và kiểm tra lại phạm vi phân công.
 - F5.1–F5.5 đã triển khai chọn lớp/ngày/buổi, ghi và sửa P/E/U cùng ghi chú, chốt đủ danh sách, Admin mở khóa, và lịch sử trước/sau theo buổi. Kiểm thử HTTP trên MySQL đã qua ca lưu, chốt, mở khóa, lịch sử, phân quyền và xung đột khi sửa đồng thời. Đã nạp lớp mẫu và kiểm tra đăng nhập GVCN trên cổng 3000. Frontend qua lint và build. Còn nghiệm thu thao tác lưu/chốt/mở khóa trên trình duyệt. [Quản lý điểm danh](note/note12.md)

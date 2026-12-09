@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { deleteAcademicYear, listAcademicYears, saveAcademicYear } from '../../api/academic-years.js'
 import './AcademicYearsPage.css'
 import Semesters from './Semesters.jsx'
+import PaginatedTable from '../shared/PaginatedTable.jsx'
 
 const emptyForm = { startYear: '', startDate: '', endDate: '', note: '', createSemesters: true }
 const statuses = { upcoming: 'Sắp diễn ra', active: 'Đang diễn ra', ended: 'Đã kết thúc' }
@@ -234,15 +235,15 @@ export default function AcademicYearsPage() {
         {!loading && !loadError && years.length === 0 && <p>Chưa có năm học.</p>}
         {years.length > 0 && visibleYears.length === 0 && <p>Không tìm thấy năm học phù hợp.</p>}
         {visibleYears.length > 0 && (
-          <div className="academic-years-table">
-            <table>
+          <PaginatedTable className="academic-years-table" rows={visibleYears} filterKey={`${search.trim()}:${statusFilter}`}>
+            {(shown) => <table>
               <thead><tr>
                 {['Năm học', 'Bắt đầu', 'Kết thúc', 'Trạng thái', 'Học kỳ', 'Ghi chú', 'Thao tác'].map(
                   (label) => <th key={label} scope="col">{label}</th>,
                 )}
               </tr></thead>
               <tbody>
-                {visibleYears.map((year) => (
+                {shown.map((year) => (
                   <tr key={year.id}>
                     <th scope="row">{year.code}</th>
                     <td>{formatDate(year.startDate)}</td>
@@ -265,8 +266,8 @@ export default function AcademicYearsPage() {
                   </tr>
                 ))}
               </tbody>
-            </table>
-          </div>
+            </table>}
+          </PaginatedTable>
         )}
       </div>
     </section>

@@ -9,7 +9,7 @@ import TeachersPage from './components/teachers/TeachersPage.jsx'
 import HomeroomPage from './components/teachers/HomeroomPage.jsx'
 import { HomePage, PlaceholderPage } from './components/dashboard/DashboardPages.jsx'
 import Icon from './components/shared/Icon.jsx'
-import { pages, home, academicYears, classrooms, students, teachers, homeroom } from './navigation.js'
+import { pages, home, academicYears, classrooms, students, teachers, homeroom, userPermissions } from './navigation.js'
 import './App.css'
 
 function currentPage() {
@@ -89,7 +89,9 @@ function App({ user, onLogout, loggingOut, logoutError }) {
           {page === teachers && (canManageSchool ? <TeachersPage /> : <p>Bạn không có quyền truy cập chức năng này.</p>)}
           {page === homeroom && <HomeroomPage canManage={canManageSchool} />}
           {page !== home && page !== academicYears && page !== classrooms && page !== students && page !== teachers && page !== homeroom &&
-            <PlaceholderPage page={page} />}
+            (page === userPermissions && !canManageSchool
+              ? <p>Bạn không có quyền truy cập chức năng này.</p>
+              : <PlaceholderPage page={page} />)}
         </main>
       </div>
     </div>
