@@ -1,5 +1,22 @@
 # Project I · Website quản lý trường THPT
 
+## Bản đồ file để đọc code
+
+Nếu đang học code, chọn một thao tác trên web rồi lần từ frontend qua API đến MySQL. Mục lục ghi chú kỹ thuật có đường đọc theo từng chức năng.
+
+| File | Nhiệm vụ | File liên quan |
+| --- | --- | --- |
+| [.gitignore](.gitignore) | Quy định file và thư mục cấp dự án bị Git bỏ qua. | [README.md](README.md), [.gitignore](frontend/.gitignore) |
+| [start.ps1](start.ps1) | Kiểm tra MySQL và khởi động frontend/backend trên các cổng local của dự án. | [package.json](backend/package.json), [vite.config.js](frontend/vite.config.js), [start.md](documentation/start.md) |
+
+### Thư mục con
+
+- [backend](backend/README.md) · Backend.
+- [database](database/README.md) · Cơ sở dữ liệu.
+- [documentation](documentation/README.md) · Tài liệu dự án.
+- [frontend](frontend/README.md) · Frontend.
+
+
 Ứng dụng web hỗ trợ quản lý năm học, lớp và chuyên cần trong một trường THPT. Repository hiện có dashboard tiếng Việt, chức năng quản lý năm học và schema MySQL cho các nghiệp vụ tiếp theo.
 
 ## Mục lục

@@ -1,5 +1,19 @@
 # School Management API
 
+## Bản đồ file để đọc code
+
+| File | Nhiệm vụ | File liên quan |
+| --- | --- | --- |
+| [package-lock.json](package-lock.json) | Khóa phiên bản dependency để npm ci cài nhất quán. | [package.json](package.json) |
+| [package.json](package.json) | Khai báo thư viện và lệnh chạy API, kiểm tra MySQL, nạp seed. | [server.js](src/server.js), [scripts](src/scripts/README.md) |
+
+### Thư mục con
+
+- [src](src/README.md) · Mã nguồn backend.
+
+Quay lại [Project I](../README.md).
+
+
 Database được chọn hiện tại là **MySQL**, driver `mysql2` 3.24.6. Xem [hướng dẫn database](../documentation/setup/setup_database.md) để tạo database, tài khoản và điền DB_* vào .env. Chạy `npm run db:check` để kiểm tra SELECT 1. Những ghi chú SQL Server phía dưới là phạm vi bước thiết lập backend trước đây, không phải database được chọn hiện tại.
 
 ## 1. Cài đặt lần đầu

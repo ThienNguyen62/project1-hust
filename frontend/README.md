@@ -1,5 +1,24 @@
 # React + Vite
 
+## Bản đồ file để đọc code
+
+| File | Nhiệm vụ | File liên quan |
+| --- | --- | --- |
+| [.gitignore](.gitignore) | Quy định các file phát sinh của frontend bị Git bỏ qua. | [.gitignore](../.gitignore), [package.json](package.json) |
+| [.oxlintrc.json](.oxlintrc.json) | Thiết lập quy tắc kiểm tra mã frontend. | [package.json](package.json), [src](src/README.md) |
+| [index.html](index.html) | Tạo phần tử root và nạp module React đầu tiên. | [main.jsx](src/main.jsx), [logo.png](src/assets/logo.png) |
+| [package-lock.json](package-lock.json) | Khóa các phiên bản dependency frontend dùng khi npm ci. | [package.json](package.json) |
+| [package.json](package.json) | Khai báo React/Vite và các lệnh dev, build, lint. | [package-lock.json](package-lock.json), [vite.config.js](vite.config.js), [.oxlintrc.json](.oxlintrc.json) |
+| [vite.config.js](vite.config.js) | Cấu hình Vite và plugin React. | [package.json](package.json), [index.html](index.html) |
+
+### Thư mục con
+
+- [public](public/README.md) · Tài nguyên tĩnh của Vite.
+- [src](src/README.md) · Mã nguồn frontend.
+
+Quay lại [Project I](../README.md).
+
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:

@@ -1,5 +1,20 @@
 # Chuẩn bị MySQL sau khi clone project
 
+## Bản đồ file để đọc code
+
+| File | Nhiệm vụ | File liên quan |
+| --- | --- | --- |
+| [schema.sql](schema.sql) | Tạo schema, bảng, khóa và ràng buộc cho database mới. | [migrations](migrations/README.md), [seed.sql](seed.sql), [repositories](../backend/src/repositories/README.md) |
+| [seed.sql](seed.sql) | Nạp dữ liệu mẫu theo thứ tự phụ thuộc để thử các màn hình. | [schema.sql](schema.sql), [seed-database.js](../backend/src/scripts/seed-database.js), [note5.md](../documentation/note/note5.md) |
+| [setup-user.sql](setup-user.sql) | Chuẩn bị tài khoản MySQL để backend kết nối theo hướng dẫn cài đặt. | [schema.sql](schema.sql), [database.js](../backend/src/config/database.js), [setup_database.md](../documentation/setup/setup_database.md) |
+
+### Thư mục con
+
+- [migrations](migrations/README.md) · Migration MySQL.
+
+Quay lại [Project I](../README.md).
+
+
 ## 1. Mở kết nối MySQL trong Workbench
 
 Nếu máy chưa có, cài MySQL Server và MySQL Workbench. Trong Workbench, mở kết nối local có sẵn, ví dụ **Local instance MySQL80**. Nếu chưa có kết nối, bấm **+** cạnh **MySQL Connections**, chọn **Standard TCP/IP**, điền hostname `127.0.0.1`, cổng MySQL (thường là `3306`) và tài khoản quản trị (thường là `root`). Bấm **Test Connection** và nhập mật khẩu MySQL của tài khoản quản trị.

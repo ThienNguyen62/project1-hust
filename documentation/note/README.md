@@ -1,5 +1,25 @@
 # Mục lục ghi chú kỹ thuật
 
+## Bản đồ file để đọc code
+
+| File | Nhiệm vụ | File liên quan |
+| --- | --- | --- |
+| [note1.md](note1.md) | Điểm vào ứng dụng, cấu trúc các lớp xử lý và luồng gọi API. | [main.jsx](../../frontend/src/main.jsx), [app.js](../../backend/src/app.js) |
+| [note10.md](note10.md) | Luồng phân công, thay GVCN và lịch sử theo quyền. | [HomeroomPage.jsx](../../frontend/src/components/teachers/HomeroomPage.jsx), [homeroom.service.js](../../backend/src/services/homeroom.service.js) |
+| [note11.md](note11.md) | Luồng dashboard Admin và các nhóm chỉ số. | [AdminOverview.jsx](../../frontend/src/components/dashboard/AdminOverview.jsx), [dashboard.service.js](../../backend/src/services/dashboard.service.js) |
+| [note12.md](note12.md) | Luồng chọn buổi, ghi/sửa, chốt/mở khóa và lịch sử điểm danh. | [AttendancePanel.jsx](../../frontend/src/components/teachers/AttendancePanel.jsx), [attendance.service.js](../../backend/src/services/attendance.service.js) |
+| [note2.md](note2.md) | Luồng quản lý năm học và các quy tắc liên quan. | [AcademicYearsPage.jsx](../../frontend/src/components/academic-years/AcademicYearsPage.jsx), [academic-year.service.js](../../backend/src/services/academic-year.service.js) |
+| [note3.md](note3.md) | Luồng quản lý học kỳ và kiểm tra khoảng ngày. | [Semesters.jsx](../../frontend/src/components/academic-years/Semesters.jsx), [semester.service.js](../../backend/src/services/semester.service.js) |
+| [note4.md](note4.md) | Luồng quản lý lớp, bộ lọc và dữ liệu theo ngày. | [ClassroomsPage.jsx](../../frontend/src/components/classrooms/ClassroomsPage.jsx), [classroom.repository.js](../../backend/src/repositories/classroom.repository.js) |
+| [note5.md](note5.md) | Cách chạy app và đối chiếu MySQL, migration, seed. | [start.ps1](../../start.ps1), [seed.sql](../../database/seed.sql), [scripts](../../backend/src/scripts/README.md) |
+| [note6.md](note6.md) | Luồng đăng nhập, phiên và đăng xuất. | [auth.js](../../frontend/src/api/auth.js), [auth.controller.js](../../backend/src/controllers/auth.controller.js) |
+| [note7.md](note7.md) | Luồng CRUD và tra cứu học sinh theo vai trò. | [StudentsPage.jsx](../../frontend/src/components/students/StudentsPage.jsx), [student.repository.js](../../backend/src/repositories/student.repository.js) |
+| [note8.md](note8.md) | Luồng xếp/chuyển lớp và giữ lịch sử. | [EnrollmentDialog.jsx](../../frontend/src/components/students/EnrollmentDialog.jsx), [enrollment.service.js](../../backend/src/services/enrollment.service.js) |
+| [note9.md](note9.md) | Luồng quản lý hồ sơ giáo viên. | [TeachersPage.jsx](../../frontend/src/components/teachers/TeachersPage.jsx), [teacher.service.js](../../backend/src/services/teacher.service.js) |
+
+Quay lại [Tài liệu dự án](../README.md).
+
+
 Mở note theo chức năng, sau đó chỉ đối chiếu các file nằm trên luồng cần sửa. Đề cương mô tả nghiệp vụ dự kiến. Các note ghi hiện trạng triển khai và chỉ rõ phần còn thiếu.
 
 | Khi nhắc tới | Đọc trước |
