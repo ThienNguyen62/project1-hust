@@ -3,6 +3,7 @@ import { listHomeroomStudents, requestSchoolRecords } from '../../api/school-rec
 import { defaultClassDate, displaySchoolDate } from '../classrooms/school-date.js'
 import Icon from '../shared/Icon.jsx'
 import HomeroomDialog from './HomeroomDialog.jsx'
+import AttendancePanel from './AttendancePanel.jsx'
 import './HomeroomPage.css'
 
 function History({ rows, onReplace }) {
@@ -37,7 +38,7 @@ function HomeroomStudents({ assignment }) {
     const controller = new AbortController()
     const { signal } = controller
     listHomeroomStudents(classroomId, date, signal)
-      .then((rows) => { if (!signal.aborted) setResult({ key: requestKey, rows }) })
+      .then((students) => { if (!signal.aborted) setResult({ key: requestKey, students }) })
       .catch((error) => { if (!signal.aborted) setResult({ key: requestKey, error: error.message }) })
     return () => controller.abort()
   }, [classroomId, date, requestKey])
@@ -59,15 +60,14 @@ function HomeroomStudents({ assignment }) {
             <p role="alert">{current.error}</p>
             <button type="button" onClick={() => setAttempt((value) => value + 1)}>Thử lại</button>
           </div>
-            : current.rows.length ? <div className="homeroom-table">
+            : current.students.length ? <div className="homeroom-table">
               <table aria-label="Danh sách học sinh">
                 <thead><tr>
                   <th scope="col">Mã học sinh</th>
                   <th scope="col">Họ và tên</th>
-                  <th scope="col">Ngày sinh</th>
-                  <th scope="col">Giới tính</th>
+                  <th scope="col">Ngày sinh</th><th scope="col">Giới tính</th>
                 </tr></thead>
-                <tbody>{current.rows.map(({ id, code, name, birthDate, gender }) => (
+                <tbody>{current.students.map(({ id, code, name, birthDate, gender }) => (
                   <tr key={id}>
                     <td>{code}</td>
                     <td>{name}</td>
@@ -89,6 +89,7 @@ export default function HomeroomPage({ canManage }) {
   const [search, setSearch] = useState('')
   const [status, setStatus] = useState('')
   const [selectedId, setSelectedId] = useState(null)
+  const [attendanceId, setAttendanceId] = useState(null)
   const [snapshot, setSnapshot] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -110,6 +111,7 @@ export default function HomeroomPage({ canManage }) {
     matches(row.code, row.name, row.teacher, row.teacherCode))
   const assigned = classes.filter((row) => row.homeroomAssignmentId).length
   const selected = classes.find(({ id }) => id === selectedId)
+  const attendanceClass = classes.find(({ id }) => id === attendanceId)
   const selectedHistory = history.filter((row) => row.classroomId === selected?.id)
 
   useEffect(() => {
@@ -170,6 +172,7 @@ export default function HomeroomPage({ canManage }) {
               setYearId(event.target.value)
               setDate('')
               setSelectedId(null)
+              setAttendanceId(null)
             }}>
               {!canManage && <option value="">Tất cả năm học</option>}
               {canManage ? years.map(({ id, code }) => <option key={id} value={id}>{code}</option>)
@@ -224,6 +227,8 @@ export default function HomeroomPage({ canManage }) {
                             onClick={() => openDialog(row, assignment)}>{assignment ? 'Thay GVCN' : 'Phân công'}</button>}
                           <button type="button" className="homeroom-link" aria-expanded={selectedId === row.id}
                             onClick={() => setSelectedId(selectedId === row.id ? null : row.id)}>Lịch sử</button>
+                          <button type="button" className="homeroom-link" aria-expanded={attendanceId === row.id}
+                            onClick={() => setAttendanceId(attendanceId === row.id ? null : row.id)}>Điểm danh</button>
                         </td>
                       </tr>
                     )
@@ -238,6 +243,11 @@ export default function HomeroomPage({ canManage }) {
               <History rows={selectedHistory} onReplace={(row) => openDialog(selected, row)} />
             </aside>}
           </div>
+          {attendanceClass && <div className="homeroom-panel">
+            <header><h2>Điểm danh · {attendanceClass.code}</h2></header>
+            <AttendancePanel key={attendanceClass.id} classroomId={attendanceClass.id} minDate={chosenYear.startDate}
+              maxDate={chosenYear.endDate} initialDate={viewDate} isAdmin />
+          </div>}
         </> : <div className="homeroom-teacher-history">
           {teacherRows.length ? teacherRows.map((row) => (
             <article className="homeroom-panel" key={row.id}>
@@ -245,11 +255,23 @@ export default function HomeroomPage({ canManage }) {
               <History rows={[row]} />
               <div className="homeroom-controls">
                 <button type="button" className="homeroom-link" aria-expanded={selectedId === row.id}
-                  onClick={() => setSelectedId(selectedId === row.id ? null : row.id)}>
+                  onClick={() => {
+                    setAttendanceId(null)
+                    setSelectedId(selectedId === row.id ? null : row.id)
+                  }}>
                   {selectedId === row.id ? 'Ẩn danh sách học sinh' : 'Xem danh sách học sinh'}
+                </button>
+                <button type="button" className="homeroom-link" aria-expanded={attendanceId === row.id}
+                  onClick={() => {
+                    setSelectedId(null)
+                    setAttendanceId(attendanceId === row.id ? null : row.id)
+                  }}>
+                  {attendanceId === row.id ? 'Đóng điểm danh' : 'Điểm danh'}
                 </button>
               </div>
               {selectedId === row.id && <HomeroomStudents assignment={row} />}
+              {attendanceId === row.id && <AttendancePanel classroomId={row.classroomId} minDate={row.startDate}
+                maxDate={row.yearEndDate} initialDate={row.startDate} />}
             </article>
           )) : <p>Không có phân công phù hợp.</p>}
         </div>)}

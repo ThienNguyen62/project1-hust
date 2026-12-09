@@ -16,3 +16,19 @@ export function listHomeroomStudents(classroomId, date, signal) {
   const query = new URLSearchParams({ classroomId, date })
   return requestSchoolRecords(`/homeroom/students?${query}`, { signal })
 }
+
+export function getAttendanceScope(classroomId, date, period, signal) {
+  const query = new URLSearchParams({ classroomId, date, period })
+  return requestSchoolRecords(`/attendance/scope?${query}`, { signal })
+}
+
+export function getAttendanceHistory(scope, signal) {
+  return requestSchoolRecords(`/attendance/history?${new URLSearchParams(scope)}`, { signal })
+}
+
+export function updateAttendance(action, scope, entries) {
+  return requestSchoolRecords(`/attendance/${action}`, {
+    method: action === 'results' ? 'PUT' : 'POST',
+    body: { ...scope, entries },
+  })
+}

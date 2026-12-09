@@ -63,6 +63,30 @@ export function studentRouter(service, auth) {
   return router;
 }
 
+export function attendanceRouter(service, auth) {
+  const router = Router();
+  router.use('/attendance', auth.requireSession);
+  function handle(operation, write = false) {
+    return async (req, res) => {
+      const source = write ? req.body ?? {} : req.query;
+      const classroomId = readId(write && Number.isInteger(source.classroomId)
+        ? String(source.classroomId) : source.classroomId);
+      const { date, period, entries } = source;
+      res.json({ data: await service[operation](req.user, { classroomId, date, period, entries }) });
+    };
+  }
+  router.get('/attendance/scope', handle('findScope'));
+  router.get('/attendance/history', handle('listHistory'));
+  router.put('/attendance/results', auth.checkOrigin, handle('save', true));
+  router.post('/attendance/lock', auth.checkOrigin, handle('lock', true));
+  router.post('/attendance/unlock', auth.checkOrigin, handle('unlock', true));
+  router.use('/attendance', (error, req, res, next) => {
+    if (!error.recordStatus) return next(error);
+    res.status(error.recordStatus).json({ message: error.message });
+  });
+  return router;
+}
+
 export function enrollmentRouter(service) {
   const path = '/students/:studentId/enrollments';
   const router = Router();

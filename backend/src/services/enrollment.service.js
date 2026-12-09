@@ -42,6 +42,9 @@ export class EnrollmentService {
         }
         await this.repository.close(connection, source.id, startDate);
       }
+      if (!transfer && await this.repository.hasLockedAttendance(connection, classroomId, startDate, year.endDate)) {
+        throw recordError(409, 'Không thể xếp lớp vì sẽ thay đổi danh sách của buổi điểm danh đã chốt.');
+      }
       if (await this.repository.overlaps(connection, studentId, startDate, year.endDate, source?.endDate)) {
         throw recordError(409, 'Học sinh đã có lớp trong khoảng thời gian này.');
       }

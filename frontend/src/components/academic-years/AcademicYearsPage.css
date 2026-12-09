@@ -39,10 +39,7 @@
 .academic-years button:disabled { opacity: .65; cursor: default; }
 .academic-years-card p { margin-top: 8px; }
 .academic-years [role="alert"] { color: #a22434; }
-.academic-years-table { overflow-x: auto; }
-.academic-years-table table { width: 100%; border-collapse: collapse; text-align: left; }
-.academic-years-table th,
-.academic-years-table td { padding: 8px; border-bottom: 1px solid #e3def1; }
+.academic-years-table :is(th, td) { padding: 8px; }
 
 .academic-years-header, .academic-years-filters, .academic-years-actions {
   display: flex;

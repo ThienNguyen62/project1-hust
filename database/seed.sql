@@ -375,5 +375,49 @@ WHERE n.MaNamHoc = '2026-2027' AND b.Buoi = 'AM' AND x.TuNgay <= b.NgayHoc
 ON DUPLICATE KEY UPDATE BuoiDiemDanhID = CHI_TIET_DIEM_DANH.BuoiDiemDanhID;
 
 -- seed:statement
+-- Hai buổi mẫu để GVCN chọn phạm vi điểm danh.
+INSERT INTO BUOI_DIEM_DANH (LopHocID, NgayHoc, Buoi, TrangThai)
+SELECT l.LopHocID, n.TuNgay, m.Buoi, m.TrangThai
+FROM NAM_HOC n JOIN LOP_HOC l ON l.NamHocID = n.NamHocID
+CROSS JOIN (
+    SELECT 'AM' AS Buoi, 'PLANNED' AS TrangThai
+    UNION ALL SELECT 'PM', 'CANCELLED'
+) AS m
+WHERE n.MaNamHoc = '2029-2030' AND l.MaLop = '10-XL-MAU-1'
+ON DUPLICATE KEY UPDATE BuoiDiemDanhID = BUOI_DIEM_DANH.BuoiDiemDanhID;
+
+-- seed:statement
+-- Lớp thực hành ghi/chốt điểm danh trong năm học chứa ngày triển khai.
+INSERT INTO LOP_HOC (NamHocID, MaLop, TenLop, Khoi)
+SELECT NamHocID, '10-DD-MAU', 'Lớp mẫu điểm danh', 10
+FROM NAM_HOC WHERE MaNamHoc = '2026-2027'
+ON DUPLICATE KEY UPDATE LopHocID = LOP_HOC.LopHocID;
+
+-- seed:statement
+INSERT INTO HOC_SINH (MaHocSinh, HoTen, NgaySinh, GioiTinh)
+VALUES ('HS-2026-9101', 'Nguyễn Minh Anh', '2011-03-02', 'Nữ'),
+       ('HS-2026-9102', 'Trần Gia Huy', '2011-07-21', 'Nam')
+ON DUPLICATE KEY UPDATE HocSinhID = HOC_SINH.HocSinhID;
+
+-- seed:statement
+INSERT INTO XEP_LOP (HocSinhID, LopHocID, TuNgay, DenNgay)
+SELECT h.HocSinhID, l.LopHocID, n.TuNgay, NULL
+FROM NAM_HOC n JOIN LOP_HOC l ON l.NamHocID = n.NamHocID
+JOIN HOC_SINH h ON h.MaHocSinh IN ('HS-2026-9101', 'HS-2026-9102')
+WHERE n.MaNamHoc = '2026-2027' AND l.MaLop = '10-DD-MAU'
+  AND NOT EXISTS (SELECT 1 FROM XEP_LOP x WHERE x.HocSinhID = h.HocSinhID)
+  AND NOT EXISTS (
+      SELECT 1 FROM BUOI_DIEM_DANH b WHERE b.LopHocID = l.LopHocID AND b.TrangThai = 'LOCKED'
+  );
+
+-- seed:statement
+INSERT INTO PHAN_CONG_CHU_NHIEM (GiaoVienID, LopHocID, TuNgay, DenNgay)
+SELECT g.GiaoVienID, l.LopHocID, n.TuNgay, NULL
+FROM NAM_HOC n JOIN LOP_HOC l ON l.NamHocID = n.NamHocID
+JOIN GIAO_VIEN g ON g.MaGiaoVien = 'GV-PC-MAU-01'
+WHERE n.MaNamHoc = '2026-2027' AND l.MaLop = '10-DD-MAU'
+  AND NOT EXISTS (SELECT 1 FROM PHAN_CONG_CHU_NHIEM p WHERE p.LopHocID = l.LopHocID);
+
+-- seed:statement
 -- Lưu các thay đổi sau khi nạp xong dữ liệu mẫu.
 COMMIT;

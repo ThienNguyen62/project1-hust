@@ -1,0 +1,31 @@
+# Note 12 · F5.1–F5.5 Quản lý điểm danh
+
+GVCN mở **Lớp tôi phụ trách**, tìm lớp rồi bấm **Điểm danh**. Admin vào **Tác vụ → Phân công chủ nhiệm**, chọn năm học và bấm **Điểm danh** trên dòng lớp. Cả hai chọn ngày, buổi **Sáng** hoặc **Chiều**, nhập trạng thái và ghi chú rồi lưu. Admin có thể mở khóa buổi đã chốt để điều chỉnh.
+
+Các API xác thực phiên. Yêu cầu ghi kiểm tra thêm Origin. Bộ lọc chung gồm `classroomId`, `date` dạng `YYYY-MM-DD` và `period` là `AM` hoặc `PM`.
+
+| API | Hành vi |
+| --- | --- |
+| `GET /api/attendance/scope` | Trả `session` hoặc `null`, danh sách học sinh kèm kết quả đã ghi và `canWrite`. |
+| `PUT /api/attendance/results` | Ghi các dòng thay đổi. Mỗi dòng gửi ID học sinh, ID lần xếp lớp, P/E/U, ghi chú và giá trị cũ để phát hiện thay đổi đồng thời. Lần lưu đầu tạo buổi OPEN hoặc chuyển PLANNED sang OPEN. |
+| `POST /api/attendance/lock` | Chuyển OPEN sang LOCKED khi tất cả học sinh có đúng một kết quả. Trả mã học sinh còn thiếu nếu chưa đủ. |
+| `POST /api/attendance/unlock` | Admin chuyển LOCKED về OPEN, giữ kết quả từng học sinh. |
+| `GET /api/attendance/history` | Trả thời điểm, tài khoản, học sinh, trạng thái và ghi chú trước/sau theo buổi. |
+
+Danh sách lấy từ `XEP_LOP` vào ngày học. Admin thao tác toàn trường. GVCN đọc trong khoảng phân công vào ngày học và chỉ ghi/chốt nếu vẫn có phân công lớp vào ngày thao tác theo giờ Việt Nam. Buổi LOCKED hoặc CANCELLED bị chặn ghi. Học sinh chưa ghi có giá trị trống. Ghi chú tối đa 500 ký tự.
+
+Ghi, chốt và mở khóa dùng giao dịch chung với nhật ký `NHAT_KY_THAO_TAC`. Giao dịch khóa dòng năm học rồi lớp, sau đó đọc lại phạm vi, danh sách và trạng thái. Xếp hoặc chuyển lớp làm thay đổi danh sách buổi đã chốt bị từ chối. Chi tiết vẫn tham chiếu đúng lần xếp lớp thông qua khóa ngoại ghép. Dùng schema và migration hiện có.
+
+## Thử trên web
+
+Dùng tài khoản `gvcn-phancong-demo` và lớp `10-DD-MAU` của năm `2026-2027` để thử ghi. Với database phát triển hiện tại, chọn buổi sáng ngày 11/11/2026. Ghi `HS-2026-9101` Có mặt và lưu. Thử chốt để thấy mã `HS-2026-9102` còn thiếu. Ghi dòng còn lại, lưu rồi chốt. Qua Admin mở khóa, sửa và xem lịch sử trước/sau. Chọn một ngày hoặc buổi chưa có kết quả nếu đã dùng ca mẫu này.
+
+Lớp `10-XL-MAU-1` của năm `2029-2030` dùng thử chọn phạm vi và xem theo lịch sử; tài khoản mẫu không có quyền ghi cho lớp này vào ngày 09/12/2026.
+
+| Ngày và buổi với seed gốc | Kết quả mong đợi |
+| --- | --- |
+| 05/09/2029, sáng | Đã lên lịch, danh sách có `HS-2029-0004`. |
+| 05/09/2029, chiều | Đã hủy, danh sách học sinh vẫn theo cùng ngày. |
+| 06/09/2029, sáng | Chưa có buổi, danh sách lớp cũ không còn `HS-2029-0004`. |
+
+Đã kiểm tra HTTP trên MySQL cho chọn phạm vi, ghi từng phần, chỉnh sửa, chốt thiếu/đủ, chặn ghi khi khóa, mở khóa Admin, giữ chi tiết, lịch sử, ghi đồng thời, gửi lại, dữ liệu sai và phân quyền. Đã kiểm tra đăng nhập bằng tài khoản mẫu và đọc lớp thực hành trên cổng 3000. Frontend qua lint và build. Còn nghiệm thu thao tác lưu/chốt/mở khóa trên trình duyệt.

@@ -82,6 +82,14 @@ export class EnrollmentRepository {
     return Boolean(row);
   }
 
+  async hasLockedAttendance(connection, classroomId, startDate, lastDate) {
+    const [[row]] = await connection.execute(`
+      SELECT 1 FROM BUOI_DIEM_DANH
+      WHERE LopHocID = ? AND NgayHoc BETWEEN ? AND ? AND TrangThai = 'LOCKED'
+      LIMIT 1`, [classroomId, startDate, lastDate]);
+    return Boolean(row);
+  }
+
   async close(connection, enrollmentId, endDate) {
     await connection.execute('UPDATE XEP_LOP SET DenNgay = ? WHERE XepLopID = ?', [endDate, enrollmentId]);
   }

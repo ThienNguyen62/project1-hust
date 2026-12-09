@@ -193,3 +193,18 @@
   .welcome-copy { max-width: 100%; }
   .welcome-break { display: none; }
 }
+
+.dashboard :is(.academic-years-table, .homeroom-table) {
+  overflow-x: auto;
+  padding: 12px;
+  border: 1px solid #e3def1;
+  border-radius: 12px;
+  background: #fff;
+}
+.dashboard table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #d8d2e8;
+}
+.dashboard table :is(th, td) { border: 1px solid #d8d2e8; }
+.dashboard table thead th { text-align: center; }

@@ -3,7 +3,9 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import healthRoutes from './routes/health.routes.js';
 import academicYearRoutes from './routes/academic-year.routes.js';
-import { enrollmentRouter, recordRouter, studentRouter } from './routes/school-record.routes.js';
+import { attendanceRouter, enrollmentRouter, recordRouter, studentRouter } from './routes/school-record.routes.js';
+import { AttendanceRepository } from './repositories/attendance.repository.js';
+import { AttendanceService } from './services/attendance.service.js';
 import { SemesterRepository } from './repositories/semester.repository.js';
 import { SemesterService } from './services/semester.service.js';
 import { ClassroomRepository } from './repositories/classroom.repository.js';
@@ -47,6 +49,7 @@ app.use('/api', recordRouter('/academic-years/:yearId/classes', new ClassroomSer
 app.use('/api/students', auth.requireSession, auth.requireAdmin);
 app.use('/api', studentRouter(new StudentService(new StudentRepository(getPool)), auth));
 app.use('/api', enrollmentRouter(new EnrollmentService(new EnrollmentRepository(getPool))));
+app.use('/api', attendanceRouter(new AttendanceService(new AttendanceRepository(getPool)), auth));
 app.use('/api/teachers', auth.requireSession, auth.requireAdmin);
 app.use('/api', recordRouter('/teachers', new TeacherService(new TeacherRepository(getPool))));
 app.use('/api', homeroomRouter(new HomeroomService(new HomeroomRepository(getPool)), auth));
