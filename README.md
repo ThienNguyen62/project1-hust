@@ -28,7 +28,7 @@ Mở [website trên cổng 5173](http://localhost:5173). [API trên cổng 3000]
 | Thư mục | Vai trò | Điểm vào |
 | --- | --- | --- |
 | [frontend](frontend/README.md) | React và Vite hiển thị giao diện | [App.jsx](frontend/src/App.jsx) · [Dashboard.jsx](frontend/src/Dashboard.jsx) |
-| [backend](backend/README.md) | Node.js và Express xử lý REST API, quyền và nghiệp vụ | [server.js](backend/src/server.js) · [app.js](backend/src/app.js) |
+| [backend](backend/README.md) | Node.js và Express xử lý REST API, quyền và nghiệp vụ | [Module nghiệp vụ](backend/src/modules/README.md) · [app.js](backend/src/app.js) |
 | [database](database/README.md) | MySQL lưu dữ liệu, ràng buộc và lịch sử | [schema.sql](database/schema.sql) · [seed.sql](database/seed.sql) · [Migration](database/migrations/README.md) |
 | [documentation](documentation/README.md) | Tài liệu học, phát triển và vận hành | [Toàn bộ tài liệu](documentation/README.md) |
 

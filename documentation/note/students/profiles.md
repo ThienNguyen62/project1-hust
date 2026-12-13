@@ -4,7 +4,7 @@ Admin mở **Tác vụ → Quản lý học sinh** tại `/dashboard#/tac-vu/3`.
 
 ## Luồng và hợp đồng API
 
-[StudentsPage](../../../frontend/src/components/students/StudentsPage.jsx) → [SchoolRecords](../../../frontend/src/components/shared/SchoolRecords.jsx) → [Fetch](../../../frontend/src/api/school-records.js) → [router](../../../backend/src/routes/school-record.routes.js) → [StudentService](../../../backend/src/services/student.service.js) → [StudentRepository](../../../backend/src/repositories/student.repository.js) → `HOC_SINH`.
+[StudentsPage](../../../frontend/src/components/students/StudentsPage.jsx) → [SchoolRecords](../../../frontend/src/components/shared/SchoolRecords.jsx) → [Fetch](../../../frontend/src/api/school-records.js) → [router](../../../backend/src/modules/students/routes/student.routes.js) → [StudentService](../../../backend/src/modules/students/services/student.service.js) → [StudentRepository](../../../backend/src/modules/students/repositories/student.repository.js) → `HOC_SINH`.
 
 | Phương thức | Đường dẫn | Thành công |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Tài khoản, năm hiện hành, chuyên cần và tiện ích MVP
 
-Ngày 13/12/2026. [Giao diện](../../../frontend/src/components/management) gọi [API](../../../frontend/src/api/management.js) dưới tiền tố `/api/management`. [Router](../../../backend/src/routes/management.routes.js) kiểm tra phiên và quyền. Các thao tác ghi kiểm tra Origin. Dùng schema hiện có cùng migration 002–005, không thêm bảng.
+Ngày 13/12/2026. [Giao diện](../../../frontend/src/components/management) gọi [API](../../../frontend/src/api/management.js) dưới tiền tố `/api/management`. [Router](../../../backend/src/modules/management.routes.js) kiểm tra phiên và quyền. Các thao tác ghi kiểm tra Origin. Dùng schema hiện có cùng migration 002–005, không thêm bảng.
 
 ## F1.3–F1.4 và F2.1
 

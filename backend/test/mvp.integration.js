@@ -1,6 +1,6 @@
 import app from '../src/app.js'
 import {getPool} from '../src/config/database.js'
-import {hashPassword} from '../src/services/auth.service.js'
+import {hashPassword} from '../src/modules/auth/services/auth.service.js'
 import assert from 'node:assert/strict'
 import ExcelJS from 'exceljs'
 import {randomBytes} from 'node:crypto'
@@ -46,6 +46,20 @@ try{
  const {classes}=await api(g,m+'options')
  const cls=classes.find(c=>c.code==='10-DD-MAU')
  const year=cls.yearId
+ // Kiểm tra các router sau khi tách module, gồm cả trường hợp chưa đăng nhập và thiếu quyền.
+ for (const path of ['teachers', 'students', 'academic-years/'+year+'/classes', 'academic-years/'+year+'/semesters']) {
+   await api('',path,'GET',undefined,401)
+   await api(g,path,'GET',undefined,403)
+   assert.ok(Array.isArray(await api(a,path)))
+ }
+ assert.ok(Array.isArray(await api(g,'homeroom-assignments')))
+ assert.equal((await api(g,'dashboard/header')).role,'GVCN')
+ assert.equal((await api(a,'dashboard/header')).role,'ADMIN')
+ await api(g,'dashboard/overview','GET',undefined,403)
+ await api(a,'academic-years/invalid/classes','GET',undefined,400)
+ await api(g,'attendance/scope?classroomId=invalid','GET',undefined,400)
+ await api(a,'teachers','POST',{},400)
+ await api(a,'academic-years/'+year+'/semesters','POST',{},400)
  const args={classroomId:cls.id,period:'AM',date:'2026-11-11'}
  const q=new URLSearchParams(args)
  const rep='?year='+year+'&from=2026-11-01&to=2026-12-13&classroom='+cls.id

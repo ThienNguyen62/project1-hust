@@ -6,13 +6,13 @@
 
 | Nhóm | Ví dụ | Xem mã |
 | --- | --- | --- |
-| Phiên | POST /auth/login, GET /auth/me, POST /auth/logout | [Xác thực](../../backend/src/routes/auth.routes.js) |
-| Vai trò | GET /permissions/roles, GET /permissions/accounts | [Phân quyền](../../backend/src/routes/permission.routes.js) |
-| Học sinh và giáo viên | GET /students, GET /teachers, GET /homeroom/students | [Hồ sơ](../../backend/src/routes/school-record.routes.js) |
-| Chủ nhiệm | POST /homeroom-assignments, POST /homeroom-assignments/:id/replacement | [Phân công](../../backend/src/routes/homeroom.routes.js) |
-| Điểm danh | GET /attendance/scope, PUT /attendance/results, POST /attendance/lock, POST /attendance/unlock | [Điểm danh](../../backend/src/routes/school-record.routes.js) |
+| Phiên | POST /auth/login, GET /auth/me, POST /auth/logout | [Xác thực](../../backend/src/modules/auth/routes/auth.routes.js) |
+| Vai trò | GET /permissions/roles, GET /permissions/accounts | [Phân quyền](../../backend/src/modules/accounts/routes/permission.routes.js) |
+| Học sinh và giáo viên | GET /students, GET /teachers, GET /homeroom/students | [Hồ sơ](../../backend/src/modules/students/routes/student.routes.js) |
+| Chủ nhiệm | POST /homeroom-assignments, POST /homeroom-assignments/:id/replacement | [Phân công](../../backend/src/modules/teachers/routes/homeroom.routes.js) |
+| Điểm danh | GET /attendance/scope, PUT /attendance/results, POST /attendance/lock, POST /attendance/unlock | [Điểm danh](../../backend/src/modules/attendance/routes/attendance.routes.js) |
 | Trang chủ | GET /dashboard/header, GET /dashboard/overview | [Dashboard](../../backend/src/app.js) |
-| Tài khoản và năm hiện hành | POST /management/password, GET /management/accounts, PUT /management/current/:id | [Quản lý](../../backend/src/routes/management.routes.js) |
+| Tài khoản và năm hiện hành | POST /management/password, GET /management/accounts, PUT /management/current/:id | [Quản lý](../../backend/src/modules/management.routes.js) |
 | Báo cáo và tiện ích | GET /management/report, GET /management/excel, POST /management/import/:kind, GET /management/logs | [Báo cáo và Excel](../note/management/accounts-reports-excel.md) |
 
 Ngoài health và đăng nhập, các màn hình quản lý cần phiên hợp lệ. Khi xem tab Network trong trình duyệt, mã 401 thường yêu cầu đăng nhập lại. Với 403, kiểm tra vai trò, quyền, phạm vi phân công và Origin của yêu cầu ghi.

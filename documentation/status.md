@@ -2,6 +2,13 @@
 
 ## Cập nhật 13/12/2026
 
+- Thêm mũi tên [về trang chủ](../frontend/src/components/login/README.md) từ trang đăng nhập.
+
+- Chia 52 file trong [12 module backend](../backend/src/modules/README.md) theo vai trò routes, controllers, services và repositories. Chỉ tạo thư mục có file, giữ README ở đầu module. Đã kiểm tra 101 yêu cầu HTTP trên MySQL thử riêng, API health cổng 3000 và trang dashboard cổng 5173. Các liên kết đến file đã di chuyển đều hợp lệ. Chưa kiểm thử thao tác trực tiếp trên trình duyệt sau lần chia thư mục này.
+
+- Chuyển backend sang [12 module nghiệp vụ](../backend/src/modules/README.md), tách [mã dùng chung](../backend/src/shared/README.md) và cập nhật đường dẫn tài liệu. Giữ URL API, schema và mã giao diện. Các ghi chú về đường dẫn trong nhật ký cũ phản ánh cấu trúc từng thời điểm.
+- Đã sửa lỗi thiếu hàm chuẩn hóa mã khi tách nhập và xuất Excel. Bộ tích hợp trên MySQL riêng qua 101 yêu cầu HTTP, gồm 20 lượt kiểm tra bổ sung. Kiểm tra cú pháp 64 file JS backend và test, lint và build frontend đạt. Cổng 5173 trả HTTP 200. Trên cổng 3000 đã đăng nhập GVCN mẫu, đọc phiên, thanh công cụ, phân công và lựa chọn báo cáo rồi đăng xuất. Chưa nghiệm thu tương tác trình duyệt sau khi chuyển module.
+
 - Tổ chức lại tài liệu theo nghiệp vụ. [README gốc](../README.md) dẫn đến [cách đọc mã nguồn](development/read-code.md), [mục lục mới](note/README.md), [REST API](development/api.md) và [kiểm thử](testing/README.md). Chỉ thay đổi Markdown, không thay đổi nghiệp vụ.
 
 - [Thanh bên, thông báo và hồ sơ](note/core/dashboard.md) đã có điều hướng thu gọn cấp một, chuông nhắc việc theo quyền và thông tin tài khoản liên kết. Lint, build, kiểm tra HTML React tĩnh, HTTP GVCN và thiếu phiên đạt. Đã kiểm tra service Admin/GVCN trên MySQL với ngày mẫu. Chưa kiểm tra trực quan và thao tác trên trình duyệt.

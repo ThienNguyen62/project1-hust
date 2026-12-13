@@ -1,5 +1,7 @@
 # Xác thực
 
+- Mũi tên ở góc trên trái của trang đăng nhập dẫn thẳng về `/`, kể cả khi mở trực tiếp `/login`. Liên kết nằm ngoài biểu mẫu và không gọi API.
+
 - Form `/login` gửi tên đăng nhập và mật khẩu đến `POST /api/auth/login`. Auth Service đối chiếu scrypt với `TAI_KHOAN.MatKhauBam` và yêu cầu trạng thái `ACTIVE`. Thành công trả thông tin tài khoản công khai và cookie HttpOnly SameSite=Lax.
 - `/dashboard` gọi `GET /api/auth/me` để khôi phục phiên. `POST /api/auth/logout` hủy phiên và xóa cookie. Backend đọc lại vai trò và trạng thái tài khoản khi kiểm tra phiên.
 - Các API dưới `/api/academic-years` yêu cầu Admin. Người chưa đăng nhập nhận 401, vai trò thiếu quyền nhận 403. GVCN có thể vào Dashboard khi có tài khoản hoạt động.

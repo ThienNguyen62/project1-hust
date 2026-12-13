@@ -1,5 +1,7 @@
 # Trang đăng nhập
 
+Mũi tên ở góc trên bên trái đưa người dùng từ `/login` về trang giới thiệu `/` mà không gửi biểu mẫu.
+
 | File | Nhiệm vụ | File liên quan |
 | --- | --- | --- |
 | [LoginPage.css](LoginPage.css) | Tạo bố cục, nền và kiểu biểu mẫu đăng nhập. | [LoginPage.jsx](LoginPage.jsx), [login.jpg](../../assets/login.jpg) |

@@ -32,6 +32,12 @@ export default function LoginPage() {
   return (
     <main className="login-page">
       <div className="login-page__visual" aria-hidden="true" />
+      <a className="login-page__back" href="/" aria-label="Về trang chủ" title="Về trang chủ">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M20 12H4m7-7-7 7 7 7" />
+        </svg>
+      </a>
 
       <section className="login-page__panel" aria-labelledby="login-title">
         <form className="login-page__form" onSubmit={handleSubmit}>

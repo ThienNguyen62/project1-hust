@@ -16,6 +16,32 @@
   display: none;
 }
 
+.login-page__back {
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+  left: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #d7e7e4;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--login-dark);
+  box-shadow: 0 2px 8px #1238321a;
+}
+
+.login-page__back:hover,
+.login-page__back:focus-visible {
+  background: #e3f6f1;
+  color: var(--login-action);
+}
+
+@media (max-width: 799px) {
+  .login-page .login-page__panel { padding-top: 68px; }
+}
+
 .login-page__panel {
   display: grid;
   place-items: center;

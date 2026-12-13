@@ -4,7 +4,7 @@ Các thư mục con gom màn hình theo chức năng. File JSX xử lý dữ li�
 
 | File | Nhiệm vụ | File liên quan |
 | --- | --- | --- |
-| [BackendStatus.jsx](BackendStatus.jsx) | Component kiểm tra health API; hiện chưa được gắn vào trang nào. | [health.routes.js](../../../backend/src/routes/health.routes.js) |
+| [BackendStatus.jsx](BackendStatus.jsx) | Component kiểm tra health API; hiện chưa được gắn vào trang nào. | [health.routes.js](../../../backend/src/modules/health/routes/health.routes.js) |
 
 ### Thư mục con
 

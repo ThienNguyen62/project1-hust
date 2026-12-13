@@ -1,6 +1,6 @@
 # Tài khoản, báo cáo và tiện ích
 
-[Dashboard.jsx](../../Dashboard.jsx) chọn màn hình theo [navigation.js](../../navigation.js). Các màn hình dùng [management.js](../../api/management.js) để gọi [router Express](../../../../backend/src/routes/management.routes.js).
+[Dashboard.jsx](../../Dashboard.jsx) chọn màn hình theo [navigation.js](../../navigation.js). Các màn hình dùng [management.js](../../api/management.js) để gọi [router Express](../../../../backend/src/modules/management.routes.js).
 
 | File | Khi cần đọc |
 | --- | --- |

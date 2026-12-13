@@ -65,31 +65,14 @@ Invoke-RestMethod http://localhost:3000/api/health
 
 Route không tồn tại trả 404 JSON, JSON request không hợp lệ trả 400, lỗi nội bộ trả 500 với thông báo chung.
 
-CORS cho phép trình duyệt đọc API từ CLIENT_ORIGIN. Nếu Vite chạy cổng khác, sửa giá trị này và khởi động lại backend. CORS không phải authentication; Postman vẫn gọi được API.
+CORS cho phép trình duyệt đọc API từ CLIENT_ORIGIN. Giữ Vite trên cổng 5173 và API trên cổng 3000. CORS không phải authentication; Postman vẫn gọi được API.
 
-## Cấu trúc
+## Cấu trúc theo nghiệp vụ
 
-```text
-backend/
-├── src/
-│   ├── app.js
-│   ├── server.js
-│   ├── routes/health.routes.js
-│   └── controllers/health.controller.js
-├── .env                 # Cấu hình cá nhân, không commit
-├── .env.example         # Cấu hình mẫu
-├── package.json
-└── package-lock.json
-```
-
-| Thành phần | Vai trò |
-| --- | --- |
-| app.js | Nạp môi trường, cấu hình Express, CORS, JSON, routes và lỗi |
-| server.js | Đọc PORT và mở HTTP server |
-| routes/ | Ghép phương thức HTTP và đường dẫn với controller |
-| controllers/ | Xử lý request và tạo response |
-
-Dependencies: express 5.3.0, cors 2.8.6, dotenv 18.0.10. Source sử dụng JavaScript ES Modules. Chưa kết nối SQL Server hoặc tạo authentication, nghiệp vụ học sinh.
+- [Danh sách 12 module](src/modules/README.md) cho biết chức năng, API và vị trí mã xử lý.
+- [Mã nguồn backend](src/README.md) giải thích luồng từ server.js đến MySQL.
+- [shared](src/shared/README.md) chứa kiểm tra đầu vào, lỗi và hàm xử lý HTTP dùng chung.
+- [Ví dụ điểm danh](src/modules/attendance/README.md) minh họa thứ tự đọc route, controller, service và repository.
 
 ## Nhật ký thiết lập và kiểm tra
 
@@ -102,4 +85,4 @@ Dependencies: express 5.3.0, cors 2.8.6, dotenv 18.0.10. Source sử dụng Java
 - npm run dev ban đầu bị sandbox chặn tạo tiến trình con (spawn EPERM). Chạy ngoài giới hạn đó thành công; health trả 200 trong watch mode. Đã dừng server sau kiểm tra. Đây là giới hạn môi trường kiểm tra, không phải lỗi source.
 - git check-ignore xác nhận .env và node_modules bị bỏ qua. Không sửa frontend, commit hoặc push.
 
-Nếu cổng 3000 bận, dừng backend cũ của bạn hoặc đổi PORT trong .env; không tự dừng tiến trình không rõ nguồn gốc.
+Nếu cổng 3000 bận, kiểm tra tiến trình đang sử dụng cổng theo [hướng dẫn khởi chạy](../documentation/start.md).
