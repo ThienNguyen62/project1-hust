@@ -1,3 +1,4 @@
+// Đọc hồ sơ giáo viên cùng tài khoản liên kết và thực hiện thêm, sửa, xóa hồ sơ trong MySQL.
 const selectTeacher = `
   SELECT g.GiaoVienID AS id, g.MaGiaoVien AS code, g.HoTen AS name,
          g.Email AS email, g.SoDienThoai AS phone, t.TenDangNhap AS username

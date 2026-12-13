@@ -1,3 +1,4 @@
+// Tìm tài khoản theo tên đăng nhập hoặc kiểm tra tài khoản còn hoạt động khi xác thực phiên.
 // gửi truy vấn đọc bảng khi ứng dụng chạy
 export class AccountRepository {
   constructor(getPool) {

@@ -1,3 +1,4 @@
+// Truy vấn vai trò và quyền, lưu thay đổi phân quyền cùng nhật ký thao tác.
 export class PermissionRepository {
   constructor(getPool) {
     this.getPool = getPool;

@@ -1,3 +1,4 @@
+// Chuyển các yêu cầu xem, tạo, sửa và xóa năm học đến hàm xử lý tương ứng.
 import { Router } from 'express';
 import { getPool } from '../config/database.js';
 import { createAcademicYearController } from '../controllers/academic-year.controller.js';

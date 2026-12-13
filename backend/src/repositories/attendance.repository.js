@@ -1,3 +1,4 @@
+// Lấy danh sách học sinh đúng ngày, lưu kết quả điểm danh và ghi lịch sử thay đổi của từng buổi.
 export class AttendanceRepository {
   constructor(getPool) {
     this.getPool = getPool;

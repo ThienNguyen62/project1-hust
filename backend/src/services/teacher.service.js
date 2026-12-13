@@ -1,3 +1,4 @@
+// Kiểm tra thông tin liên hệ của giáo viên và xử lý ràng buộc khi lưu hoặc xóa hồ sơ.
 import { recordError } from './record-error.js';
 
 function readText(value, label, maxLength, required = false) {

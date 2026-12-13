@@ -1,3 +1,4 @@
+// Kiểm tra ngày hiệu lực khi xếp hoặc chuyển lớp để tránh trùng thời gian và bảo toàn điểm danh cũ.
 import { isValidDate } from './academic-year.service.js';
 import { recordError } from './record-error.js';
 

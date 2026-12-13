@@ -1,3 +1,4 @@
+// Kiểm tra thời gian phân công và xử lý thay giáo viên chủ nhiệm để mỗi lớp chỉ có một người phụ trách tại một thời điểm.
 import { isValidDate } from './academic-year.service.js';
 import { recordError } from './record-error.js';
 

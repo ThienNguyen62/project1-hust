@@ -1,3 +1,4 @@
+// Đọc và cập nhật các khoảng thời gian phụ trách lớp, lưu lịch sử khi thay giáo viên chủ nhiệm.
 export class HomeroomRepository {
   constructor(getPool) {
     this.getPool = getPool;

@@ -1,3 +1,4 @@
+// Tra cứu lịch sử xếp lớp, kiểm tra các buổi bị ảnh hưởng và lưu việc chuyển lớp trong một giao dịch.
 export class EnrollmentRepository {
   constructor(getPool) {
     this.getPool = getPool;

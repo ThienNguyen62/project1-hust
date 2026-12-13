@@ -1,3 +1,4 @@
+// Lấy dữ liệu điểm danh đã chốt theo phạm vi được phép và tra cứu nhật ký thao tác.
 export class ReportRepository {
   constructor(pool) { this.pool = pool }
 

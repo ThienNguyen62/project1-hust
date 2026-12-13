@@ -1,3 +1,4 @@
+// Kiểm tra các quyền được phép cấp cho GVCN và ngăn thay đổi vai trò làm mất Admin hoạt động cuối cùng.
 import { recordError } from './record-error.js';
 
 const configurable = [

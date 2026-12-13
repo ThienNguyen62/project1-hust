@@ -1,3 +1,4 @@
+// Tổng hợp số liệu trang chủ, thông tin hồ sơ và nhắc việc theo vai trò của người dùng.
 const schoolDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' });
 const attendanceKeys = ['present', 'excused', 'unexcused'];
 

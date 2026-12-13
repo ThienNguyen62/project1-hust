@@ -1,3 +1,4 @@
+// Khai báo API quản lý tài khoản, năm hiện hành, báo cáo, nhật ký và nhập xuất Excel.
 import express from 'express'
 import { positive } from '../services/report.service.js'
 import { exportReport, importWorkbook, template } from '../services/workbook.service.js'

@@ -1,3 +1,4 @@
+// Tạo mẫu Excel, kiểm tra từng dòng khi nhập hồ sơ và xuất báo cáo chuyên cần.
 import ExcelJS from 'exceljs'
 import { StudentService } from './student.service.js'
 import { TeacherService } from './teacher.service.js'

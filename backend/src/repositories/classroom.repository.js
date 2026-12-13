@@ -1,3 +1,4 @@
+// Đọc và cập nhật lớp học trong MySQL, kèm sĩ số và giáo viên chủ nhiệm tại ngày tra cứu.
 export class ClassroomRepository {
   constructor(getPool) {
     this.getPool = getPool;

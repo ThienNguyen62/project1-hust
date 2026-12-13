@@ -1,3 +1,4 @@
+// Cấp và quản lý tài khoản, xử lý đổi hoặc đặt lại mật khẩu và chọn năm học hiện hành.
 import { AuthService, hashPassword } from './auth.service.js'
 import { ensure, positive } from './report.service.js'
 import { revokeAll } from './session.service.js'

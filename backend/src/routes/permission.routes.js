@@ -1,3 +1,4 @@
+// Chỉ cho Admin tra cứu vai trò, cấu hình quyền và gán vai trò cho tài khoản.
 import { Router } from 'express';
 
 export function permissionRouter(service, auth) {

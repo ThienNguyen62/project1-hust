@@ -1,3 +1,4 @@
+// Tạo, tra cứu và thu hồi phiên đăng nhập trong MySQL bằng mã phiên đã băm.
 import { createHash, randomBytes } from 'node:crypto';
 import { getPool } from '../config/database.js';
 

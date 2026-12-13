@@ -1,3 +1,4 @@
+// Kiểm tra quyền và danh sách học sinh trước khi ghi, sửa, chốt hoặc mở khóa buổi điểm danh.
 import { isValidDate } from './academic-year.service.js';
 import { recordError } from './record-error.js';
 

@@ -1,3 +1,4 @@
+// Khai báo các API đăng nhập, đăng xuất và lấy thông tin người đang đăng nhập.
 import { Router } from 'express';
 
 export function createAuthRouter(controller) {

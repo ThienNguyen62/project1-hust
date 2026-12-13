@@ -1,3 +1,4 @@
+// Lọc theo quyền và thời gian, đếm số buổi có mặt, nghỉ có phép, nghỉ không phép và tính tỷ lệ chuyên cần.
 import { isValidDate } from './academic-year.service.js'
 
 export function ensure(ok, message, status = 400) {

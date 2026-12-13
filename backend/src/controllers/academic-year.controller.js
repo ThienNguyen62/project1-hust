@@ -1,3 +1,4 @@
+// Nhận yêu cầu quản lý năm học, gọi service và trả kết quả hoặc lỗi cho giao diện.
 export function createAcademicYearController(service) {
   return {
     async list(req, res) {

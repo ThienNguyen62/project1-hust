@@ -1,3 +1,4 @@
+// Kiểm tra học kỳ thuộc năm học đã chọn, không trùng số và không chồng lấn thời gian.
 import { recordError } from './record-error.js';
 import { isValidDate } from './academic-year.service.js';
 

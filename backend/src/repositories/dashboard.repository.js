@@ -1,3 +1,4 @@
+// Truy vấn hồ sơ cá nhân, các buổi cần nhắc điểm danh và dữ liệu tổng quan của trường.
 const currentYear = `
   SELECT NamHocID AS id, MaNamHoc AS code, HienHanh AS designated,
          DATE_FORMAT(TuNgay, '%Y-%m-%d') AS startDate,

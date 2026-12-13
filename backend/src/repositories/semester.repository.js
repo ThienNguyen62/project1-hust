@@ -1,3 +1,4 @@
+// Đọc, thêm, sửa và xóa học kỳ trong năm học đã chọn.
 const yearSelect = `SELECT DATE_FORMAT(TuNgay, '%Y-%m-%d') AS startDate,
   DATE_FORMAT(DenNgay, '%Y-%m-%d') AS endDate FROM NAM_HOC WHERE NamHocID = ?`;
 

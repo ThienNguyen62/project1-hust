@@ -1,3 +1,4 @@
+// Kiểm tra mã lớp, tên lớp, khối và xử lý các ràng buộc khi quản lý lớp theo năm học.
 import { recordError } from './record-error.js';
 import { isValidDate } from './academic-year.service.js';
 

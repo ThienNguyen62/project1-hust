@@ -1,3 +1,4 @@
+// Kiểm tra dữ liệu hồ sơ học sinh và giới hạn tra cứu của giáo viên theo lớp được phân công.
 import { isValidDate } from './academic-year.service.js';
 import { recordError } from './record-error.js';
 

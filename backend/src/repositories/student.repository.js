@@ -1,3 +1,4 @@
+// Truy vấn và cập nhật hồ sơ học sinh, lọc danh sách theo lớp và thời gian phân công của giáo viên.
 export class StudentRepository {
   constructor(getPool) {
     this.getPool = getPool;

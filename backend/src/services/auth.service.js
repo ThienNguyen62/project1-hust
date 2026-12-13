@@ -1,3 +1,4 @@
+// Băm mật khẩu và xác minh thông tin đăng nhập của tài khoản đang hoạt động.
 import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 

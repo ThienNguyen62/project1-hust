@@ -1,3 +1,4 @@
+// Tạo các API quản lý danh sách dùng chung và xử lý yêu cầu tra cứu học sinh, xếp lớp, chuyển lớp, điểm danh.
 import { Router } from 'express';
 import { recordError } from '../services/record-error.js';
 

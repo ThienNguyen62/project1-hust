@@ -1,3 +1,4 @@
+// Xử lý đăng nhập, đăng xuất và kiểm tra phiên, vai trò, quyền truy cập trước khi cho phép thao tác.
 import { endSession, getSession, sessionLifetime, startSession } from '../services/session.service.js';
 
 const cookieName = 'school_session';

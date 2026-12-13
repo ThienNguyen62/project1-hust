@@ -1,3 +1,4 @@
+// Định tuyến yêu cầu tra cứu, phân công và thay giáo viên chủ nhiệm theo quyền người dùng.
 import { Router } from 'express';
 
 export function homeroomRouter(service, auth) {

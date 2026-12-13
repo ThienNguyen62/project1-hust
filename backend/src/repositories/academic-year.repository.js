@@ -1,3 +1,4 @@
+// Truy vấn và lưu năm học cùng các học kỳ liên quan trong MySQL.
 export class AcademicYearRepository {
   constructor(getPool) {
     this.getPool = getPool;
