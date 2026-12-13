@@ -1,25 +1,35 @@
-// chịu trách nhiệm hiển thị logo và các kiên kết điều hướng trang công khai
+import { useEffect, useState } from 'react'
 import logo from '../../assets/logo.png'
 import './LandingHeader.css'
 
+const links = [
+  ['dau-trang', 'Trang chủ'],
+  ['gioi-thieu', 'Giới thiệu'],
+  ['chuc-nang', 'Chức năng'],
+]
+
 export default function LandingHeader() {
+  const [active, setActive] = useState(() => window.location.hash.slice(1) || 'dau-trang')
+
+  useEffect(() => {
+    function syncHash() { setActive(window.location.hash.slice(1) || 'dau-trang') }
+    window.addEventListener('hashchange', syncHash)
+    return () => window.removeEventListener('hashchange', syncHash)
+  }, [])
+
   return (
     <header className="landing-header">
-      <div className="landing-header__inner">
-        <a className="landing-header__brand" href="#dau-trang">
-          <img src={logo} alt="" width="36" height="36" />
-          <span>Hệ thống quản lý trường học</span>
+      <div className="landing-header__inner landing-container">
+        <a className="landing-brand" href="#dau-trang">
+          <img src={logo} alt="" />
+          Hệ thống quản lý trường học
         </a>
-
-        <nav className="landing-header__nav" aria-label="Điều hướng trang chủ">
-          <a href="#dau-trang">Trang chủ</a>
-          <a href="#gioi-thieu">Giới thiệu</a>
-          <a href="#chuc-nang">Chức năng</a>
+        <nav aria-label="Điều hướng trang chủ">
+          {links.map(([id, title]) => (
+            <a key={id} href={'#' + id} aria-current={active === id ? 'location' : undefined}>{title}</a>
+          ))}
         </nav>
-
-        <a className="landing-header__login" href="/login">
-          Đăng nhập
-        </a>
+        <a className="landing-button" href="/login">Đăng nhập</a>
       </div>
     </header>
   )

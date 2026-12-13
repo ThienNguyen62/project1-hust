@@ -1,13 +1,63 @@
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
 
 .landing {
-  --landing-ink: #0f172a;
-  --landing-dark: #134e4a;
-  --landing-action: #0f766e;
-  --landing-tint: #f0fdfa;
-  --landing-width: 1200px;
-
-  color: var(--landing-ink);
-  background: #fff;
-  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  --ink: #08142b;
+  --deep: #063737;
+  --green: #006456;
+  --leaf: #479d38;
+  overflow: clip;
+  color: var(--ink);
+  background: #fbfdfd;
+  font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+  font-size: clamp(14px, 1.70032vw, 21px);
+  line-height: 1.45;
+  letter-spacing: -.018em;
+}
+.landing :is(a, button) { text-decoration: none; color: inherit; }
+.landing a:focus-visible { outline: 3px solid #68b553; outline-offset: 3px; }
+.landing ul { list-style: none; padding: 0; margin-block: 0; }
+.landing-container { width: min(88%, 51.7em); margin-inline: auto; }
+.landing-wide { width: min(92.3%, 54.25em); margin-inline: auto; }
+.landing h1, .landing h2, .landing h3 { font-weight: 800; letter-spacing: -.035em; line-height: 1.23; }
+.landing :where(h2) { font-size: 1.75em; color: var(--deep); }
+.landing svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.landing-actions { display: flex; align-items: center; gap: 1.2em; flex-wrap: wrap; }
+.landing .landing-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .65em;
+  min-height: 3.15em;
+  padding: .6em 1.4em;
+  font-size: .74em;
+  font-weight: 700;
+  border-radius: .65em;
+  color: white;
+  background: var(--green);
+  border: 1px solid transparent;
+  box-shadow: 0 .3em .7em #003a3021;
+  transition: transform .2s, box-shadow .2s, background-color .2s;
+}
+.landing .landing-button--outline {
+  color: var(--deep);
+  border-color: var(--green);
+  background: #ffffff90;
+  box-shadow: none;
+}
+.landing-button svg { width: 1.55em; height: 1.55em; stroke-width: 2.4; }
+.landing .landing-button:hover { transform: translateY(-2px); box-shadow: 0 .45em 1em #003a3038; }
+.landing .landing-button:active { transform: translateY(0); }
+@media (max-width: 800px) {
+  .landing { font-size: 16px; }
+  .landing-container, .landing-wide { width: 90%; }
+  .landing .landing-button { min-height: 42px; font-size: .83em; }
+  .landing :where(h2) { font-size: 1.55em; }
+  .landing-actions { gap: .75em; }
+}
+@media (max-width: 420px) {
+  .landing .landing-button { padding-inline: .95em; font-size: .78em; }
+  .landing-actions { gap: .55em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing *, .landing *::before, .landing *::after { animation: none !important; transition: none !important; }
 }
