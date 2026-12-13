@@ -1,21 +1,15 @@
-# Tài liệu dự án
+# Thư viện tài liệu Project I
 
-| File | Nhiệm vụ | File liên quan |
-| --- | --- | --- |
-| [architecture-report.md](architecture-report.md) | Mô tả kiến trúc, luồng xử lý và các thành phần dự án phục vụ báo cáo. | [requirements.md](requirements.md), [src](../frontend/src/README.md), [src](../backend/src/README.md) |
-| [authentication-plan.md](authentication-plan.md) | Tài liệu kế hoạch xác thực để đối chiếu với phần đã triển khai. | [note6.md](note/note6.md), [auth.controller.js](../backend/src/controllers/auth.controller.js), [auth.js](../frontend/src/api/auth.js) |
-| [database.md](database.md) | Mô tả bảng, quan hệ và quy tắc dữ liệu dự kiến. | [schema.sql](../database/schema.sql), [migrations](../database/migrations/README.md), [requirements.md](requirements.md) |
-| [git.md](git.md) | Ghi chú thao tác và quy trình Git của dự án. | [README.md](../README.md), [.gitignore](../.gitignore) |
-| [prompt.md](prompt.md) | Tư liệu định hướng triển khai và làm việc với dự án. | [requirements.md](requirements.md), [status.md](status.md) |
-| [requirements.md](requirements.md) | Đề cương mô tả nghiệp vụ, vai trò, mã chức năng và use case. | [database.md](database.md), [status.md](status.md), [README.md](note/README.md) |
-| [start.md](start.md) | Ghi cách khởi chạy hệ thống local. | [start.ps1](../start.ps1), [README.md](../README.md), [README.md](setup/README.md) |
-| [status.md](status.md) | Nhật ký phần đã triển khai, đã kiểm thử và đang chờ làm. | [README.md](note/README.md), [requirements.md](requirements.md) |
-| [tech.md](tech.md) | Ghi bối cảnh lựa chọn công nghệ và môi trường dự án. | [package.json](../frontend/package.json), [package.json](../backend/package.json), [architecture-report.md](architecture-report.md) |
+[Trang chính](../README.md) · [Tiến độ mới nhất](status.md) · [Mục lục nghiệp vụ](note/README.md)
 
-### Thư mục con
+| Nhóm | Nội dung |
+| --- | --- |
+| Cài đặt và vận hành | [Cài từng thành phần](setup/README.md) · [Cấu hình dự án](development/local.md) · [Khởi chạy](start.md) · [Sao lưu và khôi phục](setup/backup-restore.md) |
+| Phân tích nghiệp vụ | [Đề cương và Use Case](requirements.md) · [Đối chiếu với mã nguồn](testing/coverage.md) |
+| Thiết kế | [Tổng quan kỹ thuật](design/overview.md) · [Kiến trúc báo cáo](design/architecture-report.md) · [Công nghệ](design/tech.md) · [Cơ sở dữ liệu](database.md) |
+| Đọc mã nguồn | [Ví dụ từng bước](development/read-code.md) · [Ghi chú theo nghiệp vụ](note/README.md) · [Tra cứu REST API](development/api.md) |
+| Phát triển | [Git](development/git.md) · [Nhật ký tiến độ](status.md) · [Quy tắc dự án](../.agents/AGENTS.md) |
+| Kiểm thử | [Lệnh và kịch bản](testing/README.md) · [Bộ kiểm thử tích hợp](../backend/test/README.md) |
+| Tài liệu tham khảo ban đầu | [Kế hoạch xác thực](design/authentication-plan.md) · [Định hướng dự án](development/prompt.md) · [Các bước chạy thủ công trước đây](development/manual-start.md) |
 
-- [note](note/README.md) · Ghi chú kỹ thuật theo chức năng.
-- [setup](setup/README.md) · Hướng dẫn cài đặt.
-
-Quay lại [Project I](../README.md).
-
+Đề cương mô tả mục tiêu. Khi cần biết ứng dụng hiện làm được gì, đối chiếu nhật ký và ghi chú với mã nguồn. Ví dụ, phần sao lưu trong đề cương nhắc SQL Server, còn ứng dụng và quy trình phục hồi hiện dùng MySQL.

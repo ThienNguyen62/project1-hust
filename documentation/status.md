@@ -2,29 +2,31 @@
 
 ## Cập nhật 13/12/2026
 
-- [Thanh bên, thông báo và hồ sơ](note/note11.md) đã có điều hướng thu gọn cấp một, chuông nhắc việc theo quyền và thông tin tài khoản liên kết. Lint, build, kiểm tra HTML React tĩnh, HTTP GVCN và thiếu phiên đạt. Đã kiểm tra service Admin/GVCN trên MySQL với ngày mẫu. Chưa kiểm tra trực quan và thao tác trên trình duyệt.
+- Tổ chức lại tài liệu theo nghiệp vụ. [README gốc](../README.md) dẫn đến [cách đọc mã nguồn](development/read-code.md), [mục lục mới](note/README.md), [REST API](development/api.md) và [kiểm thử](testing/README.md). Chỉ thay đổi Markdown, không thay đổi nghiệp vụ.
 
-- Đã triển khai quản lý tài khoản và mật khẩu, thu hồi phiên trên MySQL, chọn năm hiện hành, báo cáo theo phạm vi quyền, tổng quan GVCN, xuất và nhập ExcelJS, tra cứu nhật ký. Không xóa vật lý tài khoản. Đã nạp seed có GV-TK-MAU. [F1.3–F1.4, F2.1, F6 và F7](note/note14.md).
+- [Thanh bên, thông báo và hồ sơ](note/core/dashboard.md) đã có điều hướng thu gọn cấp một, chuông nhắc việc theo quyền và thông tin tài khoản liên kết. Lint, build, kiểm tra HTML React tĩnh, HTTP GVCN và thiếu phiên đạt. Đã kiểm tra service Admin/GVCN trên MySQL với ngày mẫu. Chưa kiểm tra trực quan và thao tác trên trình duyệt.
+
+- Đã triển khai quản lý tài khoản và mật khẩu, thu hồi phiên trên MySQL, chọn năm hiện hành, báo cáo theo phạm vi quyền, tổng quan GVCN, xuất và nhập ExcelJS, tra cứu nhật ký. Không xóa vật lý tài khoản. Đã nạp seed có GV-TK-MAU. [F1.3–F1.4, F2.1, F6 và F7](note/management/accounts-reports-excel.md).
 - Lint và build đạt. Bộ kiểm thử tích hợp qua 79 yêu cầu HTTP trên MySQL riêng. Đã thử [sao lưu và phục hồi](setup/backup-restore.md) vào schema mới, đối chiếu số bảng, học sinh và chi tiết điểm danh.
 - Còn nghiệm thu web cả Admin và GVCN. Chrome mở được trang nhưng công cụ đọc giao diện hết thời gian chờ. Chưa xác nhận trực quan, chưa kiểm thử tải lớn. F2.4 và F3.5 để sau MVP theo quyết định của người học.
 
 ## Cập nhật 09/12/2026
 
 - Các bảng dashboard dùng chung phân trang tối đa 10 dòng, căn giữa nội dung và viền đậm hơn. Sidebar cho nhãn dài xuống dòng và ẩn biểu tượng cấp 2/3 khi mở rộng. Nhóm **Tiện ích** có hai mục chờ **Chức năng 1** và **Chức năng 2**.
-- F1.5 đã triển khai **Danh sách vai trò** và **Phân cấp cho tài khoản**. Admin có các quyền nghiệp vụ cố định. Backend kiểm tra quyền từng API, bảo vệ Admin hoạt động cuối cùng và ghi nhật ký. Đã kiểm thử HTTP trên MySQL riêng, xác nhận migration 005 trên database phát triển, đăng nhập GVCN và đọc danh sách với phiên Admin qua API. Lint và build đạt. Còn nghiệm thu thao tác trên trình duyệt. [Phân quyền người dùng](note/note13.md)
+- F1.5 đã triển khai **Danh sách vai trò** và **Phân cấp cho tài khoản**. Admin có các quyền nghiệp vụ cố định. Backend kiểm tra quyền từng API, bảo vệ Admin hoạt động cuối cùng và ghi nhật ký. Đã kiểm thử HTTP trên MySQL riêng, xác nhận migration 005 trên database phát triển, đăng nhập GVCN và đọc danh sách với phiên Admin qua API. Lint và build đạt. Còn nghiệm thu thao tác trên trình duyệt. [Phân quyền người dùng](note/accounts/permissions.md)
 
-- F3.2 đã có API tra cứu học sinh theo lớp và ngày cho GVCN, dùng lịch sử phân công và xếp lớp. Đã kiểm tra HTTP trên MySQL với dữ liệu mẫu, gồm ngày chuyển lớp, ngoài phạm vi, thiếu phiên và đầu vào sai. Giao diện **Lớp tôi phụ trách** đã nối API, qua lint và build. Còn nghiệm thu thao tác trên web. [Tra cứu học sinh](note/note7.md)
+- F3.2 đã có API tra cứu học sinh theo lớp và ngày cho GVCN, dùng lịch sử phân công và xếp lớp. Đã kiểm tra HTTP trên MySQL với dữ liệu mẫu, gồm ngày chuyển lớp, ngoài phạm vi, thiếu phiên và đầu vào sai. Giao diện **Lớp tôi phụ trách** đã nối API, qua lint và build. Còn nghiệm thu thao tác trên web. [Tra cứu học sinh](note/students/profiles.md)
 - Bảng học sinh của GVCN đã có thêm ngày sinh và giới tính. Đã đối chiếu hai trường với hồ sơ mẫu trên MySQL và kiểm tra lại phạm vi phân công.
-- F5.1–F5.5 đã triển khai chọn lớp/ngày/buổi, ghi và sửa P/E/U cùng ghi chú, chốt đủ danh sách, Admin mở khóa, và lịch sử trước/sau theo buổi. Kiểm thử HTTP trên MySQL đã qua ca lưu, chốt, mở khóa, lịch sử, phân quyền và xung đột khi sửa đồng thời. Đã nạp lớp mẫu và kiểm tra đăng nhập GVCN trên cổng 3000. Frontend qua lint và build. Còn nghiệm thu thao tác lưu/chốt/mở khóa trên trình duyệt. [Quản lý điểm danh](note/note12.md)
+- F5.1–F5.5 đã triển khai chọn lớp/ngày/buổi, ghi và sửa P/E/U cùng ghi chú, chốt đủ danh sách, Admin mở khóa, và lịch sử trước/sau theo buổi. Kiểm thử HTTP trên MySQL đã qua ca lưu, chốt, mở khóa, lịch sử, phân quyền và xung đột khi sửa đồng thời. Đã nạp lớp mẫu và kiểm tra đăng nhập GVCN trên cổng 3000. Frontend qua lint và build. Còn nghiệm thu thao tác lưu/chốt/mở khóa trên trình duyệt. [Quản lý điểm danh](note/attendance/attendance.md)
 
 ## Nhật ký ngày 07/12/2026
 
 ### Đã triển khai
 
 - **Dữ liệu và môi trường phát triển.** Đồng bộ thiết kế MySQL với các migration 002–004, bổ sung bảng phiên đăng nhập, ràng buộc khóa ghép cho chi tiết điểm danh và định dạng mã học sinh `HS-XXXX-YYYY`. Thêm chú thích bảng, dữ liệu mẫu theo chức năng và chế độ tự tải lại frontend/backend khi sửa mã. Backend vẫn lưu phiên đăng nhập trong bộ nhớ.
-- **Quản lý học sinh (F3.1–F3.4).** Chuẩn hóa mã học sinh và mở rộng dữ liệu mẫu. Thêm tra cứu theo lớp/năm học dành cho Admin, xếp lớp và chuyển lớp có lịch sử. Giao dịch chuyển lớp giữ liên kết điểm danh trước ngày chuyển. [Hồ sơ và tra cứu](note/note7.md) · [Xếp và chuyển lớp](note/note8.md)
-- **Giáo viên và chủ nhiệm (F4.1–F4.4).** Thêm CRUD giáo viên, phân công, thay GVCN và tra cứu lịch sử theo quyền. Màn phân công hiển thị cả lớp chưa có GVCN, có bộ lọc và thao tác trên từng lớp. Quản lý lớp học hiển thị sĩ số và GVCN theo ngày xem. [Giáo viên](note/note9.md) · [Phân công](note/note10.md) · [Lớp học](note/note4.md)
-- **Dashboard Admin.** Hiển thị số liệu học sinh, giáo viên chủ nhiệm và lớp theo năm học hiện tại, tỷ lệ chuyên cần, tiến độ điểm danh hôm nay, biểu đồ 7 ngày, phân bố theo khối và bốn nhóm việc cần xử lý. Trang chủ GVCN đã tách riêng và có lối vào các lớp được phân công. [Dashboard](note/note11.md)
+- **Quản lý học sinh (F3.1–F3.4).** Chuẩn hóa mã học sinh và mở rộng dữ liệu mẫu. Thêm tra cứu theo lớp/năm học dành cho Admin, xếp lớp và chuyển lớp có lịch sử. Giao dịch chuyển lớp giữ liên kết điểm danh trước ngày chuyển. [Hồ sơ và tra cứu](note/students/profiles.md) · [Xếp và chuyển lớp](note/students/enrollment.md)
+- **Giáo viên và chủ nhiệm (F4.1–F4.4).** Thêm CRUD giáo viên, phân công, thay GVCN và tra cứu lịch sử theo quyền. Màn phân công hiển thị cả lớp chưa có GVCN, có bộ lọc và thao tác trên từng lớp. Quản lý lớp học hiển thị sĩ số và GVCN theo ngày xem. [Giáo viên](note/teachers/profiles.md) · [Phân công](note/teachers/homeroom.md) · [Lớp học](note/school/classrooms.md)
+- **Dashboard Admin.** Hiển thị số liệu học sinh, giáo viên chủ nhiệm và lớp theo năm học hiện tại, tỷ lệ chuyên cần, tiến độ điểm danh hôm nay, biểu đồ 7 ngày, phân bố theo khối và bốn nhóm việc cần xử lý. Trang chủ GVCN đã tách riêng và có lối vào các lớp được phân công. [Dashboard](note/core/dashboard.md)
 
 ### Kiểm thử
 
@@ -42,23 +44,23 @@
 ## Các ghi chú đã lưu trước đó
 
 
-Cập nhật 05/12/2026. MVP quản lý trường THPT có hai vai trò Admin và GVCN. React/Vite phục vụ giao diện, Express cung cấp API và MySQL lưu dữ liệu qua `mysql2`. Xem [điểm vào mã nguồn](note/note1.md) và [cách chạy](../README.md#khởi-chạy).
+Cập nhật 05/12/2026. MVP quản lý trường THPT có hai vai trò Admin và GVCN. React/Vite phục vụ giao diện, Express cung cấp API và MySQL lưu dữ liệu qua `mysql2`. Xem [điểm vào mã nguồn](note/core/architecture.md) và [cách chạy](../README.md#khởi-chạy).
 
 | Phạm vi | Hiện trạng |
 | --- | --- |
-| Trang công khai và Dashboard | Có trang giới thiệu, đăng nhập và dashboard Admin lấy số liệu từ MySQL. Trang chủ GVCN có lối vào các lớp được phân công. [Dashboard Admin](note/note11.md) |
-| F1.1, F1.2 | Có đăng nhập, kiểm tra phiên và đăng xuất. API quản lý năm học, học kỳ và lớp yêu cầu Admin. [Xác thực](note/note6.md) |
-| F2.1–F2.3 | Đã có CRUD năm học, học kỳ và lớp. Danh sách lớp hiển thị sĩ số và GVCN theo ngày xem. Chưa có thao tác đặt năm hiện hành. [Năm học](note/note2.md) · [Học kỳ](note/note3.md) · [Lớp học](note/note4.md) |
-| F3.1 | Admin có thể thêm, xem, sửa, tìm và xóa hồ sơ chưa xếp lớp. Hồ sơ có liên kết xếp lớp được giữ lại. [Hồ sơ học sinh](note/note7.md) |
+| Trang công khai và Dashboard | Có trang giới thiệu, đăng nhập và dashboard Admin lấy số liệu từ MySQL. Trang chủ GVCN có lối vào các lớp được phân công. [Dashboard Admin](note/core/dashboard.md) |
+| F1.1, F1.2 | Có đăng nhập, kiểm tra phiên và đăng xuất. API quản lý năm học, học kỳ và lớp yêu cầu Admin. [Xác thực](note/accounts/login.md) |
+| F2.1–F2.3 | Đã có CRUD năm học, học kỳ và lớp. Danh sách lớp hiển thị sĩ số và GVCN theo ngày xem. Chưa có thao tác đặt năm hiện hành. [Năm học](note/school/academic-years.md) · [Học kỳ](note/school/semesters.md) · [Lớp học](note/school/classrooms.md) |
+| F3.1 | Admin có thể thêm, xem, sửa, tìm và xóa hồ sơ chưa xếp lớp. Hồ sơ có liên kết xếp lớp được giữ lại. [Hồ sơ học sinh](note/students/profiles.md) |
 | Phần còn lại | Chưa có luồng hoàn chỉnh cho quản lý tài khoản/mật khẩu, tra cứu học sinh theo phạm vi GVCN, điểm danh, báo cáo và tra cứu nhật ký thao tác. [Đề cương](requirements.md) |
 
 ## Cập nhật 07/12/2026
 
-- F3.3 có hộp thoại xếp lớp cho Admin và lịch sử theo học sinh. Giao dịch MySQL kiểm tra khoảng trùng và ghi nhật ký cùng bản ghi xếp lớp. Đã kiểm tra API trên MySQL, lint và build. Hộp thoại chưa được kiểm tra qua trình duyệt. [Xếp lớp học sinh](note/note8.md)
-- F3.4 có hộp thoại chuyển lớp trong cùng năm học. API lưu hai giai đoạn và nhật ký trong một giao dịch, từ chối chuyển làm ảnh hưởng điểm danh và giữ lịch sử cũ. Đã kiểm tra API trên MySQL, lint và build. Hộp thoại chưa được kiểm tra qua trình duyệt. [Chuyển lớp học sinh](note/note8.md#chuyển-lớp)
-- F3.2 có bộ lọc theo lớp/năm học cho Admin, kết hợp tìm mã/tên và tra cứu được lịch sử lớp. Đã xác minh API trên MySQL, seed chạy lại, lint và build. Bộ lọc chưa được kiểm tra qua trình duyệt. [Tra cứu học sinh](note/note7.md)
-- F4.1 có CRUD hồ sơ giáo viên cho Admin. Đã xác minh API trên MySQL, seed chạy lại, lint và build. Hộp thoại chưa được kiểm tra qua trình duyệt. [Quản lý giáo viên](note/note9.md)
-- F4.2–F4.4 có phân công, thay GVCN và tra cứu lịch sử theo quyền. Đã kiểm tra API trên MySQL và thao tác trên Chrome headless. Seed chạy lại, lint và build đều đạt. [Phân công chủ nhiệm](note/note10.md)
+- F3.3 có hộp thoại xếp lớp cho Admin và lịch sử theo học sinh. Giao dịch MySQL kiểm tra khoảng trùng và ghi nhật ký cùng bản ghi xếp lớp. Đã kiểm tra API trên MySQL, lint và build. Hộp thoại chưa được kiểm tra qua trình duyệt. [Xếp lớp học sinh](note/students/enrollment.md)
+- F3.4 có hộp thoại chuyển lớp trong cùng năm học. API lưu hai giai đoạn và nhật ký trong một giao dịch, từ chối chuyển làm ảnh hưởng điểm danh và giữ lịch sử cũ. Đã kiểm tra API trên MySQL, lint và build. Hộp thoại chưa được kiểm tra qua trình duyệt. [Chuyển lớp học sinh](note/students/enrollment.md#chuyển-lớp)
+- F3.2 có bộ lọc theo lớp/năm học cho Admin, kết hợp tìm mã/tên và tra cứu được lịch sử lớp. Đã xác minh API trên MySQL, seed chạy lại, lint và build. Bộ lọc chưa được kiểm tra qua trình duyệt. [Tra cứu học sinh](note/students/profiles.md)
+- F4.1 có CRUD hồ sơ giáo viên cho Admin. Đã xác minh API trên MySQL, seed chạy lại, lint và build. Hộp thoại chưa được kiểm tra qua trình duyệt. [Quản lý giáo viên](note/teachers/profiles.md)
+- F4.2–F4.4 có phân công, thay GVCN và tra cứu lịch sử theo quyền. Đã kiểm tra API trên MySQL và thao tác trên Chrome headless. Seed chạy lại, lint và build đều đạt. [Phân công chủ nhiệm](note/teachers/homeroom.md)
 - Màn phân công hiển thị toàn bộ lớp trong năm học cho Admin, có trạng thái theo ngày và lịch sử theo lớp. Đã kiểm tra lại màn phân công và hai cột sĩ số/GVCN trên Chrome headless.
 - Dashboard Admin hiển thị tổng số theo năm hiện tại, chỉ số chuyên cần/điểm danh, biểu đồ 7 ngày và công việc cần xử lý. Đã kiểm tra API MySQL và Chrome headless ở hai chiều rộng. Luồng ghi/chốt điểm danh và thống kê riêng của GVCN thuộc các bước tiếp theo.
 

@@ -1,5 +1,7 @@
 # School Management API
 
+[Kiểm thử tích hợp](test/README.md) · [Tra cứu API](../documentation/development/api.md)
+
 ## Bản đồ file để đọc code
 
 | File | Nhiệm vụ | File liên quan |

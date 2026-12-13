@@ -1,4 +1,4 @@
-# Note 12 · F5.1–F5.5 Quản lý điểm danh
+# F5.1–F5.5 Quản lý điểm danh
 
 GVCN mở **Lớp tôi phụ trách**, tìm lớp rồi bấm **Điểm danh**. Admin vào **Tác vụ → Phân công chủ nhiệm**, chọn năm học và bấm **Điểm danh** trên dòng lớp. Cả hai chọn ngày, buổi **Sáng** hoặc **Chiều**, nhập trạng thái và ghi chú rồi lưu. Admin có thể mở khóa buổi đã chốt để điều chỉnh.
 
@@ -29,3 +29,5 @@ Lớp `10-XL-MAU-1` của năm `2029-2030` dùng thử chọn phạm vi và xem 
 | 06/09/2029, sáng | Chưa có buổi, danh sách lớp cũ không còn `HS-2029-0004`. |
 
 Đã kiểm tra HTTP trên MySQL cho chọn phạm vi, ghi từng phần, chỉnh sửa, chốt thiếu/đủ, chặn ghi khi khóa, mở khóa Admin, giữ chi tiết, lịch sử, ghi đồng thời, gửi lại, dữ liệu sai và phân quyền. Đã kiểm tra đăng nhập bằng tài khoản mẫu và đọc lớp thực hành trên cổng 3000. Frontend qua lint và build. Còn nghiệm thu thao tác lưu/chốt/mở khóa trên trình duyệt.
+
+[Tra cứu chức năng](../README.md) · [Trang chính](../../../README.md)

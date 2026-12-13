@@ -1,4 +1,4 @@
-# Note 8 · F3.3 Xếp lớp và F3.4 Chuyển lớp
+# F3.3 Xếp lớp và F3.4 Chuyển lớp
 
 Admin mở **Tác vụ → Quản lý học sinh** và chọn **Xếp lớp** ở dòng học sinh. Hộp thoại cho chọn năm học, lớp và ngày vào lớp, sau đó hiển thị lịch sử xếp lớp.
 
@@ -21,3 +21,5 @@ API trên MySQL đã qua ca chưa đăng nhập, chọn lại lớp cũ, ngày b
 Sau khi áp dụng migration 004, chạy seed trên database phát triển. Trong **Quản lý học sinh**, tìm mã `HS-2029-0001` để thử xếp lớp thành công lần đầu. Chọn năm `2029-2030`, lớp `10-XL-MAU-1` và ngày bắt đầu của năm học. Với mã `HS-2029-0002`, chọn cùng năm học và ngày, nhưng chọn lớp `10-XL-MAU-2`. Hệ thống phải từ chối vì học sinh này đã được xếp vào `10-XL-MAU-1`.
 
 Để thử chuyển lớp, dùng `HS-2029-0003` trong năm `2029-2030`, chuyển từ `10-XL-MAU-1` sang `10-XL-MAU-2` ngày `15/11/2029`. Lịch sử cần có hai dòng với ngày kết thúc lớp cũ và ngày bắt đầu lớp mới cùng là `2029-11-15`. Chạy lại seed giữ lịch sử đã lưu.
+
+[Tra cứu chức năng](../README.md) · [Trang chính](../../../README.md)

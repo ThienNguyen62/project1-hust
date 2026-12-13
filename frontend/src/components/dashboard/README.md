@@ -2,6 +2,7 @@
 
 | File | Nhiệm vụ | File liên quan |
 | --- | --- | --- |
+| [HeaderActions.jsx](HeaderActions.jsx) | Chuông nhắc việc, hồ sơ, đổi mật khẩu và đăng xuất. | [Dashboard](../../Dashboard.jsx) |
 | [AdminOverview.css](AdminOverview.css) | Định dạng bố cục, thẻ số liệu và biểu đồ tổng quan. | [AdminOverview.jsx](AdminOverview.jsx) |
 | [AdminOverview.jsx](AdminOverview.jsx) | Tải tổng quan Admin, hiển thị số liệu, biểu đồ và các việc cần xử lý. | [DashboardPages.jsx](DashboardPages.jsx), [school-records.js](../../api/school-records.js), [AdminOverview.css](AdminOverview.css), [dashboard.service.js](../../../../backend/src/services/dashboard.service.js) |
 | [DashboardPages.jsx](DashboardPages.jsx) | Trả trang chủ theo vai trò và trang chờ cho các mục chưa triển khai. | [Dashboard.jsx](../../Dashboard.jsx), [navigation.js](../../navigation.js), [AdminOverview.jsx](AdminOverview.jsx) |

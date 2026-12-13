@@ -1,4 +1,4 @@
-# Note 9 · F4.1 Quản lý hồ sơ giáo viên
+# F4.1 Quản lý hồ sơ giáo viên
 
 Admin mở **Tác vụ → Quản lý giáo viên** tại `/dashboard#/tac-vu/4`. Có thể thêm, sửa, xem và tìm theo mã hoặc họ tên. Danh sách hiển thị email, điện thoại và tên tài khoản đã liên kết. Hồ sơ mới có thể để trống thông tin liên hệ.
 
@@ -7,3 +7,5 @@ Admin mở **Tác vụ → Quản lý giáo viên** tại `/dashboard#/tac-vu/4`
 - Seed có `GV-MAU-01` với thông tin liên hệ, `GV-MAU-02` với liên hệ để trống để thử sửa/xóa và `GV-MAU-03` với tài khoản mẫu đã liên kết để thử chặn xóa.
 
 Đã kiểm tra CRUD, mã trùng, dữ liệu sai, Admin/GVCN, Origin và hai trường hợp chặn xóa qua API trên MySQL. Seed chạy lại hai lần, frontend qua lint và build. Chưa thao tác qua trình duyệt. Bước kế tiếp là phân công giáo viên chủ nhiệm.
+
+[Tra cứu chức năng](../README.md) · [Trang chính](../../../README.md)

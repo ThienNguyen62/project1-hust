@@ -1,10 +1,10 @@
-# Note 7 · F3.1 Quản lý hồ sơ học sinh
+# F3.1 Quản lý hồ sơ học sinh
 
 Admin mở **Tác vụ → Quản lý học sinh** tại `/dashboard#/tac-vu/3`. Danh sách tìm theo mã hoặc họ tên, không phân biệt hoa thường và hiển thị 10 dòng mỗi trang. Thêm, sửa và xác nhận xóa dùng hộp thoại. Danh sách tự tải lại sau khi lưu.
 
 ## Luồng và hợp đồng API
 
-[StudentsPage](../../frontend/src/components/students/StudentsPage.jsx) → [SchoolRecords](../../frontend/src/components/shared/SchoolRecords.jsx) → [Fetch](../../frontend/src/api/school-records.js) → [router](../../backend/src/routes/school-record.routes.js) → [StudentService](../../backend/src/services/student.service.js) → [StudentRepository](../../backend/src/repositories/student.repository.js) → `HOC_SINH`.
+[StudentsPage](../../../frontend/src/components/students/StudentsPage.jsx) → [SchoolRecords](../../../frontend/src/components/shared/SchoolRecords.jsx) → [Fetch](../../../frontend/src/api/school-records.js) → [router](../../../backend/src/routes/school-record.routes.js) → [StudentService](../../../backend/src/services/student.service.js) → [StudentRepository](../../../backend/src/repositories/student.repository.js) → `HOC_SINH`.
 
 | Phương thức | Đường dẫn | Thành công |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ Admin mở **Tác vụ → Quản lý học sinh** tại `/dashboard#/tac-vu/3`.
 
 - Tất cả route yêu cầu phiên Admin. Chưa đăng nhập trả 401. Vai trò thiếu quyền hoặc Origin không hợp lệ đối với yêu cầu ghi trả 403.
 - Payload ghi gồm `code`, `name`, `birthDate` dạng `YYYY-MM-DD`, `gender` thuộc Nam/Nữ/Khác và `address` tùy chọn. Kết quả hồ sơ có thêm `id`. Địa chỉ bỏ trống lưu `NULL`.
-- Mã hồ sơ có dạng `HS-XXXX-YYYY`. `XXXX` là năm nhập trường từ `0000` đến `9999`, `YYYY` là số thứ tự từ `0001` đến `9999`. API chuẩn hóa tiền tố thành chữ hoa. MySQL kiểm tra định dạng và tính duy nhất. Database cũ cần áp dụng [migration 004](../../database/migrations/004_student_code_format.sql) trước khi nạp lại seed.
+- Mã hồ sơ có dạng `HS-XXXX-YYYY`. `XXXX` là năm nhập trường từ `0000` đến `9999`, `YYYY` là số thứ tự từ `0001` đến `9999`. API chuẩn hóa tiền tố thành chữ hoa. MySQL kiểm tra định dạng và tính duy nhất. Database cũ cần áp dụng [migration 004](../../../database/migrations/004_student_code_format.sql) trước khi nạp lại seed.
 - Service cũng kiểm tra họ tên, ngày sinh hợp lệ đến ngày hiện tại theo giờ Việt Nam và danh mục giới tính. Dữ liệu sai trả 400, hồ sơ thiếu trả 404, mã trùng trả 409.
 - Dùng khóa ngoại `XEP_LOP.HocSinhID` với `ON DELETE RESTRICT` để giữ hồ sơ đã xếp lớp. Khi khóa ngoại chặn xóa, API trả 409. Phần này dùng schema hiện có.
 
@@ -23,7 +23,7 @@ Admin mở **Tác vụ → Quản lý học sinh** tại `/dashboard#/tac-vu/3`.
 
 - Ngày 05/12/2026, kiểm tra API với hai vai trò, Origin, CRUD, mã trùng, ngày sai và xóa hồ sơ đã xếp lớp. Kiểm tra hồi quy API học kỳ và lớp.
 - Edge headless đã kiểm tra đăng nhập, thêm, tìm theo mã và họ tên, sửa, tải lại, xóa và chặn GVCN khi mở trực tiếp màn hình. Hồ sơ và tài khoản sinh riêng cho bài kiểm tra đã được dọn sau khi chạy. Frontend qua lint và build.
-- [Seed](../../database/seed.sql) có 33 hồ sơ mẫu mang mã `HS-2025-0001` đến `HS-2025-0033` để thử tìm kiếm và phân trang. Dùng `HS-2025-0001` để thử nhập mã trùng và `HS-2025-0000` để thử nhập sai định dạng. Nhóm hồ sơ `HS-2029-*` phục vụ kiểm thử tra cứu, [xếp lớp và chuyển lớp](note8.md).
+- [Seed](../../../database/seed.sql) có 33 hồ sơ mẫu mang mã `HS-2025-0001` đến `HS-2025-0033` để thử tìm kiếm và phân trang. Dùng `HS-2025-0001` để thử nhập mã trùng và `HS-2025-0000` để thử nhập sai định dạng. Nhóm hồ sơ `HS-2029-*` phục vụ kiểm thử tra cứu, [xếp lớp và chuyển lớp](enrollment.md).
 
 ## F3.2 · Tra cứu theo năm học và lớp
 
@@ -40,3 +40,5 @@ Trên web, mở **Lớp tôi phụ trách**, tìm lớp `10-XL-MAU-1` và bấm 
 Bảng GVCN hiển thị ngày sinh theo dạng `DD/MM/YYYY` và giới tính. Kiểm tra trực tiếp trên MySQL cho `HS-2029-0004` đã xác nhận hai trường khớp hồ sơ và tài khoản ngoài phạm vi vẫn nhận danh sách rỗng. Dùng dữ liệu mẫu hiện có.
 
 Seed có `HS-2029-0004` thuộc hai lớp ở hai giai đoạn trong năm `2029-2030`. Tìm mã đó, chọn từng lớp `10-XL-MAU-1` và `10-XL-MAU-2`: mỗi bộ lọc đều hiện đúng một hồ sơ. Đã xác minh API trên MySQL, bộ lọc sai, quyền và seed chạy lại. Frontend qua lint và build. Chưa kiểm tra bộ lọc bằng trình duyệt.
+
+[Tra cứu chức năng](../README.md) · [Trang chính](../../../README.md)

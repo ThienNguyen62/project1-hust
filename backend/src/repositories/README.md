@@ -4,6 +4,7 @@ Các file ở đây chứa SQL và giao dịch. Đối chiếu tên bảng, khó
 
 | File | Nhiệm vụ | File liên quan |
 | --- | --- | --- |
+| [report.repository.js](report.repository.js) | Lọc buổi đã chốt và đọc nhật ký. | [Báo cáo](../services/report.service.js) |
 | [academic-year.repository.js](academic-year.repository.js) | Đọc, ghi năm học và tạo học kỳ kèm trong giao dịch khi được yêu cầu. | [academic-year.service.js](../services/academic-year.service.js), [schema.sql](../../../database/schema.sql) |
 | [account.repository.js](account.repository.js) | Tìm tài khoản đăng nhập và đọc tài khoản đang hoạt động từ TAI_KHOAN. | [auth.service.js](../services/auth.service.js), [auth.controller.js](../controllers/auth.controller.js), [schema.sql](../../../database/schema.sql) |
 | [attendance.repository.js](attendance.repository.js) | Lấy danh sách theo ngày, ghi kết quả, đổi trạng thái buổi và đọc/ghi nhật ký trong MySQL. | [attendance.service.js](../services/attendance.service.js), [enrollment.repository.js](enrollment.repository.js), [schema.sql](../../../database/schema.sql) |

@@ -1,4 +1,4 @@
-> Tài liệu kế hoạch ban đầu. Xem [ghi chú xác thực](note/note6.md) để tra luồng hiện tại dùng MySQL.
+> Tài liệu kế hoạch ban đầu. Xem [ghi chú xác thực](../note/accounts/login.md) để tra luồng hiện tại dùng MySQL.
 
 Kế hoạch học và xây dựng chức năng đăng nhập
 1. Bối cảnh và mục tiêu

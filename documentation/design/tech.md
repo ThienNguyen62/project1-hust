@@ -18,4 +18,4 @@
 | 14 | Khởi động frontend và backend trên Windows bằng script | PowerShell | [Microsoft PowerShell Docs](https://learn.microsoft.com/en-us/powershell/) |
 | 15 | Kết nối MySQL, chạy script SQL và kiểm tra dữ liệu bằng giao diện | MySQL Workbench | [MySQL Workbench Manual](https://dev.mysql.com/doc/workbench/en/) |
 
-Các công nghệ được đối chiếu với [cấu hình frontend](../frontend/package.json), [cấu hình backend](../backend/package.json), [lược đồ cơ sở dữ liệu](../database/schema.sql) và [hướng dẫn khởi chạy](../README.md).
+Các công nghệ được đối chiếu với [cấu hình frontend](../../frontend/package.json), [cấu hình backend](../../backend/package.json), [lược đồ cơ sở dữ liệu](../../database/schema.sql) và [hướng dẫn khởi chạy](../../README.md).

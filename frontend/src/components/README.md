@@ -8,6 +8,8 @@ Các thư mục con gom màn hình theo chức năng. File JSX xử lý dữ li�
 
 ### Thư mục con
 
+- [management](management/README.md) · Tài khoản, báo cáo, nhập Excel và nhật ký.
+
 - [academic-years](academic-years/README.md) · Năm học và học kỳ.
 - [classrooms](classrooms/README.md) · Quản lý lớp học.
 - [dashboard](dashboard/README.md) · Dashboard và điều hướng.

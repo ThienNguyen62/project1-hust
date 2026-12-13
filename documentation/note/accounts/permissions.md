@@ -15,7 +15,7 @@ API yêu cầu Admin và kiểm tra Origin khi ghi. Thay đổi và nhật ký `
 
 ## Cập nhật MySQL
 
-Với database đã có, chọn schema `school_management` bằng tài khoản quản trị MySQL và chạy [migration 005](../../database/migrations/005_role_permissions.sql). Tài khoản chạy ứng dụng dùng quyền đọc/ghi dữ liệu. Migration khởi tạo năm quyền GVCN theo hành vi trước đó, chạy lại giữ nguyên quyền đã tắt. Với database mới, dùng [schema.sql](../../database/schema.sql).
+Với database đã có, chọn schema `school_management` bằng tài khoản quản trị MySQL và chạy [migration 005](../../../database/migrations/005_role_permissions.sql). Tài khoản chạy ứng dụng dùng quyền đọc/ghi dữ liệu. Migration khởi tạo năm quyền GVCN theo hành vi trước đó, chạy lại giữ nguyên quyền đã tắt. Với database mới, dùng [schema.sql](../../../database/schema.sql).
 
 ## Kiểm thử
 
@@ -23,3 +23,5 @@ Với database đã có, chọn schema `school_management` bằng tài khoản q
 - Tải lại web với `gvcn-phancong-demo`, xác nhận nút xem danh sách học sinh ẩn đi và API trực tiếp trả 403. Sau đó bật lại để khôi phục quyền mẫu.
 - Trong **Phân cấp cho tài khoản**, đổi vai trò của tài khoản thử nghiệm, kiểm tra phiên của tài khoản đó. Hạ Admin hoạt động cuối cùng phải bị từ chối.
 - Đã kiểm tra HTTP trên MySQL riêng cho quyền mặc định, từ chối GVCN vào quản trị, hiệu lực quyền trong phiên hiện tại, thay vai trò, cập nhật đồng thời, nhật ký và migration chạy lại. Đã xác nhận database phát triển có đủ năm quyền mặc định, đăng nhập GVCN qua cổng 3000 và đọc danh sách vai trò/tài khoản bằng phiên Admin qua API. Frontend qua lint và build. Còn nghiệm thu thao tác trên trình duyệt.
+
+[Tra cứu chức năng](../README.md) · [Trang chính](../../../README.md)
