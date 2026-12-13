@@ -4,9 +4,10 @@
 
 | File | Nhiệm vụ | File liên quan |
 | --- | --- | --- |
+| [note14.md](note14.md) | Tài khoản, năm hiện hành, báo cáo, nhật ký và Excel. | [management.routes.js](../../backend/src/routes/management.routes.js), [giao diện](../../frontend/src/components/management/) |
 | [note1.md](note1.md) | Điểm vào ứng dụng, cấu trúc các lớp xử lý và luồng gọi API. | [main.jsx](../../frontend/src/main.jsx), [app.js](../../backend/src/app.js) |
 | [note10.md](note10.md) | Luồng phân công, thay GVCN và lịch sử theo quyền. | [HomeroomPage.jsx](../../frontend/src/components/teachers/HomeroomPage.jsx), [homeroom.service.js](../../backend/src/services/homeroom.service.js) |
-| [note11.md](note11.md) | Luồng dashboard Admin và các nhóm chỉ số. | [AdminOverview.jsx](../../frontend/src/components/dashboard/AdminOverview.jsx), [dashboard.service.js](../../backend/src/services/dashboard.service.js) |
+| [note11.md](note11.md) | Dashboard Admin, thanh bên, chuông nhắc việc và hồ sơ cá nhân. | [AdminOverview.jsx](../../frontend/src/components/dashboard/AdminOverview.jsx), [dashboard.service.js](../../backend/src/services/dashboard.service.js) |
 | [note12.md](note12.md) | Luồng chọn buổi, ghi/sửa, chốt/mở khóa và lịch sử điểm danh. | [AttendancePanel.jsx](../../frontend/src/components/teachers/AttendancePanel.jsx), [attendance.service.js](../../backend/src/services/attendance.service.js) |
 | [note2.md](note2.md) | Luồng quản lý năm học và các quy tắc liên quan. | [AcademicYearsPage.jsx](../../frontend/src/components/academic-years/AcademicYearsPage.jsx), [academic-year.service.js](../../backend/src/services/academic-year.service.js) |
 | [note3.md](note3.md) | Luồng quản lý học kỳ và kiểm tra khoảng ngày. | [Semesters.jsx](../../frontend/src/components/academic-years/Semesters.jsx), [semester.service.js](../../backend/src/services/semester.service.js) |
@@ -35,6 +36,7 @@ Mở note theo chức năng, sau đó chỉ đối chiếu các file nằm trên
 | F4.1, hồ sơ giáo viên và tài khoản liên kết | [Note 9 · Quản lý hồ sơ giáo viên](note9.md) |
 | F4.2–F4.4, phân công, thay GVCN và tra cứu lịch sử | [Note 10 · Phân công chủ nhiệm](note10.md) |
 | Dashboard Admin, năm hiện tại, chỉ số và công việc | [Note 11 · Dashboard Admin](note11.md) |
+| F1.3–F1.4, F2.1, F6 và F7 | [Note 14 · Các chức năng MVP và kiểm thử](note14.md) |
 | F1.5, cấu hình quyền GVCN và gán vai trò | [Note 13 · Phân quyền người dùng](note13.md) |
 | F5.1–F5.5, chọn phạm vi, ghi/sửa, chốt/mở khóa và lịch sử điểm danh | [Note 12 · Quản lý điểm danh](note12.md) |
 

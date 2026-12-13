@@ -1,5 +1,13 @@
 # Tiến độ Project I
 
+## Cập nhật 13/12/2026
+
+- [Thanh bên, thông báo và hồ sơ](note/note11.md) đã có điều hướng thu gọn cấp một, chuông nhắc việc theo quyền và thông tin tài khoản liên kết. Lint, build, kiểm tra HTML React tĩnh, HTTP GVCN và thiếu phiên đạt. Đã kiểm tra service Admin/GVCN trên MySQL với ngày mẫu. Chưa kiểm tra trực quan và thao tác trên trình duyệt.
+
+- Đã triển khai quản lý tài khoản và mật khẩu, thu hồi phiên trên MySQL, chọn năm hiện hành, báo cáo theo phạm vi quyền, tổng quan GVCN, xuất và nhập ExcelJS, tra cứu nhật ký. Không xóa vật lý tài khoản. Đã nạp seed có GV-TK-MAU. [F1.3–F1.4, F2.1, F6 và F7](note/note14.md).
+- Lint và build đạt. Bộ kiểm thử tích hợp qua 79 yêu cầu HTTP trên MySQL riêng. Đã thử [sao lưu và phục hồi](setup/backup-restore.md) vào schema mới, đối chiếu số bảng, học sinh và chi tiết điểm danh.
+- Còn nghiệm thu web cả Admin và GVCN. Chrome mở được trang nhưng công cụ đọc giao diện hết thời gian chờ. Chưa xác nhận trực quan, chưa kiểm thử tải lớn. F2.4 và F3.5 để sau MVP theo quyết định của người học.
+
 ## Cập nhật 09/12/2026
 
 - Các bảng dashboard dùng chung phân trang tối đa 10 dòng, căn giữa nội dung và viền đậm hơn. Sidebar cho nhãn dài xuống dòng và ẩn biểu tượng cấp 2/3 khi mở rộng. Nhóm **Tiện ích** có hai mục chờ **Chức năng 1** và **Chức năng 2**.

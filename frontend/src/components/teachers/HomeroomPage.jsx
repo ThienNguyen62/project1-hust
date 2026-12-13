@@ -126,7 +126,7 @@ export default function HomeroomPage({ canManage, permissions = [] }) {
       setHistory(rows)
       setYears(yearRows)
       if (canManage) setYearId((current) => (
-        yearRows.some(({ id }) => String(id) === current) ? current : String(yearRows[0]?.id ?? '')
+        yearRows.some(({ id }) => String(id) === current) ? current : String((yearRows.find(y => y.designated) ?? yearRows[0])?.id ?? '')
       ))
     }).catch((failure) => { if (!signal.aborted) setError(failure.message) })
       .finally(() => { if (!signal.aborted) setLoading(false) })

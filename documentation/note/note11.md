@@ -1,5 +1,13 @@
 # Note 11 · Dashboard Admin
 
+## Thanh điều hướng, chuông và hồ sơ · 13/12/2026
+
+- [Sidebar](../../frontend/src/components/dashboard/Sidebar.jsx) đặt nút thu gọn cùng hàng logo, cố định phần đầu, cuộn riêng danh sách. Trên máy tính, thu gọn ẩn các mục con, chỉ hiện biểu tượng Trang chủ, Tác vụ và Tiện ích. Chọn biểu tượng nhóm sẽ mở thanh bên và hiện nhóm đó. Điện thoại có menu phủ và nút đóng riêng.
+- [HeaderActions](../../frontend/src/components/dashboard/HeaderActions.jsx) gọi GET /api/dashboard/header khi tải, mở bảng, chuyển trang hoặc quay lại cửa sổ. Escape, bấm ra ngoài hoặc chọn liên kết để đóng. Hồ sơ chỉ đọc tài khoản của phiên hiện tại và dữ liệu GIAO_VIEN liên kết qua TaiKhoanID, gồm mã, họ tên, email và điện thoại nếu có. Đổi mật khẩu và đăng xuất dùng luồng hiện có.
+- [DashboardService.header](../../backend/src/services/dashboard.service.js) tính số mục cần xử lý. Mỗi buổi PLANNED hoặc OPEN trong 7 ngày tính đến hôm nay theo giờ Việt Nam là một mục. Admin xem mọi lớp và các nhóm việc thiếu GVCN, học sinh chưa xếp lớp trong năm của dashboard. GVCN phải có attendance.read và phân công còn hiệu lực tại ngày buổi học. Liên kết dẫn đến màn hình nghiệp vụ tương ứng. Không lưu trạng thái đã đọc. Dùng các bảng hiện có, không cần migration hay seed mới.
+- Kiểm thử với gvcn-phancong-demo trả về GV-PC-MAU-01. API thiếu phiên trả 401. Kiểm tra service với mốc 07/12/2026 cho thấy Admin nhận nhắc việc ở 11-DB-MAU, 12-DB-MAU, GVCN mẫu không thấy lớp ngoài phân công. Không có quyền đọc thì không nhận nhắc điểm danh. Để thử trên web dùng lớp 10-DD-MAU, lưu buổi hôm nay rồi mở chuông, chốt xong mở lại để kiểm tra mục biến mất. Thử thêm trạng thái trống, lỗi mạng, điều hướng bàn phím và màn hình nhỏ. Đã kiểm tra kết xuất React tĩnh, chưa nghiệm thu tương tác trình duyệt.
+
+
 Admin mở **Trang chủ**. Giao diện hiển thị tổng học sinh, giáo viên và lớp; tỷ lệ chuyên cần và tiến độ điểm danh hôm nay; biểu đồ 7 ngày, phân bố khối và danh sách việc cần xử lý. Các nhóm việc có thể mở để xem mã lớp, buổi hoặc mã học sinh.
 
 ## Phạm vi số liệu

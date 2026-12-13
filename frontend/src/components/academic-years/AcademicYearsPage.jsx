@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { deleteAcademicYear, listAcademicYears, saveAcademicYear } from '../../api/academic-years.js'
 import './AcademicYearsPage.css'
+import { request } from '../../api/management.js'
 import Semesters from './Semesters.jsx'
 import PaginatedTable from '../shared/PaginatedTable.jsx'
 
@@ -245,7 +246,19 @@ export default function AcademicYearsPage() {
               <tbody>
                 {shown.map((year) => (
                   <tr key={year.id}>
-                    <th scope="row">{year.code}</th>
+                    <th scope="row">{year.code}<br />
+                      {year.designated ? <strong>Hiện hành</strong> :
+                        <button type="button" disabled={saving} onClick={async () => {
+                          if (!window.confirm('Đặt ' + year.code + ' làm năm học hiện hành?')) return
+                          setSaving(true)
+                          try {
+                            await request('current/' + year.id, 'PUT')
+                            setYears(await listAcademicYears())
+                            setNotice('Năm hiện hành là ' + year.code)
+                          } catch (err) { setNotice(err.message) }
+                          finally { setSaving(false) }
+                        }}>Đặt hiện hành</button>}
+                    </th>
                     <td>{formatDate(year.startDate)}</td>
                     <td>{formatDate(year.endDate)}</td>
                     <td><span className="academic-years-status" data-status={getStatus(year, today)}>

@@ -64,6 +64,7 @@ export class AcademicYearService {
       if (await this.repository.remove(id)) return { status: 200, data: { id } };
       return { status: 404, message: 'Không tìm thấy năm học.' };
     } catch (error) {
+      if (error.code === 'CURRENT_YEAR') return { status: 409, message: 'Hãy chọn năm hiện hành khác trước khi xóa.' };
       if (['ER_ROW_IS_REFERENCED', 'ER_ROW_IS_REFERENCED_2'].includes(error.code)) {
         return { status: 409, message: 'Không thể xóa năm học đã có lớp hoặc dữ liệu liên quan.' };
       }

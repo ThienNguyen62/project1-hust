@@ -1,4 +1,4 @@
-import { scrypt, timingSafeEqual } from 'node:crypto';
+import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 
 const deriveKey = promisify(scrypt);
@@ -6,6 +6,12 @@ const deriveKey = promisify(scrypt);
 const hashPattern = /^scrypt\$([0-9a-f]{32})\$([0-9a-f]{128})$/;
 const fallbackSalt = '00000000000000000000000000000000';
 const fallbackHash = '0'.repeat(128);
+
+export async function hashPassword(password) {
+  const salt = randomBytes(16).toString('hex');
+  const key = await deriveKey(password, salt, 64);
+  return ['scrypt', salt, key.toString('hex')].join('$');
+}
 
 export class AuthService {
   constructor(accountRepository) {
@@ -42,10 +48,10 @@ export class AuthService {
       return null;
     }
 
-    return {
+    return Object.defineProperty({
       id: account.id,
       username: account.username,
       role: account.role,
-    };
+    }, 'verifiedHash', { value: account.passwordHash });
   }
 }

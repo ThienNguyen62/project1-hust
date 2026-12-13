@@ -419,5 +419,11 @@ WHERE n.MaNamHoc = '2026-2027' AND l.MaLop = '10-DD-MAU'
   AND NOT EXISTS (SELECT 1 FROM PHAN_CONG_CHU_NHIEM p WHERE p.LopHocID = l.LopHocID);
 
 -- seed:statement
+-- Hồ sơ trống để thử cấp tài khoản, không đổi liên kết khi chạy lại.
+INSERT INTO GIAO_VIEN (MaGiaoVien, HoTen)
+VALUES ('GV-TK-MAU', 'Giáo viên mẫu cấp tài khoản')
+ON DUPLICATE KEY UPDATE GiaoVienID = GIAO_VIEN.GiaoVienID;
+
+-- seed:statement
 -- Lưu các thay đổi sau khi nạp xong dữ liệu mẫu.
 COMMIT;

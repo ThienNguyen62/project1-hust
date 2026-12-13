@@ -8,7 +8,7 @@ export class AcademicYearRepository {
       SELECT NamHocID AS id, MaNamHoc AS code,
              DATE_FORMAT(TuNgay, '%Y-%m-%d') AS startDate,
              DATE_FORMAT(DenNgay, '%Y-%m-%d') AS endDate,
-             GhiChu AS note,
+             GhiChu AS note, HienHanh AS designated,
              (SELECT COUNT(*) FROM HOC_KY WHERE HOC_KY.NamHocID = NAM_HOC.NamHocID) AS semesterCount
       FROM NAM_HOC
       ORDER BY TuNgay DESC, NamHocID DESC
@@ -22,7 +22,7 @@ export class AcademicYearRepository {
       await connection.beginTransaction();
       if (id) {
         const [[existing]] = await connection.execute(
-          `SELECT DATE_FORMAT(TuNgay, '%Y-%m-%d') AS startDate,
+          `SELECT HienHanh AS designated, DATE_FORMAT(TuNgay, '%Y-%m-%d') AS startDate,
                   DATE_FORMAT(DenNgay, '%Y-%m-%d') AS endDate,
                   (SELECT COUNT(*) FROM HOC_KY WHERE NamHocID = ?) AS semesterCount,
                   EXISTS(SELECT 1 FROM LOP_HOC WHERE NamHocID = ?) AS hasClasses
@@ -43,7 +43,7 @@ export class AcademicYearRepository {
           [code, startDate, endDate, note, id],
         );
         await connection.commit();
-        return { id, code, startDate, endDate, note, semesterCount: existing.semesterCount };
+        return { id, code, startDate, endDate, note, designated: existing.designated, semesterCount: existing.semesterCount };
       }
       const [result] = await connection.execute(
         'INSERT INTO NAM_HOC (MaNamHoc, TuNgay, DenNgay, GhiChu) VALUES (?, ?, ?, ?)',
@@ -72,7 +72,8 @@ export class AcademicYearRepository {
     const connection = await this.getPool().getConnection();
     try {
       await connection.beginTransaction();
-      await connection.execute('SELECT NamHocID FROM NAM_HOC WHERE NamHocID = ? FOR UPDATE', [id]);
+      const [[year]] = await connection.execute('SELECT HienHanh FROM NAM_HOC WHERE NamHocID = ? FOR UPDATE', [id]);
+      if (year?.HienHanh) throw Object.assign(new Error('Current year'), { code: 'CURRENT_YEAR' });
       await connection.execute('DELETE FROM HOC_KY WHERE NamHocID = ?', [id]);
       const [result] = await connection.execute('DELETE FROM NAM_HOC WHERE NamHocID = ?', [id]);
       await connection.commit();

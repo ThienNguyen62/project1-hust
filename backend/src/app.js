@@ -1,3 +1,7 @@
+import { managementRouter } from './routes/management.routes.js';
+import { ManagementService } from './services/management.service.js';
+import { ReportService } from './services/report.service.js';
+import { ReportRepository } from './repositories/report.repository.js';
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -44,6 +48,8 @@ const dashboard = new DashboardService(new DashboardRepository(getPool, classroo
 app.use(cors({ origin: clientOrigin, credentials: true }));
 app.use(express.json());
 app.use('/api', healthRoutes);
+app.use('/api/management', managementRouter(auth, new ManagementService(permissions, accounts),
+  new ReportService(new ReportRepository(getPool))));
 app.use('/api', createAuthRouter(auth));
 app.use('/api', permissionRouter(new PermissionService(permissions), auth));
 app.use('/api/academic-years', auth.requireSession, auth.requireAdmin);
@@ -58,6 +64,9 @@ app.use('/api', attendanceRouter(new AttendanceService(new AttendanceRepository(
 app.use('/api/teachers', auth.requireSession, auth.requireAdmin);
 app.use('/api', recordRouter('/teachers', new TeacherService(new TeacherRepository(getPool))));
 app.use('/api', homeroomRouter(new HomeroomService(new HomeroomRepository(getPool)), auth));
+app.get('/api/dashboard/header', auth.requireSession, async (req, res) => {
+  res.json({ data: await dashboard.header(req.user) });
+});
 app.get('/api/dashboard/overview', auth.requireSession, auth.requireAdmin, async (req, res) => {
   res.json({ data: await dashboard.overview() });
 });

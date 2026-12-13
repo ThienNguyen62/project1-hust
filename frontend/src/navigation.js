@@ -9,17 +9,21 @@ export const permissionItems = [
   { href: '#/tac-vu/6/vai-tro', label: 'Danh sách vai trò', icon: 'clipboard' },
   { href: '#/tac-vu/6/tai-khoan', label: 'Phân cấp cho tài khoản', icon: 'user' },
 ]
+export const accounts = { href: '#/tai-khoan', label: 'Quản lý tài khoản', icon: 'users' }
+export const password = { href: '#/mat-khau', label: 'Đổi mật khẩu', icon: 'user' }
 export const tasks = [
   academicYears,
   classrooms,
   students,
   teachers,
   homeroom,
+  accounts,
   userPermissions,
 ]
 export const utilities = { href: '#/tien-ich', label: 'Tiện ích', icon: 'grid' }
 export const utilityItems = [
-  { href: '#/tien-ich/1', label: 'Chức năng 1', icon: 'grid' },
-  { href: '#/tien-ich/2', label: 'Chức năng 2', icon: 'grid' },
+  { href: '#/tien-ich/1', label: 'Báo cáo chuyên cần', icon: 'grid' },
+  { href: '#/tien-ich/2', label: 'Nhập Excel', icon: 'book', admin:true },
+  { href: '#/tien-ich/3', label: 'Nhật ký thao tác', icon: 'clipboard', admin:true },
 ]
-export const pages = [home, ...tasks, ...permissionItems, utilities, ...utilityItems]
+export const pages = [home, password, ...tasks, ...permissionItems, utilities, ...utilityItems]

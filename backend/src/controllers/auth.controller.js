@@ -54,8 +54,8 @@ export function createAuthController(authService, accountRepository, clientOrigi
     if (!user) {
       return res.status(401).json({ message: 'Không thể đăng nhập bằng thông tin đã nhập.' });
     }
-    endSession(readSessionId(req));
-    const id = startSession(user.id);
+    await endSession(readSessionId(req));
+    const id = await startSession(user);
     if (!id) return res.status(503).json({ message: 'Máy chủ đang bận. Vui lòng thử lại sau.' });
     res.cookie(cookieName, id, { ...cookieOptions(req), maxAge: sessionLifetime });
     return res.json({ data: user });
@@ -64,10 +64,10 @@ export function createAuthController(authService, accountRepository, clientOrigi
   async function requireSession(req, res, next) {
     res.set('Cache-Control', 'no-store');
     const id = readSessionId(req);
-    const session = getSession(id);
+    const session = await getSession(id);
     const user = session ? await accountRepository.findActiveById(session.accountId) : null;
-    if (!user || !getSession(id)) {
-      endSession(id);
+    if (!user || !await getSession(id)) {
+      await endSession(id);
       return res.status(401).json({ message: 'Vui lòng đăng nhập lại.' });
     }
     let permissions = [];
@@ -98,8 +98,8 @@ export function createAuthController(authService, accountRepository, clientOrigi
     };
   }
 
-  function logout(req, res) {
-    endSession(readSessionId(req));
+  async function logout(req, res) {
+    await endSession(readSessionId(req));
     res.clearCookie(cookieName, cookieOptions(req));
     return res.sendStatus(204);
   }

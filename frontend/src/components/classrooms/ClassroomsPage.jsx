@@ -30,7 +30,7 @@ export default function ClassroomsPage() {
     listAcademicYears(controller.signal).then((data) => {
       if (controller.signal.aborted) return
       setYears(data)
-      setYearId(data.length ? String(data[0].id) : '')
+      setYearId(data.length ? String((data.find(y => y.designated) ?? data[0]).id) : '')
     }).catch((cause) => {
       if (!controller.signal.aborted) setError(cause.message)
     })
