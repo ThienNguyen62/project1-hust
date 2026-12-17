@@ -11,11 +11,12 @@ import AcademicYearsPage from './components/academic-years/AcademicYearsPage.jsx
 import ClassroomsPage from './components/classrooms/ClassroomsPage.jsx'
 import StudentsPage from './components/students/StudentsPage.jsx'
 import TeachersPage from './components/teachers/TeachersPage.jsx'
+import AttendancePage from './components/teachers/AttendancePage.jsx'
 import HomeroomPage from './components/teachers/HomeroomPage.jsx'
 import UserPermissionsPage from './components/permissions/UserPermissionsPage.jsx'
 import { HomePage, PlaceholderPage } from './components/dashboard/DashboardPages.jsx'
 import Icon from './components/shared/Icon.jsx'
-import { pages, home, academicYears, classrooms, students, teachers, homeroom, userPermissions, permissionItems } from './navigation.js'
+import { pages, attendance, home, academicYears, classrooms, students, teachers, homeroom, userPermissions, permissionItems } from './navigation.js'
 import './App.css'
 
 function currentPage() {
@@ -27,6 +28,7 @@ function App({ user, onLogout, loggingOut, logoutError }) {
   const [collapsed, setCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const canManageSchool = user.role === 'ADMIN'
+  const canViewAttendance = canManageSchool || (user.role === 'GVCN' && user.permissions?.includes('attendance.read'))
 
   useEffect(() => {
     function syncPage() {
@@ -51,7 +53,7 @@ function App({ user, onLogout, loggingOut, logoutError }) {
       {mobileOpen && (
         <button className="scrim" aria-label="Đóng menu" onClick={() => setMobileOpen(false)} />
       )}
-      <Sidebar page={page} collapsed={collapsed && !mobileOpen} canManageSchool={canManageSchool} onToggle={() => setCollapsed(!collapsed)}
+      <Sidebar canViewAttendance={canViewAttendance} page={page} collapsed={collapsed && !mobileOpen} canManageSchool={canManageSchool} onToggle={() => setCollapsed(!collapsed)}
         onClose={() => setMobileOpen(false)} onNavigate={() => setMobileOpen(false)} />
       <div className="workspace">
         <header className="topbar">
@@ -75,12 +77,15 @@ function App({ user, onLogout, loggingOut, logoutError }) {
           {page === classrooms && (canManageSchool ? <ClassroomsPage /> : <p>Bạn không có quyền truy cập chức năng này.</p>)}
           {page === students && (canManageSchool ? <StudentsPage /> : <p>Bạn không có quyền truy cập chức năng này.</p>)}
           {page === teachers && (canManageSchool ? <TeachersPage /> : <p>Bạn không có quyền truy cập chức năng này.</p>)}
+          {page === attendance && (canViewAttendance
+            ? <AttendancePage canManage={canManageSchool} />
+            : <p>Bạn không có quyền truy cập chức năng này.</p>)}
           {page === homeroom && <HomeroomPage canManage={canManageSchool} permissions={user.permissions} />}
           {[userPermissions, ...permissionItems].includes(page) &&
             (!canManageSchool
               ? <p>Bạn không có quyền truy cập chức năng này.</p>
               : <UserPermissionsPage key={page.href} accounts={page === permissionItems[1]} userId={user.id} />)}
-          {![home, accounts, password, ...utilityItems, academicYears, classrooms, students, teachers, homeroom, userPermissions, ...permissionItems].includes(page) &&
+          {![home, attendance, accounts, password, ...utilityItems, academicYears, classrooms, students, teachers, homeroom, userPermissions, ...permissionItems].includes(page) &&
             <PlaceholderPage page={page} />}
         </main>
       </div>

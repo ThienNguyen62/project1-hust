@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { academicYears, homeroom, password, students } from '../../navigation.js'
+import { academicYears, attendance, homeroom, password, students } from '../../navigation.js'
 import { requestSchoolRecords } from '../../api/school-records.js'
 import Icon from '../shared/Icon.jsx'
 
-const destinations = { year: academicYears, attendance: homeroom, homeroom, students }
+const destinations = { year: academicYears, attendance, homeroom, students }
 const labels = { bell: 'Thông báo', user: 'Hồ sơ cá nhân' }
 
 function Profile({ account, close, onLogout, loggingOut, logoutError }) {
