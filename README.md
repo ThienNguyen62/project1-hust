@@ -2,17 +2,9 @@
 
 Ứng dụng dành cho **Admin** và **giáo viên chủ nhiệm (GVCN)**. Admin quản lý tài khoản, năm học, lớp, học sinh và giáo viên. GVCN tra cứu lớp phụ trách, điểm danh và xem chuyên cần theo phạm vi phân công.
 
-## Bắt đầu từ đâu?
+**[Bắt đầu với tài liệu dự án](documentation/README.md)** · [Tìm chức năng và mã nguồn](documentation/note/README.md) · [Tiến độ](documentation/status.md)
 
-| Bạn muốn | Mở tài liệu |
-| --- | --- |
-| Cài dự án trên máy mới | [Cài đặt, cấu hình .env và MySQL](documentation/development/local.md) |
-| [Quản lý điểm danh](documentation/note/attendance/attendance.md) | Chọn lớp, ngày, buổi, đánh dấu C/K/P, lưu và chốt |
-| Hiểu một thao tác trên web chạy qua những file nào | [Đọc mã nguồn qua ví dụ điểm danh](documentation/development/read-code.md) |
-| Tìm file theo chức năng | [Mục lục nghiệp vụ F1–F7](documentation/note/README.md) |
-| Xem phần đã làm và phần còn thiếu | [Tiến độ](documentation/status.md) · [Đối chiếu đề cương](documentation/testing/coverage.md) |
-| Chuẩn bị báo cáo | [Đề cương](documentation/requirements.md) · [Kiến trúc](documentation/design/architecture-report.md) · [Thiết kế dữ liệu](documentation/database.md) |
-| Chạy kiểm tra | [Hướng dẫn kiểm thử](documentation/testing/README.md) |
+Máy mới cần [cài đặt và cấu hình](documentation/development/local.md). Để kiểm tra nhanh giao diện, xem [hướng dẫn Playwright](tests/README.md).
 
 ## Khởi chạy
 

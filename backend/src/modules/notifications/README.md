@@ -1,6 +1,6 @@
 # Thông báo và hồ sơ
 
-[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/note/core/dashboard.md)
+[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/note/core.md#dashboard)
 
 ## Luồng xử lý
 

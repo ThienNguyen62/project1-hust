@@ -1,6 +1,6 @@
 # Điểm danh
 
-[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/note/attendance/attendance.md)
+[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/note/attendance.md)
 
 ## Luồng xử lý
 

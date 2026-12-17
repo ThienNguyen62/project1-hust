@@ -1,6 +1,6 @@
 # Tài khoản và phân quyền
 
-[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/note/accounts/permissions.md)
+[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/note/accounts.md#permissions)
 
 ## Luồng xử lý
 

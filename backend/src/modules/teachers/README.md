@@ -1,6 +1,6 @@
 # Giáo viên và chủ nhiệm
 
-[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/note/teachers/homeroom.md)
+[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/note/teachers.md#homeroom)
 
 ## Luồng xử lý
 

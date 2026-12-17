@@ -1,3 +1,5 @@
+[← Tra cứu chức năng](README.md) · [Tài liệu](../README.md)
+
 # F5.1–F5.5 Quản lý điểm danh
 
 Mở **Học sinh → Quản lý điểm danh** tại `/dashboard#/diem-danh`. Mỗi lần thao tác áp dụng cho một lớp, ngày và buổi.
@@ -46,4 +48,4 @@ Lớp `10-XL-MAU-1` của năm `2029-2030` dùng thử chọn phạm vi và xem 
 
 Đã kiểm tra HTTP trên MySQL cho chọn phạm vi, ghi từng phần, chỉnh sửa, chốt thiếu/đủ, chặn ghi khi khóa, mở khóa Admin, giữ chi tiết, lịch sử, ghi đồng thời, gửi lại, dữ liệu sai và phân quyền. Đã kiểm tra đăng nhập bằng tài khoản mẫu và đọc lớp thực hành trên cổng 3000. Frontend qua lint và build. Còn nghiệm thu thao tác lưu/chốt/mở khóa trên trình duyệt.
 
-[Tra cứu chức năng](../README.md) · [Trang chính](../../../README.md)
+[Tra cứu chức năng](README.md) · [Trang chính](../../README.md)

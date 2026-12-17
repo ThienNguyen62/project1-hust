@@ -10,4 +10,4 @@
 | [Common.jsx](Common.jsx) | Trạng thái tải, bảng phân trang và tải tệp |
 | [management.css](management.css) | Kiểu hiển thị của nhóm màn hình |
 
-[Quy tắc nghiệp vụ và ca kiểm thử](../../../../documentation/note/management/accounts-reports-excel.md) · [Các component](../README.md)
+[Quy tắc nghiệp vụ và ca kiểm thử](../../../../documentation/note/management.md) · [Các component](../README.md)

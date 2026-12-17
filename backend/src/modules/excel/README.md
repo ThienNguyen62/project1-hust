@@ -1,6 +1,6 @@
 # Nhập và xuất Excel
 
-[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/note/management/accounts-reports-excel.md)
+[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/note/management.md)
 
 ## Luồng xử lý
 

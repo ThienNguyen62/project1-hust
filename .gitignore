@@ -433,3 +433,11 @@ FodyWeavers.xsd
 !.env.example
 /.agents/*
 !/.agents/AGENTS.md
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+.auth/
+storageState*.json
+*.storage-state.json

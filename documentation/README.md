@@ -1,15 +1,39 @@
-# Thư viện tài liệu Project I
+# Project I · Hướng dẫn đọc tài liệu
 
-[Trang chính](../README.md) · [Tiến độ mới nhất](status.md) · [Mục lục nghiệp vụ](note/README.md)
+[Trang chính](../README.md) · [Tiến độ mới nhất](status.md) · [Tra cứu mã nguồn](note/README.md)
 
-| Nhóm | Nội dung |
+## Bắt đầu
+
+| Bạn đang làm gì? | Mở ở đây |
 | --- | --- |
-| Cài đặt và vận hành | [Cài từng thành phần](setup/README.md) · [Cấu hình dự án](development/local.md) · [Khởi chạy](start.md) · [Sao lưu và khôi phục](setup/backup-restore.md) |
-| Phân tích nghiệp vụ | [Đề cương và Use Case](requirements.md) · [Đối chiếu với mã nguồn](testing/coverage.md) |
-| Thiết kế | [Tổng quan kỹ thuật](design/overview.md) · [Kiến trúc báo cáo](design/architecture-report.md) · [Công nghệ](design/tech.md) · [Cơ sở dữ liệu](database.md) |
-| Đọc mã nguồn | [Ví dụ từng bước](development/read-code.md) · [Ghi chú theo nghiệp vụ](note/README.md) · [Tra cứu REST API](development/api.md) |
-| Phát triển | [Git](development/git.md) · [Nhật ký tiến độ](status.md) · [Quy tắc dự án](../.agents/AGENTS.md) |
-| Kiểm thử | [Lệnh và kịch bản](testing/README.md) · [Bộ kiểm thử tích hợp](../backend/test/README.md) |
-| Tài liệu tham khảo ban đầu | [Kế hoạch xác thực](design/authentication-plan.md) · [Định hướng dự án](development/prompt.md) · [Các bước chạy thủ công trước đây](development/manual-start.md) |
+| Lần đầu chạy dự án | [Cài đặt và cấu hình](development/local.md) → [Khởi chạy và xử lý lỗi](start.md) |
+| Tìm hiểu cách ứng dụng hoạt động | [Tổng quan kỹ thuật](design/overview.md) → [Theo dõi một lần lưu điểm danh](development/read-code.md) |
+| Sửa một chức năng | [Tìm theo tên hoặc mã F1–F7](note/README.md) → [Tra REST API](development/api.md) |
+| Kiểm thử | [Chạy Playwright](../tests/README.md) · [Kịch bản và kết quả](testing/README.md) |
+| Viết báo cáo | [Kiến trúc](design/architecture-report.md) · [Công nghệ](design/tech.md) · [Thiết kế dữ liệu](database.md) |
 
-Đề cương mô tả mục tiêu. Khi cần biết ứng dụng hiện làm được gì, đối chiếu nhật ký và ghi chú với mã nguồn. Ví dụ, phần sao lưu trong đề cương nhắc SQL Server, còn ứng dụng và quy trình phục hồi hiện dùng MySQL.
+## Tra nhanh theo màn hình
+
+| Nhóm | Chức năng |
+| --- | --- |
+| Trang chủ | [Dashboard và thanh điều hướng](note/core.md#dashboard) · [Đăng nhập](note/accounts.md#login) |
+| Nhà trường | [Năm học](note/school.md#academic-years) · [Học kỳ](note/school.md#semesters) · [Lớp](note/school.md#classrooms) |
+| Học sinh | [Hồ sơ](note/students.md#profiles) · [Xếp và chuyển lớp](note/students.md#enrollment) · [Điểm danh](note/attendance.md) |
+| Giáo viên | [Hồ sơ](note/teachers.md#profiles) · [Phân công chủ nhiệm](note/teachers.md#homeroom) |
+| Quản trị hệ thống | [Phân quyền](note/accounts.md#permissions) · [Tài khoản và nhật ký](note/management.md) |
+| Tiện ích | [Báo cáo chuyên cần và Excel](note/management.md) |
+
+<details>
+<summary>Vận hành và làm việc nhóm</summary>
+
+- [Cài từng thành phần](setup/README.md) · [Dữ liệu mẫu](note/core.md#local-data) · [Sao lưu và phục hồi](setup/backup-restore.md)
+- [Git](development/git.md) · [Quy tắc dự án](../.agents/AGENTS.md)
+
+</details>
+
+<details>
+<summary>Tài liệu ban đầu, chỉ dùng khi cần đối chiếu lịch sử</summary>
+
+[Kế hoạch xác thực](design/authentication-plan.md) · [Định hướng dự án](development/prompt.md) · [Khởi chạy thủ công trước đây](development/manual-start.md)
+
+</details>

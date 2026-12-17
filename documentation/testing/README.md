@@ -1,38 +1,22 @@
-# Kiểm thử Project I
+# Kiểm thử Version 1.0
 
-## Kiểm tra môi trường và năm học
-
-| Thư mục | Lệnh | Nội dung kiểm tra |
-| --- | --- | --- |
-| `backend` | `npm.cmd run db:check` | Kết nối được tới MySQL và đọc được tên schema |
-| `frontend` | `npm.cmd run lint` | Kiểm tra mã nguồn bằng Oxlint |
-| `frontend` | `npm.cmd run build` | Tạo bản build trong `frontend/dist/` |
-
-Khi hệ thống đang chạy, kiểm tra health từ PowerShell:
-
-```powershell
-Invoke-RestMethod http://localhost:3000/api/health
-```
-
-Đăng nhập Admin và kiểm thử thủ công trên trang **Quản lý năm học**:
-
-1. Tạo năm học bằng mã chưa tồn tại và bật tạo học kỳ. Sau khi tải lại trang, xác nhận ghi chú và số học kỳ vẫn đúng.
-2. Thử mã trùng và ngày kết thúc bằng hoặc trước ngày bắt đầu. Giao diện phải báo lỗi và giữ dữ liệu đã nhập.
-3. Sửa ghi chú và xác nhận danh sách tự làm mới. Thử đổi ngày của năm đã có học kỳ để kiểm tra quy tắc bảo vệ khoảng ngày.
-4. Xóa bản ghi kiểm thử chưa có lớp. Nếu đã nạp seed trên database mới, thử xóa năm `2028-2029` và xác nhận lớp mẫu khiến yêu cầu bị từ chối.
-
-## Kiểm thử tích hợp và nghiệm thu
-
-Xem [điều kiện chạy trên MySQL thử riêng](../../backend/test/README.md). Bộ kiểm thử thay đổi dữ liệu mẫu. Không trỏ vào database đang sử dụng.
-
-| Kịch bản trên web | Kết quả cần thấy |
+| Mục tiêu | Cách thực hiện |
 | --- | --- |
-| [Điểm danh](../note/attendance/attendance.md) thiếu một học sinh rồi chốt | Buổi vẫn mở, báo mã học sinh còn thiếu |
-| [Chuyển lớp](../note/students/enrollment.md) và xem ngày trước khi chuyển | Kết quả cũ vẫn thuộc lớp cũ |
-| [Báo cáo](../note/management/accounts-reports-excel.md) sau khi Admin mở khóa buổi | Tỷ lệ tạm loại buổi vừa mở khóa |
-| [Phân quyền](../note/accounts/permissions.md) với tài khoản GVCN | Chỉ xem được dữ liệu thuộc phạm vi được cấp |
-| Nhập Excel có mã trùng | Báo dòng lỗi và không lưu một phần danh sách |
+| Kiểm tra giao diện khởi động | [Chạy smoke test](../../tests/README.md) với Chrome, không cần MySQL |
+| Kiểm tra nghiệp vụ thủ công | [Tra cứu chức năng](../note/README.md) rồi đọc ca thử của chức năng đó |
+| Kiểm tra API và dữ liệu | [Bộ kiểm thử HTTP](../../backend/test/README.md) có ghi dữ liệu, chỉ chạy với MySQL thử riêng |
 
-Xem [các yêu cầu chưa nghiệm thu](coverage.md) và [nhật ký](../status.md).
+## Các ca hồi quy chính
 
-[Trang chính](../../README.md)
+| Thao tác trên môi trường thử | Kết quả mong đợi |
+| --- | --- |
+| [Điểm danh](../note/attendance.md) thiếu một học sinh rồi chốt | Buổi vẫn mở, báo học sinh còn thiếu |
+| [Chuyển lớp](../note/students.md#enrollment) và xem ngày trước khi chuyển | Kết quả cũ vẫn thuộc lớp cũ |
+| Xem [báo cáo](../note/management.md) sau khi Admin mở khóa buổi | Tỷ lệ tạm loại buổi vừa mở khóa |
+| Kiểm tra [quyền GVCN](../note/accounts.md#permissions) | Chỉ xem được dữ liệu thuộc phạm vi được cấp |
+
+## T1 · 17/12/2026
+
+Playwright phát hiện một [smoke test](../../tests/e2e/smoke.spec.js). Chrome headless và headed đều đạt 1/1 khi tải trang chủ và kiểm tra tiêu đề chính. Không gọi backend hay ghi database. Các luồng nghiệp vụ Playwright trước đây chưa có file spec trong Git.
+
+Ở mỗi đợt tiếp theo, ghi ngày, phiên bản, kịch bản, kết quả mong đợi và thực tế, số ca đạt/lỗi, nguồn dữ liệu (mô phỏng hoặc backend thử riêng) và phần chưa kiểm tra. Chỉ dẫn tới báo cáo đã loại thông tin nhạy cảm.

@@ -13,13 +13,13 @@
 | Điểm danh | GET /attendance/scope, PUT /attendance/results, POST /attendance/lock, POST /attendance/unlock | [Điểm danh](../../backend/src/modules/attendance/routes/attendance.routes.js) |
 | Trang chủ | GET /dashboard/header, GET /dashboard/overview | [Dashboard](../../backend/src/app.js) |
 | Tài khoản và năm hiện hành | POST /management/password, GET /management/accounts, PUT /management/current/:id | [Quản lý](../../backend/src/modules/management.routes.js) |
-| Báo cáo và tiện ích | GET /management/report, GET /management/excel, POST /management/import/:kind, GET /management/logs | [Báo cáo và Excel](../note/management/accounts-reports-excel.md) |
+| Báo cáo và tiện ích | GET /management/report, GET /management/excel, POST /management/import/:kind, GET /management/logs | [Báo cáo và Excel](../note/management.md) |
 
 Ngoài health và đăng nhập, các màn hình quản lý cần phiên hợp lệ. Khi xem tab Network trong trình duyệt, mã 401 thường yêu cầu đăng nhập lại. Với 403, kiểm tra vai trò, quyền, phạm vi phân công và Origin của yêu cầu ghi.
 
 ## Ví dụ quản lý năm học
 
-API chạy tại `http://localhost:3000`. Các route dưới `/api/academic-years` yêu cầu phiên Admin. Xem [luồng xác thực](../note/accounts/login.md).
+API chạy tại `http://localhost:3000`. Các route dưới `/api/academic-years` yêu cầu phiên Admin. Xem [luồng xác thực](../note/accounts.md#login).
 
 | Phương thức | Đường dẫn | Kết quả thành công |
 | --- | --- | --- |

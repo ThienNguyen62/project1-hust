@@ -1,6 +1,6 @@
 # Đọc mã nguồn qua thao tác lưu điểm danh
 
-[Trang chính](../../README.md) · [Ghi chú điểm danh](../note/attendance/attendance.md)
+[Trang chính](../../README.md) · [Ghi chú điểm danh](../note/attendance.md)
 
 Giả sử bạn chọn **Có mặt** cho một học sinh rồi bấm **Lưu**. Hãy mở lần lượt các file sau trong VS Code. Dùng Ctrl+F để tìm từ khóa ở cột thứ hai.
 
@@ -27,4 +27,4 @@ Backend gom file theo [module nghiệp vụ](../../backend/src/modules/README.md
 
 ## Bài tập đọc ngược
 
-Khi chốt buổi còn thiếu một học sinh, hãy tìm chuỗi `Còn học sinh chưa được ghi điểm danh` trong backend. Lần ngược đến nút chốt trên giao diện và xác định chỗ hiển thị lỗi. Sau đó so sánh với [luồng chuyển lớp](../note/students/enrollment.md) để thấy vì sao ngày hiệu lực ảnh hưởng đến danh sách.
+Khi chốt buổi còn thiếu một học sinh, hãy tìm chuỗi `Còn học sinh chưa được ghi điểm danh` trong backend. Lần ngược đến nút chốt trên giao diện và xác định chỗ hiển thị lỗi. Sau đó so sánh với [luồng chuyển lớp](../note/students.md#enrollment) để thấy vì sao ngày hiệu lực ảnh hưởng đến danh sách.
