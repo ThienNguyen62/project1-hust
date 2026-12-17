@@ -47,7 +47,7 @@ Xem [bản đồ module backend](../../backend/src/modules/README.md) để tìm
 
 | Chức năng | Nội dung | Mã nguồn |
 | --- | --- | --- |
-| [F5 · Điểm danh](attendance/attendance.md) | Luồng chọn buổi, ghi/sửa, chốt/mở khóa và lịch sử điểm danh. | [AttendancePanel.jsx](../../frontend/src/components/teachers/AttendancePanel.jsx), [attendance.service.js](../../backend/src/modules/attendance/services/attendance.service.js) |
+| [F5 · Điểm danh](attendance/attendance.md) | Chọn phạm vi, C/K/P, điền tự động, lưu, chốt và lịch sử. | [AttendancePage.jsx](../../frontend/src/components/teachers/AttendancePage.jsx), [AttendancePanel.jsx](../../frontend/src/components/teachers/AttendancePanel.jsx), [attendance.service.js](../../backend/src/modules/attendance/services/attendance.service.js) |
 | [F1.3–F1.4, F2.1, F6 và F7 · Tài khoản, báo cáo và tiện ích](management/accounts-reports-excel.md) | Tài khoản, năm hiện hành, báo cáo, nhật ký và Excel. | [management.routes.js](../../backend/src/modules/management.routes.js), [giao diện](../../frontend/src/components/management/) |
 
 Khi bổ sung chức năng, đặt tên file theo nghiệp vụ trong thư mục tương ứng. Ghi rõ vai trò, điểm vào trên web, API, bảng dữ liệu, quy tắc, ca thử và kết quả. Cập nhật mục lục cùng nhật ký khi thay đổi luồng xử lý.

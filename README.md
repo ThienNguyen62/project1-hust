@@ -7,6 +7,7 @@
 | Bạn muốn | Mở tài liệu |
 | --- | --- |
 | Cài dự án trên máy mới | [Cài đặt, cấu hình .env và MySQL](documentation/development/local.md) |
+| [Quản lý điểm danh](documentation/note/attendance/attendance.md) | Chọn lớp, ngày, buổi, đánh dấu C/K/P, lưu và chốt |
 | Hiểu một thao tác trên web chạy qua những file nào | [Đọc mã nguồn qua ví dụ điểm danh](documentation/development/read-code.md) |
 | Tìm file theo chức năng | [Mục lục nghiệp vụ F1–F7](documentation/note/README.md) |
 | Xem phần đã làm và phần còn thiếu | [Tiến độ](documentation/status.md) · [Đối chiếu đề cương](documentation/testing/coverage.md) |

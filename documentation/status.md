@@ -1,5 +1,10 @@
 # Tiến độ Project I
 
+## Cập nhật 17/12/2026
+
+- [Điểm danh theo ngày và buổi](note/attendance/attendance.md) có bộ chọn riêng theo vai trò, bảng C/K/P, thống kê bản nháp và điền tự động. Build và lint đạt. Playwright với API mô phỏng đã kiểm tra phạm vi, quyền, lưu, chốt, mở khóa và lịch sử. Chưa thử luồng mới với MySQL thật.
+
+
 ## Cập nhật 13/12/2026
 
 - Thêm mũi tên [về trang chủ](../frontend/src/components/login/README.md) từ trang đăng nhập.

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { requestSchoolRecords } from '../../api/school-records.js'
 import { defaultClassDate, displaySchoolDate } from '../classrooms/school-date.js'
+import { request } from '../../api/management.js'
 import Icon from '../shared/Icon.jsx'
 import PaginatedTable from '../shared/PaginatedTable.jsx'
 import './HomeroomPage.css'
@@ -31,6 +32,10 @@ export default function ClassSelection({ canManage, title, renderActions, render
   const [yearId, setYearId] = useState('')
   const [date, setDate] = useState('')
   const [search, setSearch] = useState('')
+  const adminHomeroom = canManage && Boolean(renderHistory)
+  const [grade, setGrade] = useState('')
+  const [exporting, setExporting] = useState(false)
+  const [exportError, setExportError] = useState('')
   const [status, setStatus] = useState('')
   const [selectedId, setSelectedId] = useState(null)
   const [snapshot, setSnapshot] = useState(null)
@@ -48,11 +53,12 @@ export default function ClassSelection({ canManage, title, renderActions, render
   const teacherYears = [...new Set(history.map((row) => row.yearCode))]
   const teacherRows = history.filter((row) => (!yearId || row.yearCode === yearId) &&
     matches(row.classroomCode, row.classroomName))
-  const visible = classes.filter((row) =>
+  const scoped = grade ? classes.filter(row => String(row.grade) === grade) : classes
+  const visible = scoped.filter((row) =>
     (!status || (status === 'assigned') === Boolean(row.homeroomAssignmentId)) &&
     matches(row.code, row.name, row.teacher, row.teacherCode))
-  const assigned = classes.filter((row) => row.homeroomAssignmentId).length
-  const selected = classes.find(({ id }) => id === selectedId)
+  const assigned = scoped.filter((row) => row.homeroomAssignmentId).length
+  const selected = scoped.find(({ id }) => id === selectedId)
   const selectedHistory = history.filter((row) => row.classroomId === selected?.id)
 
   useEffect(() => {
@@ -82,6 +88,21 @@ export default function ClassSelection({ canManage, title, renderActions, render
       .catch((failure) => { if (!signal.aborted) setSnapshot({ key: viewKey, rows: [], error: failure.message }) })
     return () => controller.abort()
   }, [canManage, yearId, viewDate, viewKey])
+
+  async function download() {
+    if (exporting || !visible.length) return
+    setExporting(true)
+    setExportError('')
+    try {
+      const query = new URLSearchParams({ yearId, date: viewDate, grade, status, search: keyword })
+      const name = `phan-cong-${chosenYear.code}-${grade ? 'khoi-' + grade : 'tat-ca'}-${viewDate}`
+      await request('homeroom/excel?' + query, 'GET', undefined, name)
+    } catch (failure) {
+      setExportError(failure.message)
+    } finally {
+      setExporting(false)
+    }
+  }
 
   function toggle(id) {
     setSelectedId(current => current === id ? null : id)
@@ -134,29 +155,49 @@ export default function ClassSelection({ canManage, title, renderActions, render
               value={search} onChange={(event) => setSearch(event.target.value)} />
           </label>
         </div>
+        {adminHomeroom && <div className="homeroom-grades" role="group" aria-label="Lọc theo khối">
+          {['', '10', '11', '12'].map(value => (
+            <button type="button" key={value} aria-pressed={grade === value} onClick={() => setGrade(value)}>
+              {value ? 'Khối ' + value : 'Tất cả'}
+            </button>
+          ))}
+        </div>}
         {notice && <p role="status" className="homeroom-message">{notice}</p>}
         {loadError && <div><p role="alert">{loadError}</p><button type="button" onClick={reload}>Thử lại</button></div>}
         {(loading || waitingForClasses) && !loadError && <p role="status">Đang tải phân công…</p>}
         {!loading && !waitingForClasses && !loadError && (canManage ? <>
           {renderHistory && chosenYear && <dl className="homeroom-overview">
-            <div><dt>Tổng số lớp</dt><dd>{classes.length}</dd></div>
+            <div><dt>Tổng số lớp</dt><dd>{scoped.length}</dd></div>
             <div><dt>Đã có GVCN</dt><dd>{assigned}</dd></div>
-            <div><dt>Chưa phân công</dt><dd>{classes.length - assigned}</dd></div>
+            <div><dt>Chưa phân công</dt><dd>{scoped.length - assigned}</dd></div>
           </dl>}
           <div className={renderHistory && selected ? 'homeroom-workspace has-history' : 'homeroom-workspace'}>
             <div className="homeroom-panel">
-              <header><h2>Danh sách lớp</h2><span>{visible.length} lớp</span></header>
-              {visible.length ? <PaginatedTable className="homeroom-table" rows={visible}
-                filterKey={`${viewKey}:${status}:${keyword}`}>
+              <header>
+                <h2>Danh sách lớp</h2><span>{visible.length} lớp</span>
+                {adminHomeroom && <button className="homeroom-export" type="button" disabled={exporting || !visible.length} onClick={download}>
+                  {exporting ? 'Đang xuất…' : 'Xuất Excel'}
+                </button>}
+              </header>
+              {exportError && <p role="alert">{exportError}</p>}
+              {visible.length ? <PaginatedTable className={adminHomeroom ? 'homeroom-table assignment-table' : 'homeroom-table'} rows={visible}
+                filterKey={`${viewKey}:${grade}:${status}:${keyword}`}>
                 {(shown) => <table>
-                  <thead><tr><th scope="col">Lớp</th><th scope="col">GVCN theo ngày</th><th scope="col">Thao tác</th></tr></thead>
+                  <thead><tr>
+                    {adminHomeroom && <th scope="col">STT</th>}
+                    <th scope="col">Lớp</th><th scope="col">GVCN theo ngày</th>
+                    {adminHomeroom && <th scope="col">Ngày bắt đầu</th>}
+                    <th scope="col">Thao tác</th>
+                  </tr></thead>
                   <tbody>{shown.map((row) => {
                     const assignment = history.find(({ id }) => id === row.homeroomAssignmentId)
                     return (
                       <tr key={row.id}>
-                        <td><strong>{row.code}</strong><small>{row.name}</small></td>
-                        <td>{row.teacher ? <><strong>{row.teacher}</strong><small>{row.teacherCode}</small></>
+                        {adminHomeroom && <td>{visible.indexOf(row) + 1}</td>}
+                        <td><strong>{row.code}</strong>{!adminHomeroom && <small>{row.name}</small>}</td>
+                        <td>{row.teacher ? <><strong>{row.teacher}</strong>{!adminHomeroom && <small>{row.teacherCode}</small>}</>
                           : <span className="homeroom-unassigned">Chưa phân công</span>}</td>
+                        {adminHomeroom && <td>{row.assignmentStart ? displaySchoolDate(row.assignmentStart) : '—'}</td>}
                         <td className="homeroom-actions">
                           {renderActions({ row, assignment, selectedId, toggle: () => toggle(row.id), chosenYear, viewDate })}
                         </td>

@@ -1,0 +1,36 @@
+.attendance-scope { align-items: end; margin-bottom: 16px; }
+.attendance-scope .homeroom-grades { margin: 0; }
+.attendance-scope .homeroom-grades button { min-height: 42px; }
+.attendance-page [data-mark="P"] { --ink: #147344; --tint: #def7e8; }
+.attendance-page [data-mark="U"] { --ink: #b62332; --tint: #ffe6e8; }
+.attendance-page [data-mark="E"] { --ink: #895a00; --tint: #fff2bf; }
+.attendance-page [data-mark] { color: var(--ink); }
+.attendance-stats { display: grid; grid-template-columns: repeat(auto-fit,minmax(132px,1fr)); gap: 10px; }
+.attendance-stats div { padding: 12px; border: 1px solid var(--classroom-border); border-radius: 10px; background: white; }
+.attendance-stats dt { font-size: .88rem; }
+.attendance-stats dd { margin: 5px 0 0; font-size: 1.4rem; font-weight: 700; }
+.attendance-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; font-weight: 600; }
+.attendance-tools button { margin-left: auto; }
+.attendance-grid { overflow-x: auto; margin-bottom: 14px; }
+.attendance-grid table { width: 100%; min-width: 320px; }
+.attendance-grid :is(th,td) { padding: 8px; vertical-align: middle; }
+.attendance-grid th[scope=row] { font-weight: 500; text-align: left; overflow-wrap: anywhere; }
+.attendance-grid details { font-size: .8rem; color: #53637b; }
+.attendance-grid summary { cursor: pointer; }
+.attendance-grid details:not([open]) { display: inline-block; margin-left: 8px; }
+.attendance-grid summary { list-style: none; }
+.attendance-grid details input { width: 100%; min-width: 0; }
+.attendance-grid :is([data-mark],td:first-child,th:first-child) { text-align: center; width: 10%; }
+.attendance-grid td:has(:checked) { background: var(--tint); }
+.attendance-page .attendance-grid input[type=checkbox] {
+  appearance: none; display: inline-grid; place-items: center; width: 26px; height: 26px;
+  min-height: 0; margin: 0; padding: 0; border-radius: 6px; border: 1px solid #a9b8cb;
+  background: white; cursor: pointer; vertical-align: middle;
+}
+.attendance-grid input[type=checkbox]:checked { border-color: var(--ink); }
+.attendance-grid input[type=checkbox]:checked::after {
+  content: ''; width: 6px; height: 12px; transform: translateY(-2px) rotate(45deg);
+  border: solid var(--ink); border-width: 0 3px 3px 0;
+}
+.attendance-page .attendance-grid input:disabled { cursor: default; opacity: 1; }
+.attendance-page .homeroom-actions { white-space: normal; }

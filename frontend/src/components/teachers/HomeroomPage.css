@@ -76,3 +76,15 @@
 @media (max-width: 900px) {
   .homeroom-workspace.has-history { grid-template-columns: 1fr; }
 }
+
+.homeroom-grades { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.homeroom .homeroom-grades button { padding: 7px 14px; border-radius: 8px; }
+.homeroom .homeroom-grades button[aria-pressed="false"] { background: #eef4ff; color: #1748b3; border: 1px solid #aac3f3; }
+.homeroom .homeroom-export { margin-left: auto; white-space: nowrap; }
+.homeroom-panel > header:has(.homeroom-export) { flex-wrap: wrap; justify-content: flex-start; }
+.assignment-table { overflow-x: auto; }
+.assignment-table table { min-width: 660px; }
+.assignment-table :is(th, td) { padding: 9px 12px; }
+.assignment-table :is(th, td):first-child { width: 54px; text-align: center; }
+.assignment-table :is(th, td):nth-child(4) { width: 140px; white-space: nowrap; }
+.assignment-table :is(th, td):last-child { width: 210px; }

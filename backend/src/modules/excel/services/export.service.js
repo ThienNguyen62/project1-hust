@@ -1,4 +1,6 @@
 // Tạo bảng Excel có định dạng và xuất báo cáo chuyên cần theo bộ lọc.
+import { recordError } from '../../../shared/errors/record-error.js'
+import { isValidDate } from '../../../shared/validators/date.validator.js'
 import ExcelJS from 'exceljs'
 
 export function sheet(book, title, headers, rows) {
@@ -24,5 +26,47 @@ export function exportReport(data) {
   sheet(book,'Từng học sinh',['Mã học sinh','Họ tên',...stats],data.individuals.map(r => [r.code,r.name,...counts(r)]))
   sheet(book,'Chuyên cần',['Lớp','Mã học sinh','Họ tên',...stats,...data.columns],
     data.students.map(r => [r.classroom,r.code,r.name,...counts(r),...data.columns.map(k => r.cells[k] ?? null)]))
+  return book.xlsx.writeBuffer()
+}
+
+export async function exportHomeroom(classrooms, { yearId, date, grade = '', status = '', search = '' }) {
+  const labels = { '': 'Tất cả lớp', assigned: 'Đã có GVCN', unassigned: 'Chưa phân công' }
+  if (typeof yearId !== 'string' || !Number.isSafeInteger(Number(yearId)) || !/^[1-9]\d*$/.test(yearId) ||
+      typeof date !== 'string' || !isValidDate(date) || !['', '10', '11', '12'].includes(grade) ||
+      typeof status !== 'string' || !Object.hasOwn(labels, status) || typeof search !== 'string') {
+    throw recordError(400, 'Bộ lọc không hợp lệ.')
+  }
+  const keyword = search.trim().toLocaleLowerCase('vi')
+  const rows = (await classrooms.list(Number(yearId), date)).filter(row =>
+    (!grade || String(row.grade) === grade) &&
+    (!status || (status === 'assigned') === Boolean(row.homeroomAssignmentId)) &&
+    [row.code, row.name, row.teacher, row.teacherCode].some(value => value?.toLocaleLowerCase('vi').includes(keyword)))
+  if (!rows.length) throw recordError(404, 'Không có lớp phù hợp.')
+  if (rows[0].effectiveDate !== date) throw recordError(400, 'Ngày xem ngoài năm học.')
+
+  const book = new ExcelJS.Workbook()
+  const tab = book.addWorksheet('Phân công chủ nhiệm')
+  tab.columns = [8, 18, 10, 34, 19, 23].map(width => ({ width }))
+  tab.mergeCells('A1:F1')
+  tab.getCell('A1').value = 'DANH SÁCH PHÂN CÔNG CHỦ NHIỆM'
+  tab.getCell('A1').font = { bold: true, size: 14 }
+  tab.getCell('A1').alignment = { horizontal: 'center' }
+  tab.getRow(1).height = 26
+  tab.mergeCells('A2:F2')
+  tab.getCell('A2').value = `Năm học: ${rows[0].yearCode}    Ngày xem: ${date.split('-').reverse().join('/')}    Khối: ${grade || 'Tất cả'}    Trạng thái: ${labels[status]}`
+  const header = tab.addRow(['STT', 'Mã lớp', 'Khối', 'Họ tên GVCN', 'Ngày bắt đầu', 'Trạng thái'])
+  header.eachCell(cell => {
+    cell.font = { bold: true }
+    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE7EFFC' } }
+  })
+  rows.forEach((row, index) => {
+    const line = tab.addRow([index + 1, row.code, row.grade, row.teacher || 'Chưa phân công',
+      row.assignmentStart ? new Date(row.assignmentStart) : '—', row.homeroomAssignmentId ? labels.assigned : labels.unassigned])
+    line.getCell(5).numFmt = 'dd/mm/yyyy'
+  })
+  const edge = { style: 'thin', color: { argb: 'FFB8C6DA' } }
+  tab.eachRow((row, index) => {
+    if (index >= 3) row.eachCell(cell => { cell.border = { top: edge, bottom: edge, left: edge, right: edge } })
+  })
   return book.xlsx.writeBuffer()
 }

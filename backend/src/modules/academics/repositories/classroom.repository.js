@@ -7,7 +7,7 @@ export class ClassroomRepository {
   async list(yearId, date, connection = this.getPool()) {
     const [rows] = await connection.execute(
       `WITH selected_year AS (
-         SELECT NamHocID, GREATEST(TuNgay, LEAST(DenNgay, CAST(? AS DATE))) AS effectiveDate
+         SELECT NamHocID, MaNamHoc, GREATEST(TuNgay, LEAST(DenNgay, CAST(? AS DATE))) AS effectiveDate
          FROM NAM_HOC WHERE NamHocID = ?
        )
        SELECT l.LopHocID AS id, l.MaLop AS code, l.TenLop AS name, l.Khoi AS grade,
@@ -15,6 +15,7 @@ export class ClassroomRepository {
               (SELECT COUNT(DISTINCT x.HocSinhID) FROM XEP_LOP x
                WHERE x.LopHocID = l.LopHocID AND x.TuNgay <= n.effectiveDate
                  AND (x.DenNgay IS NULL OR x.DenNgay > n.effectiveDate)) AS size,
+              n.MaNamHoc AS yearCode, DATE_FORMAT(p.TuNgay, '%Y-%m-%d') AS assignmentStart,
               p.PhanCongID AS homeroomAssignmentId, g.HoTen AS teacher, g.MaGiaoVien AS teacherCode
        FROM selected_year n JOIN LOP_HOC l ON l.NamHocID = n.NamHocID
        LEFT JOIN PHAN_CONG_CHU_NHIEM p ON p.PhanCongID = (

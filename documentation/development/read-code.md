@@ -6,7 +6,7 @@ Giả sử bạn chọn **Có mặt** cho một học sinh rồi bấm **Lưu**.
 
 | Bước | File và từ khóa | Câu hỏi cần trả lời |
 | --- | --- | --- |
-| 1. Tìm màn hình | [Dashboard.jsx](../../frontend/src/Dashboard.jsx) → `HomeroomPage`, [HomeroomPage.jsx](../../frontend/src/components/teachers/HomeroomPage.jsx) → `AttendancePanel` | Màn hình nào mở bảng điểm danh? |
+| 1. Tìm màn hình | [Dashboard.jsx](../../frontend/src/Dashboard.jsx) → `AttendancePage`, [AttendancePage.jsx](../../frontend/src/components/teachers/AttendancePage.jsx) → `AttendancePanel` | Màn hình nào mở bảng điểm danh? |
 | 2. Đọc dữ liệu gửi đi | [AttendancePanel.jsx](../../frontend/src/components/teachers/AttendancePanel.jsx) → `entries`, `submit` | Dòng nào đã thay đổi? Vì sao gửi cả trạng thái cũ? |
 | 3. Tìm API | [school-records.js](../../frontend/src/api/school-records.js) → `attendance` | Trình duyệt gửi phương thức, đường dẫn và nội dung gì? |
 | 4. Kiểm tra quyền | [app.js](../../backend/src/app.js) → `attendanceRouter`, [attendance.routes.js](../../backend/src/modules/attendance/routes/attendance.routes.js) → `/attendance/results` | Ai được gọi PUT /api/attendance/results? |

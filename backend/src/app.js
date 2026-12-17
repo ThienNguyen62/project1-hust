@@ -49,7 +49,7 @@ app.use(cors({ origin: clientOrigin, credentials: true }));
 app.use(express.json());
 app.use('/api', healthRoutes);
 app.use('/api/management', managementRouter({
-  auth, permissions,
+  auth, permissions, classrooms,
   accounts: new AccountService(permissions, accounts),
   reports: new ReportService(new ReportRepository(getPool)),
   logs: new AuditLogRepository(getPool),
