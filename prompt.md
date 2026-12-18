@@ -1,213 +1,145 @@
-# F2.1 – Hoàn thiện chức năng Quản lý năm học
+# Chuẩn hóa tài liệu dự án – Chốt F2.1
+
+Đã hoàn thành chức năng F2.1 – Quản lý năm học, bao gồm bản cập nhật F2.1.1. Chốt chức năng tại đây và chuẩn hóa tài liệu dự án.
 
 ## 1. Mục tiêu
 
-Trau chuốt chức năng Quản lý năm học cho Version 1.0, bao gồm nghiệp vụ, giao diện, tài liệu và kiểm thử.
+Xây dựng documentation chính thống, dễ đọc sau khi render Markdown, phục vụ:
 
-Chỉ đọc mã nguồn và các file liên quan trực tiếp. Không quét toàn bộ repository.
+- Người dùng tìm hiểu và sử dụng hệ thống.
+- AI và lập trình viên đọc hiểu nghiệp vụ, kiến trúc và mã nguồn.
+- Tham khảo để viết báo cáo phân tích, thiết kế và kiểm thử hệ thống.
 
-## 2. Cập nhật nghiệp vụ
+Tài liệu phải phản ánh chức năng thực tế đã triển khai, không phải kế hoạch dự kiến.
 
-### 2.1. Thêm và chỉnh sửa năm học
+## 2. Rà soát tài liệu
 
-- Mã năm học gồm hai năm liên tiếp, dạng YYYY-YYYY.
-- Ngày bắt đầu phải thuộc năm thứ nhất, ngày kết thúc thuộc năm thứ hai.
-- Ngày kết thúc phải sau ngày bắt đầu.
-- Không cho phép trùng mã năm học.
-- Cho phép các năm học chồng lấn thời gian nhưng phải hiển thị cảnh báo trước khi xác nhận lưu.
-- Giữ nguyên quy tắc chỉnh sửa hiện tại đối với năm học đã có lớp hoặc học kỳ.
-- Kiểm tra validation ở cả frontend và backend.
+- Khảo sát cấu trúc documentation hiện tại.
+- Đối chiếu tài liệu F2.1 với mã nguồn mới nhất.
+- Xác định tài liệu lỗi thời, trùng lặp, mâu thuẫn hoặc không còn giá trị.
+- Hợp nhất nội dung hữu ích trước khi xóa tài liệu cũ.
+- Không làm mất quy tắc nghiệp vụ, kết quả kiểm thử hoặc thông tin còn giá trị.
+- Không xóa tài liệu của chức năng khác chỉ vì chưa được cập nhật.
 
-### 2.2. Năm học hiện hành
+## 3. Tối ưu cấu trúc thư mục
 
-- Chỉ năm học đang diễn ra mới được đặt hiện hành.
-- Tại một thời điểm có tối đa một năm học hiện hành.
-- Tự động xác định và chuyển năm hiện hành theo ngày, sử dụng múi giờ Việt Nam.
-- Nếu nhiều năm học cùng đang diễn ra, ưu tiên giữ năm hiện hành cũ nếu vẫn hợp lệ.
-- Nếu năm hiện hành cũ không còn hợp lệ, ưu tiên năm đang diễn ra có ngày bắt đầu gần nhất; sử dụng tiêu chí phụ ổn định nếu trùng ngày bắt đầu.
-- Nếu không có năm nào đang diễn ra, hệ thống không có năm hiện hành nhưng vẫn cho phép tra cứu dữ liệu cũ.
-- Backend kiểm tra khi đăng nhập hoặc tải dữ liệu năm học, không cần xây dựng scheduler riêng.
-- Thao tác chuyển năm phải đảm bảo transaction, tính nhất quán và không ghi nhật ký trùng khi không có thay đổi.
+Được phép tổ chức lại documentation theo các nhóm:
 
-### 2.3. Quản lý học kỳ
+- overview/: Tổng quan, yêu cầu và danh sách chức năng.
+- features/: Tài liệu chi tiết theo từng chức năng.
+- architecture/: Kiến trúc, database, API và phân quyền.
+- setup/: Hướng dẫn cài đặt và vận hành.
+- development/: Quy ước và hướng dẫn phát triển.
+- testing/: Chiến lược và ma trận kiểm thử toàn hệ thống.
+- status.md: Tiến độ và trạng thái các chức năng.
+- README.md: Trang chủ và mục lục tài liệu.
 
-- Mặc định tự động tạo hai học kỳ khi thêm năm học.
-- Cho phép chỉnh sửa ngày học kỳ theo quy tắc nghiệp vụ hiện có.
-- Khoảng thời gian học kỳ phải nằm trong năm học.
-- Hai học kỳ không được chồng lấn.
-- Không làm mất hoặc sai lệch dữ liệu liên quan khi chỉnh sửa.
+Có thể điều chỉnh cấu trúc trên nếu phù hợp hơn với repository thực tế. Không tạo thư mục hoặc file rỗng không cần thiết.
 
-### 2.4. Xóa năm học
+## 4. Hoàn thiện tài liệu F2.1
 
-- Chỉ cho phép xóa vĩnh viễn khi năm học không hiện hành và chưa có dữ liệu nghiệp vụ phụ thuộc.
-- Kiểm tra đầy đủ ràng buộc trước khi xóa.
-- Hiển thị lý do cụ thể nếu không thể xóa.
-- Giữ nguyên cơ chế xử lý học kỳ phụ thuộc nếu phù hợp với ràng buộc hiện tại.
+Tập trung tài liệu tại documentation/features/F2.1-school-years/ gồm:
 
-### 2.5. Nhật ký thao tác
+### README.md
 
-Bổ sung nhật ký cho:
-
-- Thêm năm học.
-- Sửa năm học.
-- Xóa năm học.
-- Chuyển năm hiện hành thủ công.
-- Chuyển năm hiện hành tự động.
-
-Phân biệt thao tác do người dùng và hệ thống thực hiện. Tận dụng cơ chế audit log hiện có.
-
-## 3. Liên kết với các chức năng khác
-
-Kiểm tra các phụ thuộc trực tiếp của năm học với:
-
-- Quản lý học kỳ.
-- Quản lý lớp học.
-- Quản lý học sinh và xếp lớp.
-- Phân công chủ nhiệm.
-- Quản lý điểm danh.
-- Báo cáo chuyên cần.
-- Dashboard.
-- Nhập Excel.
-
-Khi chuyển năm hiện hành:
-
-- Không xóa, di chuyển hoặc thay đổi dữ liệu lịch sử.
-- Cập nhật phạm vi dữ liệu mặc định tại các chức năng đang sử dụng năm hiện hành.
-- Xử lý an toàn trường hợp không có năm hiện hành.
-- Cho phép tra cứu và xuất báo cáo năm học cũ, giữ nguyên các giới hạn chỉnh sửa nghiệp vụ hiện có.
-- Hỗ trợ sao chép cấu trúc lớp từ năm trước khi Admin chủ động yêu cầu, không sao chép học sinh, GVCN hoặc điểm danh.
-- Xếp lớp học sinh năm mới vẫn thực hiện thủ công.
-
-Không refactor các chức năng liên quan ngoài phạm vi cần thiết.
-
-## 4. Cải tiến giao diện
-
-Giữ nguyên phong cách thiết kế hiện tại.
-
-- Giữ bốn thẻ thống kê.
-- Thêm STT vào bảng.
-- Phân biệt rõ năm hiện hành và trạng thái thời gian.
-- Bổ sung bộ lọc năm hiện hành.
-- Tự sinh mã năm học.
-- Đề xuất ngày bắt đầu và kết thúc phù hợp.
-- Vô hiệu hóa các trường không được phép chỉnh sửa, kèm giải thích.
-- Hiển thị cảnh báo chồng lấn năm học.
-- Hiển thị các thao tác phù hợp với trạng thái và quyền.
-- Cải thiện thông báo xác nhận xóa và chuyển năm hiện hành.
-- Xử lý trạng thái loading, empty và error.
-- Loại bỏ lời gọi retryLoad() trùng lặp.
-- Đồng bộ trạng thái thời gian khi cần thiết.
-
-## 5. Tài liệu nghiệp vụ
-
-Trước khi sửa code, tạo hoặc cập nhật tài liệu nghiệp vụ Quản lý năm học trong documentation/design/.
-
-Nội dung:
-
-- Mục đích và phạm vi.
+- Tổng quan và mục đích.
+- Phạm vi chức năng.
+- Tác nhân và quyền hạn.
 - Danh sách chức năng con.
+- Sơ đồ Use Case.
+- Mối liên hệ với các chức năng khác.
+- Liên kết đến các tài liệu chi tiết.
+
+### business-rules.md
+
 - Luồng nghiệp vụ chính và ngoại lệ.
-- Quy tắc nghiệp vụ.
+- Quy tắc nghiệp vụ có mã định danh.
 - Validation.
-- Chuyển đổi trạng thái.
-- Phân quyền.
-- Quan hệ dữ liệu và chức năng phụ thuộc.
-- Các quyết định nghiệp vụ đã thống nhất.
+- Quy tắc thêm, sửa, xóa.
+- Quản lý học kỳ.
+- Trạng thái và năm hiện hành.
+- Tự động chuyển năm hiện hành.
+- Sao chép cấu trúc lớp.
+- Ràng buộc và ảnh hưởng dữ liệu.
+- Nhật ký thao tác.
 
-Đánh mã quy tắc theo dạng SY-BR-001.
+Phản ánh đầy đủ các thay đổi mới nhất của F2.1.1.
 
-Ưu tiên bảng biểu, sơ đồ Mermaid và nội dung ngắn gọn.
+### user-guide.md
 
-## 6. Xây dựng bộ Test Case
+- Hướng dẫn sử dụng theo từng thao tác.
+- Giải thích các trường dữ liệu.
+- Điều kiện thực hiện thao tác.
+- Ví dụ thực tế.
+- Các thông báo lỗi thường gặp và cách xử lý.
 
-Tạo hoặc cập nhật documentation/testing/test-cases/school-years.md trước khi triển khai.
+Viết bằng ngôn ngữ dễ hiểu, hạn chế thuật ngữ kỹ thuật.
 
-Bao phủ các nhóm:
+### technical-design.md
 
-1. Hiển thị, tìm kiếm, lọc, phân trang.
-2. Thêm năm học.
-3. Chỉnh sửa năm học.
-4. Xóa năm học.
-5. Validation và giá trị biên.
-6. Năm học chồng lấn.
-7. Trạng thái thời gian.
-8. Đặt năm hiện hành thủ công.
-9. Chuyển năm hiện hành tự động.
-10. Không có năm hiện hành.
-11. Nhiều năm cùng đang diễn ra.
-12. Khởi tạo và chỉnh sửa học kỳ.
-13. Phân quyền Admin/GVCN.
-14. Nhật ký thao tác.
-15. Toàn vẹn dữ liệu.
-16. Kiểm thử liên chức năng.
-17. Thao tác đồng thời và xử lý lỗi.
+- Kiến trúc xử lý chức năng.
+- API và phân quyền.
+- Bảng dữ liệu và quan hệ liên quan.
+- Luồng xử lý frontend – backend – database.
+- Transaction và ràng buộc dữ liệu.
+- Danh sách file mã nguồn quan trọng, có liên kết tương đối.
+- Các chức năng phụ thuộc.
 
-Mỗi Test Case có:
+### test-cases.md
 
-- ID dạng SY-TC-001.
-- Mã quy tắc nghiệp vụ liên quan.
-- Tên trường hợp kiểm thử.
-- Điều kiện tiên quyết.
-- Dữ liệu đầu vào.
-- Các bước thực hiện.
-- Kết quả mong đợi.
-- Mức độ ưu tiên P0–P3.
-- Trạng thái kiểm thử.
+- Giữ đầy đủ bộ Test Case hiện tại.
+- Đồng bộ với quy tắc nghiệp vụ mới nhất.
+- Giữ mã định danh để truy xuất.
+- Loại bỏ trường hợp trùng lặp hoặc không còn áp dụng, ghi rõ lý do nếu cần.
 
-Không giới hạn số lượng Test Case một cách tùy ý. Ưu tiên bao phủ nghiệp vụ và các trường hợp rủi ro cao, tránh trùng lặp.
+### test-results.md
 
-## 7. Triển khai và kiểm thử
+- Tổng hợp kết quả kiểm thử thực tế.
+- Phân biệt Unit, Integration, E2E và Manual Test.
+- Phân biệt API mock và MySQL thực tế.
+- Ghi rõ các trường hợp chưa kiểm thử hoặc chưa nghiệm thu.
+- Không tự tạo kết quả PASS.
 
-Sau khi hoàn thành tài liệu nghiệp vụ và Test Case:
+## 5. Quy chuẩn trình bày
 
-- Cập nhật frontend và backend.
-- Tận dụng cấu trúc testing hiện có.
-- Viết Unit Test cho logic ngày tháng và xác định năm hiện hành.
-- Viết Integration Test cho API, phân quyền, transaction và ràng buộc dữ liệu.
-- Viết Playwright E2E Test cho các luồng người dùng quan trọng.
-- Lưu mã nguồn kiểm thử trong tests/.
-- Kiểm thử hồi quy các chức năng phụ thuộc.
-- Kiểm tra build, lint và git diff --check.
+- Sử dụng tiếng Việt, thuật ngữ kỹ thuật nhất quán.
+- Markdown chuẩn, heading phân cấp rõ ràng.
+- Ưu tiên bảng biểu, Mermaid và ví dụ minh họa khi hữu ích.
+- Nội dung dễ đọc trên GitHub và VS Code Markdown Preview.
+- Không sử dụng đường dẫn tuyệt đối phụ thuộc máy cá nhân.
+- Không sao chép toàn bộ mã nguồn vào tài liệu.
+- Không lặp lại cùng một quy tắc nghiệp vụ ở nhiều file; sử dụng liên kết tham chiếu.
+- Phân biệt rõ chức năng đã triển khai, hạn chế hiện tại và đề xuất tương lai.
+- Không lưu prompt, nội dung hội thoại hoặc kế hoạch đã hết giá trị trong tài liệu chính thức.
+- Không đưa thông tin bí mật hoặc dữ liệu nhạy cảm vào tài liệu.
 
-Chỉ thực hiện kiểm thử ghi dữ liệu trên database kiểm thử độc lập. Nếu chưa có môi trường phù hợp, đánh dấu BLOCKED cho các trường hợp chưa thể chạy.
+## 6. Dọn dẹp và đồng bộ
 
-Phân biệt rõ kết quả kiểm thử với API mock và backend/MySQL thực tế.
+- Xóa tài liệu cũ sau khi xác nhận nội dung cần thiết đã được hợp nhất.
+- Cập nhật toàn bộ liên kết bị ảnh hưởng do đổi tên hoặc di chuyển file.
+- Cập nhật README gốc và README của documentation.
+- Cập nhật test matrix và status.md.
+- Kiểm tra liên kết Markdown và sơ đồ Mermaid.
+- Đảm bảo AI có thể tìm đến tài liệu cần thiết từ documentation/README.md.
+- Sử dụng cấu trúc tài liệu F2.1 làm mẫu cho các chức năng tiếp theo.
 
-## 8. Cập nhật kết quả
+## 7. Giới hạn phạm vi
 
-Cập nhật:
+- Chỉ thay đổi tài liệu và cấu trúc tài liệu.
+- Không sửa mã nguồn frontend, backend, database hoặc mã kiểm thử.
+- Không mở rộng nghiệp vụ F2.1.
+- Chưa viết lại chi tiết các chức năng khác.
+- Không tự commit.
 
-- Tài liệu nghiệp vụ Quản lý năm học.
-- Bộ Test Case.
-- documentation/testing/test-results/.
-- Test matrix.
-- Danh sách lỗi nếu có.
-- documentation/status.md.
-- Các README liên quan nếu cần.
+## 8. Output
 
-Không đánh dấu PASS cho Test Case chưa thực thi.
+Báo cáo tối đa 200 từ, kèm cây thư mục documentation sau khi chuẩn hóa:
 
-## 9. Giới hạn phạm vi
+- Các tài liệu đã tạo, cập nhật, di chuyển và xóa.
+- Lý do thay đổi cấu trúc.
+- Nội dung đã hợp nhất.
+- Kết quả kiểm tra liên kết.
+- Trạng thái cuối cùng của F2.1.
+- Những vấn đề còn tồn tại.
 
-- Chỉ tập trung F2.1 – Quản lý năm học.
-- Không thay đổi schema nếu chưa được phê duyệt.
-- Không reset database phát triển.
-- Không sửa các chức năng không liên quan.
-- Không tạo tài liệu trùng lặp.
-- Nếu phát hiện quy tắc nghiệp vụ mâu thuẫn hoặc cần thay đổi lớn, báo cáo trước khi thực hiện.
-- Không tự động commit.
-
-## 10. Output
-
-Tối đa 200 từ, báo cáo:
-
-- Các nội dung đã cải tiến.
-- Các file đã tạo hoặc sửa.
-- Tài liệu đã cập nhật.
-- Tổng số Test Case.
-- Số lượng PASS, FAIL, BLOCKED, NOT RUN.
-- Kết quả build và kiểm thử hồi quy.
-- Các thao tác cần kiểm tra thủ công.
-- Vấn đề còn tồn tại.
-
-Không in toàn bộ mã nguồn, diff hoặc nội dung tài liệu trong chat.
+Không in toàn bộ nội dung tài liệu hoặc diff trong chat

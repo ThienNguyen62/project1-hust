@@ -19,28 +19,6 @@ Ngoài health và đăng nhập, các màn hình quản lý cần phiên hợp l
 
 ## Ví dụ quản lý năm học
 
-API chạy tại `http://localhost:3000`. Các route dưới `/api/academic-years` yêu cầu phiên Admin. Xem [luồng xác thực](../note/accounts.md#login).
-
-| Phương thức | Đường dẫn | Kết quả thành công |
-| --- | --- | --- |
-| `GET` | `/api/health` | `200` và trạng thái API. Route này không truy vấn MySQL. |
-| `GET` | `/api/academic-years` | `200` và danh sách năm học trong `data` |
-| `POST` | `/api/academic-years` | `201` và bản ghi vừa tạo trong `data` |
-| `PUT` | `/api/academic-years/:id` | `200` và bản ghi vừa cập nhật trong `data` |
-| `DELETE` | `/api/academic-years/:id` | `200` và ID đã xóa trong `data.id` |
-
-Ví dụ JSON cho yêu cầu tạo:
-
-```json
-{
-  "code": "2026-2027",
-  "startDate": "2026-09-05",
-  "endDate": "2027-05-31",
-  "note": "Năm học mẫu",
-  "createSemesters": true
-}
-```
-
-Khi sửa, gửi `code`, `startDate`, `endDate` và `note` nếu cần giữ hoặc cập nhật ghi chú. Chức năng tạo học kỳ áp dụng khi tạo năm học. Bản ghi trả về gồm `id`, `code`, `startDate`, `endDate`, `note` và `semesterCount`. Những lỗi thường gặp gồm `400` khi dữ liệu sai, `404` khi năm học không tồn tại và `409` khi trùng mã hoặc xung đột dữ liệu liên quan.
+[Thiết kế F2.1](../features/F2.1-school-years/technical-design.md) tập hợp các phương thức, đường dẫn, ví dụ JSON, phản hồi và lỗi khi lưu. Xem thêm [luồng xác thực](../note/accounts.md#login).
 
 [Trang chính](../../README.md)

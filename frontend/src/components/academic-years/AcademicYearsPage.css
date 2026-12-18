@@ -61,6 +61,7 @@
 .academic-years-filters select { width: auto; }
 .academic-years-status { display: inline-block; padding: 2px 8px; border-radius: 6px; background: #eeeaf5; }
 .academic-years-status[data-status="active"] { background: #e2f5e9; color: #175937; }
+.academic-years-status[data-status="future"] { background: #e8effc; color: #284b80; }
 .academic-years-status[data-status="upcoming"] { background: #fff2db; color: #79440e; }
 .academic-years-note-cell { min-width: 8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .academic-years-dialog {
@@ -84,3 +85,17 @@
 .academic-years-row-actions { white-space: nowrap; }
 .academic-years-row-actions button { margin: 0 4px 0 0; padding: 4px 8px; }
 .academic-years-row-actions button:last-child { background: #fbecef; color: #9a2235; }
+
+.academic-years-row-actions small { display: block; white-space: normal; margin-top: 4px; color: #645e76; }
+.academic-years .year-warning { padding: 10px; background: #fff4d8; color: #754508; border-radius: 8px; }
+.academic-years :disabled { cursor: not-allowed; opacity: .65; }
+.academic-years-table { max-width: 100%; overflow-x: auto; }
+.academic-years > .academic-years-card { min-width: 0; }
+
+.academic-years-fields input:disabled {
+  background: #f1eff6;
+  color: #534c65;
+  border-color: #d6d1e2;
+  opacity: 1;
+}
+.academic-years-dialog [id^="year-"] { font-size: .9rem; color: #645e76; }

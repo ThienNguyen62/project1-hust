@@ -41,7 +41,8 @@ const app = express();
 
 const accounts = new AccountRepository(getPool);
 const permissions = new PermissionRepository(getPool);
-const auth = createAuthController(new AuthService(accounts), accounts, clientOrigin, permissions);
+const currentYear = new CurrentYearService(permissions);
+const auth = createAuthController(new AuthService(accounts), accounts, clientOrigin, permissions, currentYear);
 const classrooms = new ClassroomRepository(getPool);
 const dashboard = new DashboardService(new DashboardRepository(getPool, classrooms));
 
@@ -53,7 +54,7 @@ app.use('/api/management', managementRouter({
   accounts: new AccountService(permissions, accounts),
   reports: new ReportService(new ReportRepository(getPool)),
   logs: new AuditLogRepository(getPool),
-  currentYear: new CurrentYearService(permissions),
+  currentYear,
 }));
 app.use('/api', createAuthRouter(auth));
 app.use('/api', permissionRouter(new PermissionService(permissions), auth));

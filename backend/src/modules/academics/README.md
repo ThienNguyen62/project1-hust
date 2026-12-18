@@ -1,6 +1,6 @@
 # Năm học, học kỳ và lớp
 
-[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/note/school.md#academic-years)
+[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/features/F2.1-school-years/README.md)
 
 ## Luồng xử lý
 

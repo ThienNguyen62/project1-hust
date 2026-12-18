@@ -1,6 +1,6 @@
 # Khởi chạy dự án
 
-[Trang chính](../README.md) · [Cài đặt lần đầu](development/local.md) · [Hướng dẫn thủ công ban đầu](development/manual-start.md)
+[Trang chính](../README.md) · [Cài đặt lần đầu](development/local.md) · [Kiểm tra thủ công từng thành phần](development/manual-start.md)
 
 Từ thư mục chứa [start.ps1](../start.ps1), chọn một cách chạy trong PowerShell.
 

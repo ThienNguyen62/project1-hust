@@ -1,3 +1,5 @@
+> **Bản lưu lịch sử, ngoài tài liệu chính thức.** Xem [mục lục hiện hành](../README.md) và [bối cảnh thiết kế](../design/interface-reference.md).
+
 > Tài liệu kế hoạch ban đầu. Xem [ghi chú xác thực](../note/accounts.md#login) để tra luồng hiện tại dùng MySQL.
 
 Kế hoạch học và xây dựng chức năng đăng nhập

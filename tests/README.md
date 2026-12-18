@@ -30,12 +30,24 @@ Nếu frontend đã cài đủ theo lockfile, bỏ qua dòng đầu. Playwright 
 | fixtures/ | Dữ liệu mẫu đã loại thông tin cá nhân |
 | helpers/ | Hàm dùng chung cho nhiều bài thử |
 
-T1 chỉ chạy E2E. Chưa chọn runner cho Unit và Integration. [Bộ HTTP cũ](../backend/test/README.md) nằm riêng và có thao tác ghi MySQL.
+## F2.1 · Năm học
+
+Chạy từ gốc dự án sau khi cài phụ thuộc của backend, frontend và tests bằng lockfile. Dùng Node 24, Chrome và MySQL Server 8.0 ở thư mục mặc định trên Windows.
+
+```powershell
+node --test tests/unit/school-years.test.js
+node --test tests/integration/school-years.test.js
+npm.cmd --prefix tests run e2e -- --workers=1
+```
+
+Node test runner chạy logic ngày và HTTP. Integration tạo instance MySQL tạm chỉ nghe loopback, cổng ngẫu nhiên 34000–35999. Helper kiểm tra thư mục dữ liệu và cổng trước khi nạp schema, ghi dữ liệu và đóng instance. Không cần chạy seed. Lỗi `test rollback` được gây ra có chủ đích để kiểm tra giao dịch. Playwright dùng API mô phỏng.
+
+[Kết quả F2.1](../documentation/features/F2.1-school-years/test-results.md). [Bộ HTTP cũ](../backend/test/README.md) nằm riêng và có thao tác ghi MySQL.
 
 Khi sửa lỗi, viết ca tái hiện trước. Khi thêm chức năng, xác định đầu vào, quyền và kết quả mong đợi. Chọn tầng phù hợp, dùng dữ liệu độc lập và ưu tiên locator theo vai trò hoặc nhãn. Chạy riêng ca mới, chạy hồi quy, sau đó ghi môi trường và giới hạn trong [tài liệu kiểm thử](../documentation/testing/README.md).
 
 ## Bảo vệ dữ liệu
 
-Smoke test chỉ tải frontend, chặn API và yêu cầu HTTP ngoài nguồn. Với API mô phỏng, dùng Playwright route trả dữ liệu mẫu và chặn các API chưa khai báo. Không suy ra backend đã đúng từ kết quả này. Khi kiểm thử backend thật, chỉ chạy ca ghi sau khi xác nhận môi trường và database thử riêng có thể khôi phục. T1 chưa thiết lập database thử.
+Smoke test chỉ tải frontend, chặn API và yêu cầu HTTP ngoài nguồn. Với API mô phỏng, dùng Playwright route trả dữ liệu mẫu và chặn các API chưa khai báo. Không suy ra backend đã đúng từ kết quả này. Khi kiểm thử backend thật, chỉ chạy ca ghi sau khi xác nhận môi trường và database thử riêng có thể khôi phục. F2.1 tự tạo database thử dùng một lần.
 
 Dùng biến môi trường cho thông tin riêng. Nếu cần lưu phiên, đặt trong `tests/.auth/`. Không commit phiên đăng nhập, báo cáo, trace hay dữ liệu thật.

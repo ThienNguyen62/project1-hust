@@ -6,6 +6,10 @@
 
 Máy mới cần [cài đặt và cấu hình](documentation/development/local.md). Để kiểm tra nhanh giao diện, xem [hướng dẫn Playwright](tests/README.md).
 
+## Quản lý năm học
+
+[Hồ sơ F2.1](documentation/features/F2.1-school-years/README.md) · [Hướng dẫn Admin](documentation/features/F2.1-school-years/user-guide.md) · [Kết quả kiểm thử](documentation/features/F2.1-school-years/test-results.md)
+
 ## Khởi chạy
 
 Sau khi cài đặt, mở PowerShell tại thư mục chứa [start.ps1](start.ps1) và chạy

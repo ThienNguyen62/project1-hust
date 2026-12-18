@@ -2,7 +2,7 @@
 
 # Chạy và kiểm tra frontend
 
-Phần đầu hướng dẫn frontend; phần Backend bên dưới hướng dẫn kiểm tra API riêng, chưa cần SQL Server.
+Phần đầu hướng dẫn frontend; phần Backend bên dưới hướng dẫn kiểm tra API riêng, không cần dữ liệu nghiệp vụ.
 
 Điều kiện: đã hoàn thành [setup_frontend.md](../setup/setup_frontend.md). Đây là kiểm tra thủ công, lint và build; project hiện chưa có script `npm test`.
 
@@ -87,7 +87,7 @@ Nhấn Ctrl+C trong từng terminal đang chạy dev hoặc preview.
 - [ ] Preview của bản production hoạt động.
 - [ ] Đã dừng các server sau khi kiểm tra.
 
-Nếu gặp lỗi cài đặt, xem [setup_frontend.md](../setup/setup_frontend.md). Không cần chạy backend hoặc SQL Server cho các bước trên.
+Nếu gặp lỗi cài đặt, xem [setup_frontend.md](../setup/setup_frontend.md). Không cần chạy backend hoặc MySQL cho các bước trên.
 
 # Chạy và kiểm tra backend
 
@@ -204,7 +204,7 @@ Nhấn Ctrl+C trong terminal backend. Lần sau chỉ cần vào backend và ch�
 - [ ] CORS trả origin đúng, frontend development đọc được API.
 - [ ] Đã dừng server sau khi test.
 
-Kiểm tra ngày 14/11/2026: package, health 200, JSON response, dotenv, CORS, route 404 và JSON sai 400 đều đạt bằng Node fetch/assert trên cổng tạm; server thử nghiệm đã đóng. Kiểm tra browser CORS ở trên dành cho người dùng thực hiện. Backend chưa có script npm test và chưa kết nối SQL Server.
+Kiểm tra ngày 14/11/2026: package, health 200, JSON response, dotenv, CORS, route 404 và JSON sai 400 đều đạt bằng Node fetch/assert trên cổng tạm; server thử nghiệm đã đóng. Kiểm tra browser CORS ở trên dành cho người dùng thực hiện. Đây là kết quả lịch sử khi chưa tích hợp cơ sở dữ liệu. Xem [thiết lập MySQL hiện hành](../setup/setup_database.md).
 
 # Chạy frontend kết nối backend
 
