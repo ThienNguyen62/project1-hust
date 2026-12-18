@@ -8,7 +8,7 @@ Máy mới cần [cài đặt và cấu hình](documentation/development/local.m
 
 ## Quản lý năm học
 
-[Hồ sơ F2.1](documentation/features/F2.1-school-years/README.md) · [Hướng dẫn Admin](documentation/features/F2.1-school-years/user-guide.md) · [Kết quả kiểm thử](documentation/features/F2.1-school-years/test-results.md)
+[Hồ sơ F2.3 · Lớp học](documentation/features/F2.3-classrooms/README.md) · [Hồ sơ F2.1](documentation/features/F2.1-school-years/README.md) · [Hướng dẫn Admin](documentation/features/F2.1-school-years/user-guide.md) · [Kết quả kiểm thử](documentation/features/F2.1-school-years/test-results.md)
 
 ## Khởi chạy
 

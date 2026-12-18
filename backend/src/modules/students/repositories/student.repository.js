@@ -1,3 +1,4 @@
+import { schoolDay } from '../../academics/services/current-year.service.js';
 // Truy vấn và cập nhật hồ sơ học sinh, lọc danh sách theo lớp và thời gian phân công của giáo viên.
 export class StudentRepository {
   constructor(getPool) {
@@ -5,10 +6,18 @@ export class StudentRepository {
   }
 
   async list({ yearId = null, classroomId = null } = {}) {
+    const today = schoolDay();
     const [rows] = await this.getPool().execute(
       `SELECT HocSinhID AS id, MaHocSinh AS code, HoTen AS name,
               DATE_FORMAT(NgaySinh, '%Y-%m-%d') AS birthDate,
-              GioiTinh AS gender, DiaChi AS address
+              GioiTinh AS gender, DiaChi AS address,
+              CASE WHEN EXISTS (
+                SELECT 1 FROM XEP_LOP e
+                JOIN LOP_HOC c ON c.LopHocID = e.LopHocID
+                JOIN NAM_HOC n ON n.NamHocID = c.NamHocID
+                WHERE e.HocSinhID = h.HocSinhID AND ? BETWEEN n.TuNgay AND n.DenNgay
+                  AND e.TuNgay <= ? AND (e.DenNgay IS NULL OR e.DenNgay > ?)
+              ) THEN 'Đang học' ELSE 'Chưa xếp lớp' END AS enrollmentStatus
        FROM HOC_SINH h
        WHERE (? IS NULL AND ? IS NULL) OR EXISTS (
          SELECT 1 FROM XEP_LOP x
@@ -18,7 +27,7 @@ export class StudentRepository {
            AND (? IS NULL OR l.LopHocID = ?)
        )
        ORDER BY MaHocSinh`,
-      [yearId, classroomId, yearId, yearId, classroomId, classroomId],
+      [today, today, today, yearId, classroomId, yearId, yearId, classroomId, classroomId],
     );
     return rows;
   }

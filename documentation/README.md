@@ -4,6 +4,8 @@
 
 ## Hồ sơ chức năng
 
+[F2.3 · Quản lý lớp học](features/F2.3-classrooms/README.md) · [Kiểm thử](features/F2.3-classrooms/test-results.md)
+
 **[F2.1 · Quản lý năm học](features/F2.1-school-years/README.md)** bao gồm cập nhật F2.1.1. Đã có kết quả tự động, còn chờ nghiệm thu thủ công.
 
 | Bạn cần | Đọc trực tiếp |
@@ -28,7 +30,7 @@
 | Nhóm | Chức năng |
 | --- | --- |
 | Trang chủ | [Dashboard và thanh điều hướng](note/core.md#dashboard) · [Đăng nhập](note/accounts.md#login) |
-| Nhà trường | [Năm học](features/F2.1-school-years/README.md) · [Học kỳ](note/school.md#semesters) · [Lớp](note/school.md#classrooms) |
+| Nhà trường | [Năm học](features/F2.1-school-years/README.md) · [Học kỳ](note/school.md#semesters) · [Lớp](features/F2.3-classrooms/README.md) |
 | Học sinh | [Hồ sơ](note/students.md#profiles) · [Xếp và chuyển lớp](note/students.md#enrollment) · [Điểm danh](note/attendance.md) |
 | Giáo viên | [Hồ sơ](note/teachers.md#profiles) · [Phân công chủ nhiệm](note/teachers.md#homeroom) |
 | Quản trị hệ thống | [Phân quyền](note/accounts.md#permissions) · [Tài khoản và nhật ký](note/management.md) |

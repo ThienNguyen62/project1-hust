@@ -3,6 +3,14 @@ import { Router } from 'express';
 import { readId } from '../../../shared/validators/input.validator.js';
 import { recordRouter } from '../../../shared/http/record.routes.js';
 
+import { workbook } from '../../../shared/http/response.js';
+import { exportStudents } from '../../excel/services/export.service.js';
+
+const listFilters = ({ yearId, classroomId }) => ({
+  yearId: yearId === undefined ? null : readId(yearId),
+  classroomId: classroomId === undefined ? null : readId(classroomId),
+});
+
 export function studentRouter(service, auth) {
   const router = Router();
   router.get('/homeroom/students', auth.requireSession, auth.requirePermission('students.read'), async (req, res, next) => {
@@ -15,11 +23,8 @@ export function studentRouter(service, auth) {
       res.status(error.recordStatus).json({ message: error.message });
     }
   });
-  router.use(recordRouter('/students', service, {
-    listFilters: ({ yearId, classroomId }) => ({
-      yearId: yearId === undefined ? null : readId(yearId),
-      classroomId: classroomId === undefined ? null : readId(classroomId),
-    }),
-  }));
+  router.get('/students/excel', workbook(req =>
+    exportStudents(service, listFilters(req.query), req.query.search)));
+  router.use(recordRouter('/students', service, { listFilters }));
   return router;
 }

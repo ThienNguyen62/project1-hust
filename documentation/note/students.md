@@ -8,6 +8,18 @@
 
 ## F3.1 Quản lý hồ sơ học sinh
 
+**HS-BR-01.** Trạng thái phản ánh ngày tải danh sách theo giờ Việt Nam. Đang học khi có lớp bất kỳ trong năm còn hiệu lực và ngày bắt đầu xếp lớp không sau hôm nay, ngày kết thúc để trống hoặc sau hôm nay. Các trường hợp khác hiển thị Chưa xếp lớp. Lọc lịch sử không thay đổi mốc tính trạng thái.
+
+**HS-BR-02.** Admin cuộn ngang trong bảng để xem đủ địa chỉ, trạng thái và thao tác. Chọn **Xuất Excel** để tải toàn bộ kết quả theo năm, lớp và từ khóa, kể cả các trang sau. Tệp không chứa cột thao tác.
+
+| Ca ưu tiên cao | Điều kiện và thao tác | Kỳ vọng |
+|---|---|---|
+| HS-TC-01 · HS-BR-01 | Xếp lớp bắt đầu hôm nay, kết thúc hôm nay, chưa xếp | Lần lượt Đang học, Chưa xếp lớp, Chưa xếp lớp |
+| HS-TC-02 · HS-BR-02 | Admin lọc năm, lớp và tên, xuất trên 10 dòng. Thử thêm khách và GVCN | Đủ 7 cột, đúng trạng thái, từ chối 401 và 403 |
+| HS-TC-03 · HS-BR-02 | Xem địa chỉ dài, cuộn bảng và tải tệp | Dòng không ngắt, trang không tràn, tải được xlsx |
+
+Cột STT đứng trước Mã học sinh, đánh số liên tục qua các trang và bắt đầu từ 1 trong kết quả đã lọc.
+
 Admin mở **Học sinh → Quản lý học sinh** tại `/dashboard#/tac-vu/3`. Danh sách tìm theo mã hoặc họ tên, không phân biệt hoa thường và hiển thị 10 dòng mỗi trang. Thêm, sửa và xác nhận xóa dùng hộp thoại. Danh sách tự tải lại sau khi lưu.
 
 ### Luồng và hợp đồng API

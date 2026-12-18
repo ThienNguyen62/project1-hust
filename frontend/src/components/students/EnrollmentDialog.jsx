@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { requestSchoolRecords } from '../../api/school-records.js'
 
-export default function EnrollmentDialog({ student, onClose, transfer = false }) {
+export default function EnrollmentDialog({ student, onClose, onSaved, transfer = false }) {
   const dialog = useRef(null)
   const path = `/students/${student.id}/enrollments`
   const [years, setYears] = useState([])
@@ -69,6 +69,7 @@ export default function EnrollmentDialog({ student, onClose, transfer = false })
         ...enrollment, classroomCode: classroom.code, classroomName: classroom.name, yearCode: year.code,
       }].sort((a, b) => b.startDate.localeCompare(a.startDate) || b.id - a.id))
       if (transfer) setSourceId('')
+      onSaved?.()
       setNotice(transfer ? 'Đã chuyển lớp cho học sinh.' : 'Đã xếp lớp cho học sinh.')
     } catch (failure) {
       setError(failure.message)

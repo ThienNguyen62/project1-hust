@@ -23,7 +23,7 @@
   background: #e4edff; color: var(--classroom-blue);
 }
 .classrooms-summary dd { margin: 0; font-size: 1.75rem; font-weight: 750; }
-.classrooms-filters { grid-template-columns: 2fr 1fr 1.2fr; }
+.classrooms-filters { grid-template-columns: minmax(210px, 2fr) 185px 132px minmax(145px, 1fr) 225px; }
 .classrooms-filters select, .classrooms-search, .classrooms-date input {
   min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid var(--classroom-border);
   border-radius: 9px; background: #fff; color: inherit; font: inherit;
@@ -32,8 +32,8 @@
 .classrooms-search input { width: 100%; min-width: 0; border: 0; background: transparent; font: inherit; }
 .classrooms-search:focus-within { outline: 2px solid var(--classroom-blue); }
 .classrooms-search input:focus { outline: 0; }
-.classrooms-date { width: fit-content; display: grid; gap: 5px; font-weight: 600; }
-.classrooms-date input { font-weight: 400; }
+.classrooms-date { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.classrooms-date input { flex: 1; font-weight: 400; }
 .classrooms .academic-years-table table { min-width: 635px; }
 .classrooms .academic-years-table :is(th, td) { padding: 12px; }
 .classrooms thead { background: #e0eaff; }
@@ -49,4 +49,38 @@
   .classrooms-search { grid-column: 1 / -1; }
   .classrooms-summary > div { padding: 10px; }
   .classrooms-summary svg { padding: 5px; }
+}
+
+.classrooms { container-type: inline-size; }
+.classrooms-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-left: auto; }
+.classrooms .classrooms-actions button { margin: 0; }
+.classrooms-actions button { width: 100%; height: 44px; padding: 0 12px; border-radius: 9px; font-weight: 700; }
+.classrooms-actions button:last-child { border: 1px solid #aac3f3; background: #eef4ff; color: #1748b3; }
+.classrooms button:disabled { opacity: .6; cursor: not-allowed; }
+.classrooms-filters > * { min-width: 0; }
+.class-detail[open] {
+  display: flex; flex-direction: column; width: min(46rem, calc(100% - 24px));
+  overflow: hidden; overflow-wrap: anywhere;
+}
+.class-detail-body { overflow: auto; overscroll-behavior: contain; padding: 2px; }
+.class-detail dl {
+  display: grid; grid-template-columns: 2fr 1fr 1.4fr; gap: 12px;
+  margin: 12px 0 16px; background: #f1f5ff; border-radius: 10px; padding: 14px;
+}
+.class-detail dt { font-size: .875rem; color: #52617a; }
+.class-detail dd { margin: 4px 0 0; font-weight: 600; }
+.class-detail table { width: 100%; text-align: left; border-collapse: collapse; margin-top: 14px; }
+.class-detail :is(th, td) { padding: 10px 8px; border-bottom: 1px solid var(--classroom-border); }
+.class-detail .academic-years-actions { margin-top: 14px; }
+@container (max-width: 980px) {
+  .classrooms-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .classrooms-search { grid-column: 1 / -1; }
+}
+@container (max-width: 490px) {
+  .classrooms-filters { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .classrooms-actions { width: 100%; }
+  .classrooms-actions button { padding: 0 4px; font-size: .875rem; }
+  .class-detail[open] { padding: 16px; }
+  .class-detail dl { grid-template-columns: 1fr 1fr; }
+  .class-detail :is(th, td) { padding: 8px 4px; font-size: .875rem; }
 }

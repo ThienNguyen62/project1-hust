@@ -1,6 +1,17 @@
 # Ma trận kiểm thử Version 1.0
 
-Ma trận hiện bao phủ [F2.1 và F2.1.1](../features/F2.1-school-years/README.md). Các chức năng khác chưa có số liệu tổng hợp tại đây. Mỗi ca chỉ tính theo quy tắc chính, dù có thể kiểm tra nhiều bước.
+Ma trận hiện bao phủ [F2.1 và F2.1.1](../features/F2.1-school-years/README.md). Xem thêm F2.3 bên dưới. Mỗi ca chỉ tính theo quy tắc chính, dù có thể kiểm tra nhiều bước.
+
+## F2.3 · Quản lý lớp học · 18/12/2026
+
+[15 quy tắc](../features/F2.3-classrooms/business-rules.md) · [16 ca](../features/F2.3-classrooms/test-cases.md) · [Bằng chứng](../features/F2.3-classrooms/test-results.md)
+
+| Ca CL-TC | Tầng kiểm tra | Kết quả |
+|---|---|---|
+| 02, 05 | Unit | PASS |
+| 01, 03–04, 06–09, 12 | MySQL tạm và HTTP | PASS |
+| 10–11, 15–16 | Chrome mô phỏng API | PASS |
+| 13–14 | Hồi quy F2.1 và smoke | PASS |
 
 ## F2.1 · Quản lý năm học · 18/12/2026
 

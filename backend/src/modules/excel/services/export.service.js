@@ -70,3 +70,15 @@ export async function exportHomeroom(classrooms, { yearId, date, grade = '', sta
   })
   return book.xlsx.writeBuffer()
 }
+
+export async function exportStudents(service, filters, search = '') {
+  if (typeof search !== 'string') throw Object.assign(new Error('Từ khóa không hợp lệ.'), { status: 400 })
+  const keyword = search.trim().toLocaleLowerCase('vi')
+  const students = (await service.list(filters)).filter(row =>
+    [row.code, row.name].some(value => value.toLocaleLowerCase('vi').includes(keyword)))
+  const book = new ExcelJS.Workbook()
+  sheet(book, 'Học sinh', ['STT', 'Mã học sinh', 'Họ và tên', 'Ngày sinh', 'Giới tính', 'Địa chỉ', 'Trạng thái'],
+    students.map((row, i) => [i + 1, row.code, row.name, row.birthDate.split('-').reverse().join('/'),
+      row.gender, row.address || '—', row.enrollmentStatus]))
+  return book.xlsx.writeBuffer()
+}

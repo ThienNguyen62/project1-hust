@@ -1,0 +1,8 @@
+.student-list .records-layout { grid-template-columns: minmax(0, 1fr); }
+.student-list .academic-years-table { min-width: 0; overflow-x: auto; }
+.student-list .academic-years-table table { width: max-content; min-width: 100%; table-layout: auto; }
+.student-list .academic-years-table :is(th, td) { white-space: nowrap; }
+.student-list .academic-years-table td:nth-child(2) { font-weight: 700; }
+@container (min-width: 981px) {
+  .student-list .classrooms-filters { grid-template-columns: 2fr 1fr 1fr; }
+}

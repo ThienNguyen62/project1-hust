@@ -14,7 +14,8 @@ export class ClassroomService {
     return this.repository.list(yearId, date);
   }
 
-  async save(yearId, input, id) {
+  async save(yearId, input, id, actor) {
+    if (input?.yearId !== undefined && Number(input.yearId) !== yearId) throw recordError(400, 'Không thể thay đổi năm học của lớp.');
     const { code, name, grade } = input ?? {};
     const cleanCode = typeof code === 'string' ? code.trim() : '';
     const cleanName = typeof name === 'string' ? name.trim() : '';
@@ -23,7 +24,7 @@ export class ClassroomService {
       throw recordError(400, 'Nhập mã lớp tối đa 20 ký tự, tên lớp tối đa 60 ký tự và chọn khối 10, 11 hoặc 12.');
     }
     try {
-      const record = await this.repository.save(yearId, { code: cleanCode, name: cleanName, grade }, id);
+      const record = await this.repository.save(yearId, { code: cleanCode, name: cleanName, grade }, id, actor);
       if (!record) throw recordError(404, 'Không tìm thấy lớp học trong năm đã chọn.');
       return record;
     } catch (error) {
@@ -35,9 +36,9 @@ export class ClassroomService {
     }
   }
 
-  async remove(yearId, id) {
+  async remove(yearId, id, actor) {
     try {
-      if (!await this.repository.remove(yearId, id)) {
+      if (!await this.repository.remove(yearId, id, actor)) {
         throw recordError(404, 'Không tìm thấy lớp học trong năm đã chọn.');
       }
     } catch (error) {

@@ -4,7 +4,7 @@ import PaginatedTable from './PaginatedTable.jsx'
 
 export default function SchoolRecords({
   path, listPath = path, label, fields, toPayload, filter = () => true,
-  columns = fields, renderHeader, renderRowActions, formContext, filterKey,
+  columns = fields, renderHeader, renderRowActions, formContext, filterKey, readOnlyReason = '', numbered = false,
 }) {
   const [rows, setRows] = useState([])
   const [loading, setLoading] = useState(true)
@@ -62,27 +62,29 @@ export default function SchoolRecords({
   const visible = rows.filter(filter)
   const formTitle = action ? `${{ add: 'Thêm', edit: 'Sửa', delete: 'Xóa' }[action.mode]} ${label}` : ''
   const addButton = <button type="button" className="records-add" onClick={() => open('add')}
-    disabled={loading || Boolean(loadError)}>+ Thêm {label}</button>
+    title={readOnlyReason} disabled={loading || Boolean(loadError) || Boolean(readOnlyReason)}>+ Thêm {label}</button>
 
   return (
     <div className={renderHeader ? 'records-layout' : 'academic-years-card'}>
       {renderHeader ? renderHeader({ rows, addButton, loading, loadError }) : addButton}
       {notice && <p role="status">{notice}</p>}
+      {readOnlyReason && <p>{readOnlyReason}</p>}
       {loading && <p role="status">Đang tải danh sách…</p>}
       {loadError && <div><p role="alert">{loadError}</p><button type="button" onClick={reload}>Thử lại</button></div>}
       {!loading && !loadError && visible.length === 0 && <p>Không có {label} phù hợp.</p>}
       {!loading && !loadError && visible.length > 0 && (
         <PaginatedTable className="academic-years-table" rows={visible} filterKey={JSON.stringify([listPath, filterKey])}>
           {(shown) => <table>
-            <thead><tr>{columns.map((field) => <th key={field.name} scope="col">{field.label}</th>)}
+            <thead><tr>{numbered && <th scope="col">STT</th>}{columns.map((field) => <th key={field.name} scope="col">{field.label}</th>)}
               <th scope="col">Thao tác</th></tr></thead>
             <tbody>{shown.map((row) => (
               <tr key={row.id}>
+                {numbered && <td>{visible.indexOf(row) + 1}</td>}
                 {columns.map((field) => <td key={field.name}>{field.display?.(row[field.name]) ?? row[field.name]}</td>)}
                 <td className="academic-years-row-actions">
                   {renderRowActions?.(row)}
-                  <button type="button" onClick={() => open('edit', row)}>Sửa</button>
-                  <button type="button" onClick={() => open('delete', row)}>Xóa</button>
+                  <button type="button" title={readOnlyReason} disabled={Boolean(readOnlyReason)} onClick={() => open('edit', row)}>Sửa</button>
+                  <button type="button" title={readOnlyReason || row.deleteReason} disabled={Boolean(readOnlyReason || row.deleteReason)} onClick={() => open('delete', row)}>Xóa</button>
                 </td>
               </tr>
             ))}</tbody>
@@ -98,10 +100,11 @@ export default function SchoolRecords({
             <fieldset disabled={saving}>
               {action.mode === 'delete' ? <p>Bạn xác nhận xóa {label} {action.row.code ?? action.row.number}?</p> : (
                 <div className="academic-years-fields">
+                  {Boolean(action.row?.gradeLocked) && <><input type="hidden" name="grade" value={action.row.grade} /><p>Không thể đổi khối vì đã có xếp lớp hoặc điểm danh.</p></>}
                   {fields.map(({ name, label: fieldLabel, options, display: _display, required = true, ...input }) => (
                     <label key={name}>{fieldLabel}
                       {options ? (
-                        <select name={name} required={required} defaultValue={
+                        <select disabled={Boolean(name === "grade" && action.row?.gradeLocked)} name={name} required={required} defaultValue={
                           options.some(({ value }) => value === action.row?.[name]) ? action.row[name] : options[0].value
                         }>
                           {options.map(({ value, text }) => <option key={value} value={value}>{text}</option>)}

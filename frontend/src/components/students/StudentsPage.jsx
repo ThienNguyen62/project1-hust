@@ -1,3 +1,4 @@
+import './StudentsPage.css'
 import { useEffect, useState } from 'react'
 import SchoolRecords from '../shared/SchoolRecords.jsx'
 import Icon from '../shared/Icon.jsx'
@@ -24,6 +25,9 @@ function toPayload(form) {
 }
 
 export default function StudentsPage() {
+  const [revision, setRevision] = useState(0)
+  const [exporting, setExporting] = useState(false)
+  const [exportError, setExportError] = useState('')
   const [search, setSearch] = useState('')
   const [student, setStudent] = useState(null)
   const [years, setYears] = useState([])
@@ -37,6 +41,19 @@ export default function StudentsPage() {
   const query = new URLSearchParams()
   if (yearId) query.set('yearId', yearId)
   if (classroomId) query.set('classroomId', classroomId)
+  async function download() {
+    setExporting(true)
+    setExportError('')
+    const params = new URLSearchParams(query)
+    params.set('search', keyword)
+    try {
+      await requestSchoolRecords('/students/excel?' + params, { filename: 'hoc-sinh.xlsx' })
+    } catch {
+      setExportError('Không thể xuất Excel. Kiểm tra kết nối và thử lại.')
+    } finally {
+      setExporting(false)
+    }
+  }
   const listPath = query.size ? `/students?${query}` : '/students'
 
   useEffect(() => {
@@ -60,20 +77,27 @@ export default function StudentsPage() {
   }, [yearId, filterAttempt])
 
   return (
-    <section className="academic-years classrooms" aria-labelledby="students-heading">
-      <SchoolRecords key={listPath} path="/students" listPath={listPath} label="học sinh" fields={fields} toPayload={toPayload}
+    <section className="academic-years classrooms student-list" aria-labelledby="students-heading">
+      <SchoolRecords numbered key={listPath + ':' + revision} path="/students" listPath={listPath} label="học sinh" fields={fields} toPayload={toPayload}
+        columns={[...fields, { name: 'enrollmentStatus', label: 'Trạng thái' }]}
         filterKey={keyword}
         renderRowActions={(row) => <>
           <button type="button" onClick={() => setStudent({ row, transfer: false })}>Xếp lớp</button>
           <button type="button" onClick={() => setStudent({ row, transfer: true })}>Chuyển lớp</button>
         </>}
         filter={(row) => [row.code, row.name].some((value) => value.toLocaleLowerCase('vi').includes(keyword))}
-        renderHeader={({ addButton }) => (
+        renderHeader={({ addButton, loading, loadError }) => (
           <>
             <header className="classrooms-heading">
               <h1 id="students-heading"><Icon name="users" /> Quản lý học sinh</h1>
-              {addButton}
+              <div className="classrooms-actions">
+                {addButton}
+                <button type="button" disabled={loading || Boolean(loadError) || exporting} onClick={download}>
+                  {exporting ? 'Đang xuất…' : 'Xuất Excel'}
+                </button>
+              </div>
             </header>
+            {exportError && <p role="alert">{exportError}</p>}
             <div className="classrooms-filters">
               <label className="classrooms-search">
                 <Icon name="search" />
@@ -97,7 +121,7 @@ export default function StudentsPage() {
                 {classes.map(({ id, code, name }) => <option key={id} value={id}>{code} · {name}</option>)}
               </select>
             </div>
-            {yearId && <p>Kết quả gồm học sinh từng được xếp vào lớp trong năm đã chọn.</p>}
+            {yearId && <p>Danh sách theo lịch sử xếp lớp. Trạng thái tính theo hôm nay.</p>}
             {filterError && <div>
               <p role="alert">{filterError}</p>
               <button type="button" onClick={() => {
@@ -108,7 +132,7 @@ export default function StudentsPage() {
             </div>}
           </>
         )} />
-      {student && <EnrollmentDialog student={student.row} transfer={student.transfer} onClose={() => setStudent(null)} />}
+      {student && <EnrollmentDialog onSaved={() => setRevision(value => value + 1)} student={student.row} transfer={student.transfer} onClose={() => setStudent(null)} />}
     </section>
   )
 }

@@ -1,5 +1,29 @@
 # Tiến độ Project I
 
+## 18/12/2026 · F3.1 Số thứ tự học sinh
+
+[Danh sách học sinh](note/students.md#profiles) dùng cột STT của bảng chung. Kiểm tra trang hai từ 11 và kết quả tìm kiếm từ 1.
+
+## 18/12/2026 · Căn hàng nút F2.3
+
+Đã bỏ khoảng cách trên khác nhau giữa hai nút. [CL-TC-16](features/F2.3-classrooms/test-results.md) đạt trên Chrome mô phỏng API. Còn chờ kiểm tra thiết bị thật.
+
+## 18/12/2026 · Giao diện lớp học
+
+Đã căn phải nhóm nút, sắp lại bộ lọc, bỏ cột năm và chuyển chi tiết vào [hộp thoại](features/F2.3-classrooms/user-guide.md) giữ bộ lọc và trang lớp. [Hồi quy](features/F2.3-classrooms/test-results.md) đạt sau sửa Esc. Chờ kiểm tra thiết bị thật nối backend thử.
+
+
+## 18/12/2026 · F2.3 Quản lý lớp học
+
+[Hồ sơ](features/F2.3-classrooms/README.md) và [kết quả](features/F2.3-classrooms/test-results.md). Đã bổ sung kiểm tra lịch sử, khóa theo năm, nhật ký, lọc GVCN, chi tiết theo ngày và Excel. Unit, MySQL tạm, Chrome mô phỏng API và hồi quy F2.1 đạt. Tiếp theo nghiệm thu trên web nối backend thử thật, gồm thiết bị nhỏ và tải tệp.
+
+
+## 18/12/2026 · Dữ liệu mẫu 2025–2026
+
+Trong backend, chạy `npm.cmd run db:seed -- --year-2025` khi năm 2025–2026 chưa có lớp và đã có GV001–GV015. Lệnh bỏ qua năm đã có lớp. Đã kiểm tra trên MySQL local và chạy lại không thêm dữ liệu. Chưa kiểm tra trên web.
+
+Chọn năm 2025–2026 trong Quản lý lớp để xem 15 lớp, mỗi lớp 5 học sinh (HS-2025-0001 đến HS-2025-0075). Điểm danh lớp 10A1 buổi sáng 15/10/2025 hoặc 16/03/2026 đã chốt với 3 có mặt, 1 vắng có phép và 1 vắng không phép.
+
 ## 18/12/2026 · Chốt F2.1 và F2.1.1
 
 Đã triển khai và kiểm thử tự động. [Hồ sơ F2.1](features/F2.1-school-years/README.md) là nguồn tra cứu hiện hành, gồm cả bốn trạng thái thời gian. [Kết quả](features/F2.1-school-years/test-results.md) ghi nhận 86/86 ca đạt. Nghiệm thu thủ công trên trình duyệt kết nối backend thật còn mở. Đợt chuẩn hóa chỉ kiểm tra tài liệu. Các mục bên dưới phản ánh từng thời điểm.

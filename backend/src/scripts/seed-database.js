@@ -45,7 +45,26 @@ try {
   assert.deepEqual(names.sort(), [...tables,'TAI_KHOAN','PHIEN_DANG_NHAP','VAI_TRO','VAI_TRO_QUYEN'].map(t=>t.toLowerCase()).sort());
   const admins = await rows("SELECT * FROM TAI_KHOAN WHERE MaVaiTro='ADMIN' ORDER BY TaiKhoanID");
   const populated = (await rows([...tables,'TAI_KHOAN'].map(t => 'SELECT COUNT(*) n FROM ' + t).join(' UNION ALL '))).some(r => r.n);
-  if (populated && !reset) {
+  if (process.argv.includes('--year-2025')) {
+    assert(!reset, 'Cannot combine year supplement with reset');
+    const sql = await readFile(new URL('../../../database/seeds/2025-2026.sql', import.meta.url), 'utf8');
+    await db.beginTransaction();
+    const [year] = await rows("SELECT NamHocID FROM NAM_HOC WHERE MaNamHoc='2025-2026' AND TuNgay='2025-09-01' AND DenNgay='2026-05-31' FOR UPDATE");
+    assert(year, 'Expected standard 2025-2026 dates');
+    if ((await rows(`SELECT 1 FROM LOP_HOC WHERE NamHocID=${year.NamHocID} LIMIT 1`)).length) {
+      console.log('2025-2026 already has classes. No changes.');
+    } else {
+      const counts = [];
+      for (const statement of sql.split(/^-- seed:statement[ \t]*\r?$/m)) {
+        const result = await rows(statement);
+        if (result.warningStatus) throw new Error(JSON.stringify(await rows('SHOW WARNINGS')));
+        counts.push(result.affectedRows);
+      }
+      assert.deepEqual(counts, [15,75,75,15,30,150]);
+      console.log('2025-2026 inserted', counts);
+    }
+    await db.commit();
+  } else if (populated && !reset) {
     console.log('Database populated. No changes.');
   } else {
     const script = await readFile(new URL('../../../database/seed.sql', import.meta.url), 'utf8');
