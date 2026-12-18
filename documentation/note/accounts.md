@@ -15,7 +15,7 @@
 - Các API dưới `/api/academic-years` yêu cầu Admin. Người chưa đăng nhập nhận 401, vai trò thiếu quyền nhận 403. GVCN có thể vào Dashboard khi có tài khoản hoạt động.
 - Phiên có thời hạn 8 giờ, lưu mã băm SHA-256 trong PHIEN_DANG_NHAP và được giữ qua lần khởi động lại. Xem [Note 14](management.md). Cookie dùng Secure khi Express nhận kết nối HTTPS. Khi frontend gọi backend khác cổng trên cùng hostname, Fetch gửi kèm credentials, Express chỉ cho phép origin cấu hình và so khớp Origin trên yêu cầu thay đổi dữ liệu.
 - Đăng nhập trả 400 nếu thiếu trường hợp lệ, 401 chung cho sai mật khẩu hoặc tài khoản khóa, 429 khi vượt 10 lượt gửi hợp lệ trên một IP trong 15 phút. Bộ đếm lưu trong bộ nhớ tiến trình.
-- Kiểm tra bằng tài khoản mẫu trong `database/seed.sql`. Thử đăng nhập đúng, sai và tài khoản khóa, tải lại Dashboard, truy cập API trước và sau đăng xuất. Nút Đăng xuất nằm trong Hồ sơ cá nhân.
+- [Dữ liệu mẫu Version 1.0](../testing/seed.md). Dùng gv001 để đăng nhập và gv018 để thử tài khoản khóa.
 
 [Tra cứu chức năng](README.md) · [Trang chính](../../README.md)
 
@@ -43,7 +43,7 @@ Với database đã có, chọn schema `school_management` bằng tài khoản q
 ### Kiểm thử
 
 - Dùng Admin hiện có mở **Danh sách vai trò**, xem quyền Admin cố định. Chọn GVCN, tắt **Xem học sinh lớp phụ trách** rồi lưu.
-- Tải lại web với `gvcn-phancong-demo`, xác nhận nút xem danh sách học sinh ẩn đi và API trực tiếp trả 403. Sau đó bật lại để khôi phục quyền mẫu.
+- Tải lại web bằng gv001. Kiểm tra nút xem học sinh bị ẩn và API trả 403. Bật lại quyền sau khi thử.
 - Trong **Phân cấp cho tài khoản**, đổi vai trò của tài khoản thử nghiệm, kiểm tra phiên của tài khoản đó. Hạ Admin hoạt động cuối cùng phải bị từ chối.
 - Đã kiểm tra HTTP trên MySQL riêng cho quyền mặc định, từ chối GVCN vào quản trị, hiệu lực quyền trong phiên hiện tại, thay vai trò, cập nhật đồng thời, nhật ký và migration chạy lại. Đã xác nhận database phát triển có đủ năm quyền mặc định, đăng nhập GVCN qua cổng 3000 và đọc danh sách vai trò/tài khoản bằng phiên Admin qua API. Frontend qua lint và build. Còn nghiệm thu thao tác trên trình duyệt.
 

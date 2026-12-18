@@ -31,7 +31,7 @@ Admin mở **Học sinh → Quản lý học sinh** tại `/dashboard#/tac-vu/3`
 
 - Ngày 05/12/2026, kiểm tra API với hai vai trò, Origin, CRUD, mã trùng, ngày sai và xóa hồ sơ đã xếp lớp. Kiểm tra hồi quy API học kỳ và lớp.
 - Edge headless đã kiểm tra đăng nhập, thêm, tìm theo mã và họ tên, sửa, tải lại, xóa và chặn GVCN khi mở trực tiếp màn hình. Hồ sơ và tài khoản sinh riêng cho bài kiểm tra đã được dọn sau khi chạy. Frontend qua lint và build.
-- [Seed](../../database/seed.sql) có 33 hồ sơ mẫu mang mã `HS-2025-0001` đến `HS-2025-0033` để thử tìm kiếm và phân trang. Dùng `HS-2025-0001` để thử nhập mã trùng và `HS-2025-0000` để thử nhập sai định dạng. Nhóm hồ sơ `HS-2029-*` phục vụ kiểm thử tra cứu, [xếp lớp và chuyển lớp](students.md#enrollment).
+- [Dữ liệu mẫu Version 1.0](../testing/seed.md). Tìm HS-2026-0001 và HS-2026-0113 ở hai đầu dải mã.
 
 ### F3.2 · Tra cứu theo năm học và lớp
 
@@ -43,11 +43,11 @@ GVCN gọi `GET /api/homeroom/students?classroomId=…&date=YYYY-MM-DD`. Route k
 
 Ngày 09/12/2026 đã kiểm tra API trên MySQL với tài khoản mẫu `gvcn-phancong-demo`, lớp `10-XL-MAU-1` và học sinh `HS-2029-0004`. Học sinh xuất hiện trước ngày chuyển và rời danh sách lớp cũ vào đúng ngày chuyển. Ca ngoài phạm vi, thiếu phiên, đầu vào sai và GVCN gọi API Admin đều đạt.
 
-Trên web, mở **Lớp tôi phụ trách**, tìm lớp `10-XL-MAU-1` và bấm **Xem danh sách học sinh**. Ngày xem mặc định là ngày bắt đầu của phân công đã mở. Với seed gốc, xem ngày 05/09/2029 sẽ thấy `HS-2029-0004`, đổi sang 06/09/2029 thì học sinh rời danh sách lớp cũ. Giao diện hiển thị trạng thái tải, danh sách trống và lỗi có nút thử lại. Frontend đã qua lint và build. Thao tác trên trình duyệt còn chờ nghiệm thu.
+Đăng nhập gv001, mở **Lớp tôi phụ trách** và kiểm tra 5 học sinh lớp 10A1.
 
 Bảng GVCN hiển thị ngày sinh theo dạng `DD/MM/YYYY` và giới tính. Kiểm tra trực tiếp trên MySQL cho `HS-2029-0004` đã xác nhận hai trường khớp hồ sơ và tài khoản ngoài phạm vi vẫn nhận danh sách rỗng. Dùng dữ liệu mẫu hiện có.
 
-Seed có `HS-2029-0004` thuộc hai lớp ở hai giai đoạn trong năm `2029-2030`. Tìm mã đó, chọn từng lớp `10-XL-MAU-1` và `10-XL-MAU-2`: mỗi bộ lọc đều hiện đúng một hồ sơ. Đã xác minh API trên MySQL, bộ lọc sai, quyền và seed chạy lại. Frontend qua lint và build. Chưa kiểm tra bộ lọc bằng trình duyệt.
+Muốn thử lịch sử nhiều lớp, thực hiện ca chuyển lớp bên dưới trước.
 
 [Tra cứu chức năng](README.md) · [Trang chính](../../README.md)
 
@@ -73,8 +73,8 @@ API trên MySQL đã qua ca chưa đăng nhập, chọn lại lớp cũ, ngày b
 
 ### Dữ liệu thử trên web
 
-Sau khi áp dụng migration 004, chạy seed trên database phát triển. Trong **Quản lý học sinh**, tìm mã `HS-2029-0001` để thử xếp lớp thành công lần đầu. Chọn năm `2029-2030`, lớp `10-XL-MAU-1` và ngày bắt đầu của năm học. Với mã `HS-2029-0002`, chọn cùng năm học và ngày, nhưng chọn lớp `10-XL-MAU-2`. Hệ thống phải từ chối vì học sinh này đã được xếp vào `10-XL-MAU-1`.
+[Dữ liệu mẫu Version 1.0](../testing/seed.md). Cả 113 học sinh đã có lớp. Tạo hồ sơ mới nếu muốn thử xếp lớp lần đầu.
 
-Để thử chuyển lớp, dùng `HS-2029-0003` trong năm `2029-2030`, chuyển từ `10-XL-MAU-1` sang `10-XL-MAU-2` ngày `15/11/2029`. Lịch sử cần có hai dòng với ngày kết thúc lớp cũ và ngày bắt đầu lớp mới cùng là `2029-11-15`. Chạy lại seed giữ lịch sử đã lưu.
+Thử chuyển HS-2026-0003 từ 10A1 sang 10A2 sau 17/12/2026 trong năm hiện hành. Kiểm tra lịch sử lớp cũ ngày 17/12 và lớp mới từ ngày hiệu lực.
 
 [Tra cứu chức năng](README.md) · [Trang chính](../../README.md)

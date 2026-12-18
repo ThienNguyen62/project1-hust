@@ -1,5 +1,7 @@
 # Chuẩn bị MySQL sau khi clone project
 
+[Seed Version 1.0, sao lưu, reset và tài khoản mẫu](../documentation/testing/seed.md)
+
 ## Bản đồ file để đọc code
 
 | File | Nhiệm vụ | File liên quan |

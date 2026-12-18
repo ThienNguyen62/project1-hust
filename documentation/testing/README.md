@@ -1,5 +1,7 @@
 # Kiểm thử Version 1.0
 
+[Seed Version 1.0, sao lưu, reset và tài khoản mẫu](seed.md)
+
 | Mục tiêu | Cách thực hiện |
 | --- | --- |
 | Kiểm tra giao diện khởi động | [Chạy smoke test](../../tests/README.md) với Chrome, không cần MySQL |

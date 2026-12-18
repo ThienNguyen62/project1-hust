@@ -69,7 +69,7 @@
 - Quy ước đề xuất là `<Khối><Chữ in hoa><Số thứ tự>`, ví dụ `10A1`. Code hiện chưa ép định dạng, chưa tự viết hoa hay so tiền tố với khối. Seed cũ có mã `10-MAU`. Nếu áp chuẩn, cần xét dữ liệu cũ và giữ `LopHocID` để bảo toàn quan hệ.
 - Ô **Ngày xem sĩ số và GVCN** đặt mốc cho hai cột. Ngày mặc định là hôm nay theo giờ Việt Nam, lấy ngày đầu hoặc cuối nếu hôm nay nằm ngoài năm học. API danh sách nhận `?date=YYYY-MM-DD`, trả `effectiveDate`, `size`, `homeroomAssignmentId`, `teacher` và `teacherCode`.
 - Sĩ số đếm học sinh phân biệt có giai đoạn xếp lớp hiệu lực. GVCN lấy từ phân công hiệu lực cùng ngày. Khi có ngày kết thúc, mốc đó không thuộc khoảng. Lớp trống hiện `0`, lớp chưa có GVCN hiện **Chưa phân công**.
-- Seed năm `2030-2031`: lớp `10A1` hiển thị sĩ số 2 và GVCN `GV-MAU-01` từ đầu năm. Đã kiểm tra hai cột trên Chrome headless và xác nhận API hiển thị đúng GVCN vào ngày trước và ngay ngày thay.
-- Seed năm `2030-2031` có 24 lớp, mỗi khối 8 lớp. Năm `2029-2030` có ca `12A1` được buổi điểm danh mẫu tham chiếu nếu năm được tạo từ seed. Thử tìm theo mã/tên, lọc, phân trang, tạo mã trùng cùng năm và xóa lớp có liên kết.
+- [Dữ liệu mẫu Version 1.0](../testing/seed.md). Chọn 2026-2027 để xem 15 lớp và sĩ số 5–10.
+- Hai năm liền kề có danh sách lớp trống.
 
 [Tra cứu chức năng](README.md) · [Trang chính](../../README.md)

@@ -48,7 +48,7 @@ Giữ `.env` ngoài Git. Các biến `VITE_*` có thể xuất hiện trong mã 
 2. Chạy [database/setup-user.sql](../../database/setup-user.sql) theo [hướng dẫn MySQL](../../database/README.md) để cấp quyền đọc và ghi dữ liệu cho `school_app`. Cập nhật mật khẩu tương ứng trong `backend/.env`.
 3. Với database đã có, kiểm tra [toàn bộ migration 001–005](../../database/migrations/README.md) trước khi cập nhật. Nếu database đã được tạo từ schema cũ và bảng `NAM_HOC` chưa có cột `GhiChu`, chạy một lần [migration 001](../../database/migrations/001_academic_year_note.sql). Schema hiện tại đã bao gồm cột này khi tạo mới.
 
-Để nạp dữ liệu mẫu, chạy `npm.cmd run db:seed` trong `backend`. Lệnh thực thi toàn bộ [database/seed.sql](../../database/seed.sql), gồm năm học, học kỳ và lớp mẫu. Dùng trên database phát triển. Các năm học đã tồn tại và dữ liệu đi kèm được giữ nguyên. Khi mở rộng file, đặt dữ liệu cha trước dữ liệu phụ thuộc và giữ dòng `-- seed:statement` giữa các câu lệnh.
+[Dữ liệu mẫu Version 1.0](../testing/seed.md). Trong backend, lệnh `npm.cmd run db:seed` chỉ nạp khi chưa có tài khoản và dữ liệu nghiệp vụ.
 
 ## Khởi chạy
 

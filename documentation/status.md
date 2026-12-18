@@ -1,5 +1,10 @@
 # Tiến độ Project I
 
+## Cập nhật 18/12/2026 · Seed Version 1.0
+
+- [Reset và dữ liệu mẫu](testing/seed.md). Đã sao lưu và reset MySQL phát triển, giữ Admin và quyền. 3 năm, 15 lớp, 113 học sinh, 18 giáo viên, 12 phân công, 13 buổi, 95 kết quả và 107 nhật ký. Không thấy bản ghi mồ côi trên 14 khóa ngoại. Lệnh thường chạy lại giữ nguyên dữ liệu.
+- HTTP trên Express và MySQL thật đạt đăng nhập GVCN, từ chối tài khoản khóa và lớp ngoài phạm vi, danh sách học sinh và giáo viên, điểm danh, lịch sử, báo cáo 73,33% và Dashboard. Admin tạm trong transaction đã rollback. Chưa thử mật khẩu Admin chính, khôi phục bản sao hoặc giao diện. Tiếp theo cần nghiệm thu trên web và cập nhật bài thử phụ thuộc mã cũ.
+
 ## Cập nhật 17/12/2026 · T1
 
 - Thiết lập [Playwright](../tests/README.md) độc lập với frontend và backend. [Smoke test](testing/README.md) đạt 1/1 trên Chrome headless. Chưa thêm kiểm thử nghiệp vụ hoặc cấu hình database thử.

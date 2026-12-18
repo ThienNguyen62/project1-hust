@@ -52,7 +52,7 @@ Admin mở **Trang chủ**. Giao diện hiển thị tổng học sinh, giáo vi
 
 ### Kiểm thử
 
-Seed có bộ minh họa cho năm `2026-2027` gồm 3 lớp, 6 học sinh đang xếp lớp và 2 GVCN. Ngày `07/12/2026` có 3 buổi theo lịch, 2 buổi đã ghi nhận, trong đó 1 đã chốt. Hai buổi đã chốt trong năm có tổng 4 lượt, 3 lượt có mặt. Khi thử sau ngày này, tỷ lệ hôm nay phản ánh lịch ngày thử. Dùng `12-DB-MAU` để tìm lớp thiếu GVCN và buổi chưa ghi vào ngày mẫu.
+[Dữ liệu mẫu Version 1.0](../testing/seed.md). Dashboard năm 2026-2027 có 15 lớp, 113 học sinh và 12 GVCN.
 
 Đã xác minh API trên MySQL, seed chạy lại, các nhóm công việc, tương tác biểu đồ, bố cục máy tính và điện thoại, cùng quyền Admin/GVCN trên Chrome headless. Frontend qua lint và build.
 
@@ -73,7 +73,7 @@ Seed có bộ minh họa cho năm `2026-2027` gồm 3 lớp, 6 học sinh đang 
 
 - [schema.sql](../../database/schema.sql) dựng schema mới. [setup-user.sql](../../database/setup-user.sql) cấp quyền cho tài khoản ứng dụng. Database cũ báo thiếu `NAM_HOC.GhiChu` thì áp dụng [migration 001](../../database/migrations/001_academic_year_note.sql) bằng tài khoản quản trị.
 - `npm.cmd run db:seed` trong backend chạy [seed-database.js](../../backend/src/scripts/seed-database.js). Script đọc [seed.sql](../../database/seed.sql), tách theo dòng `-- seed:statement`, gửi từng câu trên cùng kết nối và rollback khi lỗi.
-- Seed chạy theo thứ tự cha → con. Hiện năm học đã có được bỏ qua cùng học kỳ/lớp mẫu đi kèm. Khi thêm seed, đặt câu lệnh trước `COMMIT` và giữ dấu phân cách.
+- Script quản lý transaction. Khi đã có dữ liệu, lệnh thường giữ nguyên toàn bộ. Trước khi reset, xem [Dữ liệu mẫu Version 1.0](../testing/seed.md).
 - Dùng seed trên database phát triển. Xóa hoặc sửa file seed chỉ ảnh hưởng các lần nạp sau. Bản ghi đã lưu vẫn nằm trong MySQL.
 
 [Tra cứu chức năng](README.md) · [Trang chính](../../README.md)

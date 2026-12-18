@@ -1,204 +1,213 @@
-# Giai đoạn 4 – Cải tiến chức năng Quản lý điểm danh
+# F2.1 – Hoàn thiện chức năng Quản lý năm học
 
 ## 1. Mục tiêu
 
-Cải tiến giao diện và luồng nghiệp vụ Quản lý điểm danh dành cho Admin và GVCN.
+Trau chuốt chức năng Quản lý năm học cho Version 1.0, bao gồm nghiệp vụ, giao diện, tài liệu và kiểm thử.
 
-Giữ nguyên mô hình điểm danh theo ngày và buổi học. Không chuyển sang điểm danh theo tuần.
+Chỉ đọc mã nguồn và các file liên quan trực tiếp. Không quét toàn bộ repository.
 
-Ưu tiên tái sử dụng AttendancePage.jsx, AttendancePanel.jsx, ClassSelection.jsx, CSS, API và nghiệp vụ hiện tại.
+## 2. Cập nhật nghiệp vụ
 
-## 2. Luồng nghiệp vụ Admin
+### 2.1. Thêm và chỉnh sửa năm học
 
-Quản lý điểm danh → Chọn năm học → Chọn ngày → Chọn buổi → Chọn khối → Chọn lớp → Điểm danh → Kiểm tra thống kê → Lưu → Chốt.
+- Mã năm học gồm hai năm liên tiếp, dạng YYYY-YYYY.
+- Ngày bắt đầu phải thuộc năm thứ nhất, ngày kết thúc thuộc năm thứ hai.
+- Ngày kết thúc phải sau ngày bắt đầu.
+- Không cho phép trùng mã năm học.
+- Cho phép các năm học chồng lấn thời gian nhưng phải hiển thị cảnh báo trước khi xác nhận lưu.
+- Giữ nguyên quy tắc chỉnh sửa hiện tại đối với năm học đã có lớp hoặc học kỳ.
+- Kiểm tra validation ở cả frontend và backend.
 
-Admin được mở khóa buổi điểm danh và xem lịch sử theo nghiệp vụ hiện tại.
+### 2.2. Năm học hiện hành
 
-## 3. Luồng nghiệp vụ GVCN
+- Chỉ năm học đang diễn ra mới được đặt hiện hành.
+- Tại một thời điểm có tối đa một năm học hiện hành.
+- Tự động xác định và chuyển năm hiện hành theo ngày, sử dụng múi giờ Việt Nam.
+- Nếu nhiều năm học cùng đang diễn ra, ưu tiên giữ năm hiện hành cũ nếu vẫn hợp lệ.
+- Nếu năm hiện hành cũ không còn hợp lệ, ưu tiên năm đang diễn ra có ngày bắt đầu gần nhất; sử dụng tiêu chí phụ ổn định nếu trùng ngày bắt đầu.
+- Nếu không có năm nào đang diễn ra, hệ thống không có năm hiện hành nhưng vẫn cho phép tra cứu dữ liệu cũ.
+- Backend kiểm tra khi đăng nhập hoặc tải dữ liệu năm học, không cần xây dựng scheduler riêng.
+- Thao tác chuyển năm phải đảm bảo transaction, tính nhất quán và không ghi nhật ký trùng khi không có thay đổi.
 
-Quản lý điểm danh → Chọn ngày → Chọn lớp thuộc phạm vi phân công → Chọn buổi → Điểm danh → Kiểm tra thống kê → Lưu → Chốt theo quyền.
+### 2.3. Quản lý học kỳ
 
-Nếu chỉ có một lớp hợp lệ, tự động chọn lớp.
+- Mặc định tự động tạo hai học kỳ khi thêm năm học.
+- Cho phép chỉnh sửa ngày học kỳ theo quy tắc nghiệp vụ hiện có.
+- Khoảng thời gian học kỳ phải nằm trong năm học.
+- Hai học kỳ không được chồng lấn.
+- Không làm mất hoặc sai lệch dữ liệu liên quan khi chỉnh sửa.
 
-Không hiển thị các bộ lọc khối hoặc danh sách lớp ngoài phạm vi phụ trách.
+### 2.4. Xóa năm học
 
-GVCN không được mở khóa điểm danh.
+- Chỉ cho phép xóa vĩnh viễn khi năm học không hiện hành và chưa có dữ liệu nghiệp vụ phụ thuộc.
+- Kiểm tra đầy đủ ràng buộc trước khi xóa.
+- Hiển thị lý do cụ thể nếu không thể xóa.
+- Giữ nguyên cơ chế xử lý học kỳ phụ thuộc nếu phù hợp với ràng buộc hiện tại.
 
-## 4. Cải tiến giao diện chọn phạm vi điểm danh
+### 2.5. Nhật ký thao tác
 
-Đối với Admin:
+Bổ sung nhật ký cho:
 
-- Giữ bộ lọc năm học và ngày điểm danh.
-- Thêm hai nút lựa chọn Buổi sáng và Buổi chiều.
-- Thêm ba nút lựa chọn Khối 10, Khối 11, Khối 12.
-- Hiển thị danh sách lớp thuộc khối và năm học đang chọn.
-- Khi chọn lớp, hiển thị bảng điểm danh ngay trong trang hiện tại, không cần mở modal.
-- Sử dụng dữ liệu khối thực tế, không suy đoán từ mã lớp.
+- Thêm năm học.
+- Sửa năm học.
+- Xóa năm học.
+- Chuyển năm hiện hành thủ công.
+- Chuyển năm hiện hành tự động.
 
-Đối với GVCN:
+Phân biệt thao tác do người dùng và hệ thống thực hiện. Tận dụng cơ chế audit log hiện có.
 
-- Đơn giản hóa giao diện chọn ngày, lớp và buổi.
-- Chỉ hiển thị lớp thuộc phạm vi phân công hợp lệ.
-- Không gọi API dành riêng cho Admin.
+## 3. Liên kết với các chức năng khác
 
-Loại bỏ bộ lọc trạng thái phân công chủ nhiệm khỏi trang điểm danh vì không phù hợp với nghiệp vụ mới.
+Kiểm tra các phụ thuộc trực tiếp của năm học với:
 
-Khi thay đổi năm học, ngày, buổi, khối hoặc lớp, phải đồng bộ lại phạm vi dữ liệu. Không hiển thị nhầm dữ liệu của phạm vi trước.
+- Quản lý học kỳ.
+- Quản lý lớp học.
+- Quản lý học sinh và xếp lớp.
+- Phân công chủ nhiệm.
+- Quản lý điểm danh.
+- Báo cáo chuyên cần.
+- Dashboard.
+- Nhập Excel.
 
-Cảnh báo nếu người dùng chuyển phạm vi khi có thay đổi chưa lưu.
+Khi chuyển năm hiện hành:
 
-## 5. Cải tiến bảng điểm danh
+- Không xóa, di chuyển hoặc thay đổi dữ liệu lịch sử.
+- Cập nhật phạm vi dữ liệu mặc định tại các chức năng đang sử dụng năm hiện hành.
+- Xử lý an toàn trường hợp không có năm hiện hành.
+- Cho phép tra cứu và xuất báo cáo năm học cũ, giữ nguyên các giới hạn chỉnh sửa nghiệp vụ hiện có.
+- Hỗ trợ sao chép cấu trúc lớp từ năm trước khi Admin chủ động yêu cầu, không sao chép học sinh, GVCN hoặc điểm danh.
+- Xếp lớp học sinh năm mới vẫn thực hiện thủ công.
 
-Cấu trúc bảng:
+Không refactor các chức năng liên quan ngoài phạm vi cần thiết.
 
-STT | Họ và tên | C | K | P
+## 4. Cải tiến giao diện
 
-Yêu cầu:
+Giữ nguyên phong cách thiết kế hiện tại.
 
-- Mỗi hàng tương ứng với một học sinh.
-- Không hiển thị các dòng chữ phụ không cần thiết.
-- Ba cột C, K, P sử dụng ô chọn trực tiếp.
-- Mỗi học sinh chỉ được chọn một trạng thái tại một thời điểm.
-- Chọn trạng thái mới sẽ thay thế trạng thái cũ.
-- Hỗ trợ bỏ chọn đối với dữ liệu chưa lưu hoặc khi nghiệp vụ hiện tại cho phép.
-- Không tự mặc định học sinh có mặt khi chưa điểm danh.
-- Giữ nguyên các trường nghiệp vụ bắt buộc hiện có nếu có.
+- Giữ bốn thẻ thống kê.
+- Thêm STT vào bảng.
+- Phân biệt rõ năm hiện hành và trạng thái thời gian.
+- Bổ sung bộ lọc năm hiện hành.
+- Tự sinh mã năm học.
+- Đề xuất ngày bắt đầu và kết thúc phù hợp.
+- Vô hiệu hóa các trường không được phép chỉnh sửa, kèm giải thích.
+- Hiển thị cảnh báo chồng lấn năm học.
+- Hiển thị các thao tác phù hợp với trạng thái và quyền.
+- Cải thiện thông báo xác nhận xóa và chuyển năm hiện hành.
+- Xử lý trạng thái loading, empty và error.
+- Loại bỏ lời gọi retryLoad() trùng lặp.
+- Đồng bộ trạng thái thời gian khi cần thiết.
 
-Màu sắc:
+## 5. Tài liệu nghiệp vụ
 
-- C – Có mặt: chữ và dấu tick xanh lá, nền xanh lá nhạt khi được chọn.
-- K – Vắng không phép: chữ và dấu tick đỏ, nền đỏ nhạt khi được chọn.
-- P – Vắng có phép: chữ và dấu tick vàng đậm, nền vàng nhạt khi được chọn.
-- Chưa điểm danh: ô trống, màu trung tính.
+Trước khi sửa code, tạo hoặc cập nhật tài liệu nghiệp vụ Quản lý năm học trong documentation/design/.
 
-Thêm chú thích C, K, P ngắn gọn phía trên bảng.
+Nội dung:
 
-Giữ phong cách giao diện chung của hệ thống. Không thiết kế lại các trang khác.
+- Mục đích và phạm vi.
+- Danh sách chức năng con.
+- Luồng nghiệp vụ chính và ngoại lệ.
+- Quy tắc nghiệp vụ.
+- Validation.
+- Chuyển đổi trạng thái.
+- Phân quyền.
+- Quan hệ dữ liệu và chức năng phụ thuộc.
+- Các quyết định nghiệp vụ đã thống nhất.
 
-## 6. Thống kê điểm danh
+Đánh mã quy tắc theo dạng SY-BR-001.
 
-Hiển thị phía trên bảng:
+Ưu tiên bảng biểu, sơ đồ Mermaid và nội dung ngắn gọn.
 
-- Sĩ số.
-- Có mặt.
-- Vắng không phép.
-- Vắng có phép.
-- Chưa điểm danh.
+## 6. Xây dựng bộ Test Case
 
-Thống kê phải cập nhật ngay khi người dùng chọn hoặc thay đổi trạng thái, kể cả trước khi lưu.
+Tạo hoặc cập nhật documentation/testing/test-cases/school-years.md trước khi triển khai.
 
-Đảm bảo tổng các nhóm trạng thái bằng sĩ số thuộc phạm vi điểm danh.
+Bao phủ các nhóm:
 
-## 7. Điểm danh tự động
+1. Hiển thị, tìm kiếm, lọc, phân trang.
+2. Thêm năm học.
+3. Chỉnh sửa năm học.
+4. Xóa năm học.
+5. Validation và giá trị biên.
+6. Năm học chồng lấn.
+7. Trạng thái thời gian.
+8. Đặt năm hiện hành thủ công.
+9. Chuyển năm hiện hành tự động.
+10. Không có năm hiện hành.
+11. Nhiều năm cùng đang diễn ra.
+12. Khởi tạo và chỉnh sửa học kỳ.
+13. Phân quyền Admin/GVCN.
+14. Nhật ký thao tác.
+15. Toàn vẹn dữ liệu.
+16. Kiểm thử liên chức năng.
+17. Thao tác đồng thời và xử lý lỗi.
 
-Thêm nút Điểm danh tự động phía trên bảng để dễ thao tác.
+Mỗi Test Case có:
 
-Luồng sử dụng:
+- ID dạng SY-TC-001.
+- Mã quy tắc nghiệp vụ liên quan.
+- Tên trường hợp kiểm thử.
+- Điều kiện tiên quyết.
+- Dữ liệu đầu vào.
+- Các bước thực hiện.
+- Kết quả mong đợi.
+- Mức độ ưu tiên P0–P3.
+- Trạng thái kiểm thử.
 
-1. Giáo viên đánh dấu K hoặc P cho học sinh vắng.
-2. Nhấn Điểm danh tự động.
-3. Hệ thống điền C cho toàn bộ học sinh chưa được đánh dấu.
-4. Giáo viên kiểm tra và nhấn Lưu điểm danh.
+Không giới hạn số lượng Test Case một cách tùy ý. Ưu tiên bao phủ nghiệp vụ và các trường hợp rủi ro cao, tránh trùng lặp.
 
-Yêu cầu:
+## 7. Triển khai và kiểm thử
 
-- Chỉ tác động đến lớp, ngày và buổi đang chọn.
-- Áp dụng cho toàn bộ danh sách học sinh hợp lệ, không chỉ các hàng đang hiển thị.
-- Không ghi đè C, K hoặc P đã được chọn.
-- Không tự gọi API lưu dữ liệu.
-- Không cho thao tác nếu không có quyền ghi hoặc buổi đã chốt.
-- Không vượt qua giới hạn ngày của backend.
+Sau khi hoàn thành tài liệu nghiệp vụ và Test Case:
 
-## 8. Lưu, chốt và phân quyền
+- Cập nhật frontend và backend.
+- Tận dụng cấu trúc testing hiện có.
+- Viết Unit Test cho logic ngày tháng và xác định năm hiện hành.
+- Viết Integration Test cho API, phân quyền, transaction và ràng buộc dữ liệu.
+- Viết Playwright E2E Test cho các luồng người dùng quan trọng.
+- Lưu mã nguồn kiểm thử trong tests/.
+- Kiểm thử hồi quy các chức năng phụ thuộc.
+- Kiểm tra build, lint và git diff --check.
 
-Giữ nguyên các nghiệp vụ hiện có:
+Chỉ thực hiện kiểm thử ghi dữ liệu trên database kiểm thử độc lập. Nếu chưa có môi trường phù hợp, đánh dấu BLOCKED cho các trường hợp chưa thể chạy.
 
-- Lưu điểm danh.
-- Chốt buổi.
-- Mở khóa dành cho Admin.
-- Xem lịch sử.
-- Tải lại dữ liệu.
+Phân biệt rõ kết quả kiểm thử với API mock và backend/MySQL thực tế.
 
-Giữ nguyên attendance.read, attendance.write, attendance.lock và attendance.history.
+## 8. Cập nhật kết quả
 
-Tiếp tục sử dụng canWrite, canLock, canViewHistory và các điều kiện nghiệp vụ từ backend.
+Cập nhật:
 
-Không chỉ kiểm tra quyền ở giao diện. Đảm bảo backend vẫn thực thi phân quyền.
+- Tài liệu nghiệp vụ Quản lý năm học.
+- Bộ Test Case.
+- documentation/testing/test-results/.
+- Test matrix.
+- Danh sách lỗi nếu có.
+- documentation/status.md.
+- Các README liên quan nếu cần.
 
-Không thay đổi quy tắc thời gian phân công, phạm vi học sinh, giới hạn ngày hoặc múi giờ hiện tại.
+Không đánh dấu PASS cho Test Case chưa thực thi.
 
-## 9. Cập nhật tài liệu dự án
+## 9. Giới hạn phạm vi
 
-Sau khi triển khai và kiểm thử, rà soát thư mục docs, README và các tài liệu liên quan đến điểm danh.
-
-Cập nhật tài liệu hiện có thay vì tạo nhiều tài liệu trùng lặp.
-
-Tài liệu cần phản ánh đúng mã nguồn sau cập nhật, bao gồm:
-
-- Mục đích và phạm vi chức năng Quản lý điểm danh.
-- Luồng nghiệp vụ Admin.
-- Luồng nghiệp vụ GVCN.
-- Quy tắc trạng thái C, K, P.
-- Quy tắc điểm danh tự động.
-- Quy trình lưu, chốt, mở khóa và xem lịch sử.
-- Phân quyền và các điều kiện giới hạn thao tác.
-- Cấu trúc component và các file liên quan.
-- API được sử dụng và luồng dữ liệu frontend – backend – database.
-- Hướng dẫn kiểm thử và các giới hạn còn tồn tại.
-
-Nếu chưa có tài liệu phù hợp, tạo docs/attendance.md hoặc sử dụng quy ước đặt tên hiện tại của dự án.
-
-Cập nhật mục lục tài liệu nếu có.
-
-Viết tài liệu bằng tiếng Việt, ngắn gọn, đủ thông tin để thành viên hoặc AI đọc lại và tiếp tục phát triển sau này.
-
-Không ghi thông tin nhạy cảm, mật khẩu hoặc nội dung .env.
-
-## 10. Giới hạn phạm vi
-
-- Không triển khai điểm danh theo tuần.
-- Không bổ sung xuất Excel.
-- Không bổ sung biểu đồ hoặc thông báo mới.
-- Không thay đổi Sidebar và các URL hiện tại.
-- Không ảnh hưởng chức năng Phân công chủ nhiệm.
-- Ưu tiên giữ nguyên backend và API.
-- Không thay đổi database hoặc migration.
-- Không cài thêm thư viện nếu không cần thiết.
-- Không refactor ngoài phạm vi.
-- Không ghi đè thay đổi có sẵn.
+- Chỉ tập trung F2.1 – Quản lý năm học.
+- Không thay đổi schema nếu chưa được phê duyệt.
+- Không reset database phát triển.
+- Không sửa các chức năng không liên quan.
+- Không tạo tài liệu trùng lặp.
+- Nếu phát hiện quy tắc nghiệp vụ mâu thuẫn hoặc cần thay đổi lớn, báo cáo trước khi thực hiện.
 - Không tự động commit.
 
-Nếu phát hiện API hiện tại không đáp ứng được nghiệp vụ, báo cáo vấn đề trước khi mở rộng phạm vi.
+## 10. Output
 
-## 11. Kiểm thử
+Tối đa 200 từ, báo cáo:
 
-- Kiểm tra chọn năm học, ngày, buổi, khối và lớp.
-- Kiểm tra phạm vi phân công của GVCN.
-- Kiểm tra tính loại trừ giữa C, K và P.
-- Kiểm tra thống kê tức thời.
-- Kiểm tra điểm danh tự động không ghi đè trạng thái.
-- Kiểm tra chuyển lớp, ngày hoặc buổi khi có dữ liệu chưa lưu.
-- Kiểm tra lưu, chốt, mở khóa và lịch sử.
-- Kiểm tra quyền đọc, ghi và chốt.
-- Kiểm tra hồi quy trang Phân công chủ nhiệm.
-- Chạy build, lint và git diff --check.
-- Tận dụng Playwright để kiểm thử tự động.
-
-Không ghi hoặc thay đổi dữ liệu thật để kiểm thử khi chưa được phép.
-
-Phân biệt rõ kiểm thử API mô phỏng và backend thực tế.
-
-## 12. Giới hạn output
-
-Tối đa 200 từ, chỉ báo cáo:
-
-- Đã triển khai những gì.
-- File đã sửa hoặc tạo mới.
-- Tài liệu docs đã cập nhật.
-- Kết quả kiểm thử.
-- Luồng kiểm tra thủ công.
+- Các nội dung đã cải tiến.
+- Các file đã tạo hoặc sửa.
+- Tài liệu đã cập nhật.
+- Tổng số Test Case.
+- Số lượng PASS, FAIL, BLOCKED, NOT RUN.
+- Kết quả build và kiểm thử hồi quy.
+- Các thao tác cần kiểm tra thủ công.
 - Vấn đề còn tồn tại.
 
-Không in lại mã nguồn, nội dung tài liệu, diff hoặc giải thích dài.
-
-Tiến hành triển khai toàn bộ giai đoạn 4 trong một lần. Dừng sau khi hoàn thành.
+Không in toàn bộ mã nguồn, diff hoặc nội dung tài liệu trong chat.
