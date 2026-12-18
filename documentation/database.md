@@ -1,5 +1,7 @@
 # Thiết kế cơ sở dữ liệu
 
+[Seed Version 1.0, sao lưu, reset và tài khoản mẫu](testing/seed.md)
+
 ## Website quản lý trường THPT \| Project I
 
 Phạm vi thiết kế là một trường THPT, nhiều năm học và hai buổi sáng, chiều. Cơ sở dữ liệu triển khai trên MySQL 8.0.16 trở lên, dùng InnoDB và bộ ký tự utf8mb4 để hỗ trợ tiếng Việt. Mô hình tập trung vào xếp lớp, phân công chủ nhiệm và điểm danh theo ngày; MySQL thực thi ràng buộc CHECK từ phiên bản 8.0.16.

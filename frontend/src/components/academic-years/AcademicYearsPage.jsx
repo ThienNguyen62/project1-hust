@@ -5,11 +5,45 @@ import { request } from '../../api/management.js'
 import Semesters from './Semesters.jsx'
 import PaginatedTable from '../shared/PaginatedTable.jsx'
 
-const emptyForm = { startYear: '', startDate: '', endDate: '', note: '', createSemesters: true }
-const statuses = { upcoming: 'Sắp diễn ra', active: 'Đang diễn ra', ended: 'Đã kết thúc' }
+const emptyForm = { startYear: '', startDate: '', endDate: '', note: '', createSemesters: true, copyClasses: false }
+const statuses = { upcoming: 'Sắp diễn ra', future: 'Chưa diễn ra', active: 'Đang diễn ra', ended: 'Đã kết thúc' }
 
-function getStatus({ startDate, endDate }, today) {
-  if (today < startDate) return 'upcoming'
+const calendar = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' })
+const schoolDay = () => calendar.format(new Date())
+
+function deletionReason(year) {
+  if (year.designated) return 'Không thể xóa năm hiện hành.'
+  return year.classCount ? 'Không thể xóa vì còn ' + year.classCount + ' lớp.' : ''
+}
+
+function editProblem(year, code, form, duplicate, today) {
+  const { startDate, endDate, note } = form
+  if (!code || !startDate || !endDate) return 'Nhập đủ năm bắt đầu và hai ngày hợp lệ.'
+  if (startDate.slice(0, 4) !== code.slice(0, 4) || endDate.slice(0, 4) !== code.slice(5) || startDate >= endDate) {
+    return 'Ngày bắt đầu và kết thúc phải thuộc hai năm tương ứng trong mã.'
+  }
+  if (duplicate) return 'Mã năm học đã tồn tại.'
+  if ([...note.trim()].length > 500) return 'Ghi chú tối đa 500 ký tự.'
+  if (!year || (startDate === year.startDate && endDate === year.endDate && code === year.code)) return ''
+  if (year.endDate < today) return 'Năm đã kết thúc, chỉ được sửa ghi chú.'
+  if (code !== year.code && (year.startDate <= today || year.classCount || year.semesterCount)) {
+    return 'Không thể đổi năm bắt đầu. Hãy mở lại biểu mẫu.'
+  }
+  for (const { label, firstDay, lastDay, nextDay } of year.limits ?? []) {
+    if (startDate > firstDay) return 'Ngày bắt đầu phải từ ' + formatDate(firstDay) + ' trở về trước vì có ' + label + '.'
+    if (endDate < lastDay) return 'Ngày kết thúc phải từ ' + formatDate(lastDay) + ' trở đi vì có ' + label + '.'
+    if (nextDay && endDate >= nextDay) return 'Trùng lịch xếp lớp khác từ ' + formatDate(nextDay) + '.'
+  }
+  return ''
+}
+
+function nextStart(years, today) {
+  return years.reduce((first, { startDate }) =>
+    startDate > today && (!first || startDate < first) ? startDate : first, null)
+}
+
+function getStatus({ startDate, endDate }, today, next) {
+  if (today < startDate) return !next || startDate <= next ? 'upcoming' : 'future'
   return today > endDate ? 'ended' : 'active'
 }
 
@@ -35,21 +69,44 @@ export default function AcademicYearsPage() {
   const [statusFilter, setStatusFilter] = useState('')
   const dialog = useRef(null)
   const deleteDialog = useRef(null)
-  const [today] = useState(() =>
-    new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date()),
-  )
+  const [currentFilter, setCurrentFilter] = useState('')
+  const [today, setToday] = useState(schoolDay)
+  useEffect(() => {
+    const refresh = () => setToday(schoolDay())
+    const timer = setInterval(refresh, 30000)
+    window.addEventListener('focus', refresh)
+    return () => {
+      clearInterval(timer)
+      window.removeEventListener('focus', refresh)
+    }
+  }, [])
   const startYear = Number(form.startYear)
   const code = Number.isInteger(startYear) && startYear >= 1000 && startYear <= 9998
     ? `${startYear}-${startYear + 1}` : ''
+  const ended = Boolean(editing && editing.endDate < today)
+  const yearReason = !editing ? '' : ended ? 'Năm học đã kết thúc.'
+    : editing.startDate <= today ? 'Năm học đang diễn ra.'
+    : editing.semesterCount || editing.classCount ? 'Đã có lớp hoặc học kỳ.' : ''
+  const previous = years.find(y => y.code === [startYear - 1, startYear].join('-'))
+  const others = years.filter(y => y.id !== editing?.id)
+  const problem = editProblem(editing, code, form, others.some(y => y.code === code), today)
+  const unchanged = editing && editing.code === code && editing.startDate === form.startDate &&
+    editing.endDate === form.endDate && (editing.note || '').trim() === form.note.trim()
+  const overlaps = others.filter(y => y.startDate <= form.endDate && form.startDate <= y.endDate)
+  const warning = !problem && overlaps.length ? 'Thời gian giao với năm học ' + overlaps.map(y => y.code).join(', ') : ''
+  const next = nextStart(years, today)
+  const statusOf = year => getStatus(year, today, next)
   const visibleYears = years.filter((year) =>
-    year.code.includes(search.trim()) && (!statusFilter || getStatus(year, today) === statusFilter),
+    year.code.includes(search.trim()) &&
+      (!currentFilter || Boolean(year.designated) === (currentFilter === 'yes')) && (!statusFilter || statusOf(year) === statusFilter),
   )
-  const ongoing = years.filter((year) => getStatus(year, today) === 'active')
+  const ongoing = years.filter((year) => statusOf(year) === 'active')
   const summary = [
     ['Tổng số năm học', years.length],
     ['Đang diễn ra', ongoing.map((year) => year.code).join(', ') || 'Chưa có'],
-    ['Sắp diễn ra', years.filter((year) => getStatus(year, today) === 'upcoming').length],
-    ['Đã kết thúc', years.filter((year) => getStatus(year, today) === 'ended').length],
+    ['Sắp diễn ra', years.filter((year) => statusOf(year) === 'upcoming').length],
+    [statuses.future, years.filter(year => statusOf(year) === 'future').length],
+    ['Đã kết thúc', years.filter((year) => statusOf(year) === 'ended').length],
   ]
 
   useEffect(() => {
@@ -58,7 +115,10 @@ export default function AcademicYearsPage() {
     async function load() {
       try {
         const data = await listAcademicYears(controller.signal)
-        if (!controller.signal.aborted) setYears(data)
+        if (!controller.signal.aborted) {
+          setYears(data)
+          setLoadError('')
+        }
       } catch (error) {
         if (!controller.signal.aborted) setLoadError(error.message)
       } finally {
@@ -68,7 +128,7 @@ export default function AcademicYearsPage() {
 
     load()
     return () => controller.abort()
-  }, [attempt])
+  }, [attempt, today])
 
   function retryLoad() {
     setLoading(true)
@@ -77,7 +137,15 @@ export default function AcademicYearsPage() {
   }
 
   function updateField(event) {
+    setSaveError('')
     const { name, value, checked, type } = event.target
+    if (name === 'startYear') {
+      const year = Number(value)
+      const valid = Number.isInteger(year) && year >= 1000 && year <= 9998
+      setForm(old => ({ ...old, startYear: value, copyClasses: false,
+        startDate: valid ? year + '-09-01' : '', endDate: valid ? (year + 1) + '-05-31' : '' }))
+      return
+    }
     setForm((previous) => ({ ...previous, [name]: type === 'checkbox' ? checked : value }))
   }
 
@@ -85,7 +153,7 @@ export default function AcademicYearsPage() {
     setEditing(year)
     setForm(year ? {
       startYear: year.code.slice(0, 4), startDate: year.startDate, endDate: year.endDate,
-      note: year.note || '', createSemesters: false,
+      note: year.note || '', createSemesters: false, copyClasses: false,
     } : emptyForm)
     setSaveError('')
     dialog.current.showModal()
@@ -93,22 +161,20 @@ export default function AcademicYearsPage() {
 
   async function handleSubmit(event) {
     event.preventDefault()
-    if (saving || loading || loadError) return
+    if (saving || loading || loadError || unchanged || problem) return
+    if (warning && !window.confirm(warning + '. Bạn vẫn muốn lưu?')) return
     setSaveError('')
     setNotice('')
     setSaving(true)
 
     try {
-      const { startDate, endDate, note, createSemesters } = form
-      const year = await saveAcademicYear({ code, startDate, endDate, note, createSemesters }, editing?.id)
-      setYears((previous) => [year, ...previous.filter((item) => item.id !== year.id)].sort(
-        (a, b) => b.startDate.localeCompare(a.startDate) || b.id - a.id,
-      ))
+      const { startDate, endDate, note, createSemesters, copyClasses } = form
+      const year = await saveAcademicYear({ code, startDate, endDate, note, createSemesters,
+        copyClasses, confirmed: overlaps.map(y => y.code) }, editing?.id)
       dialog.current?.close()
       setNotice(editing ? `Đã cập nhật năm học ${year.code}.` :
         `Đã tạo năm học ${year.code}${year.semesterCount ? ' và hai học kỳ' : ''}.`)
-      if (editing) retryLoad()
-      if (editing) retryLoad()
+      retryLoad()
     } catch (error) {
       setSaveError(error.message)
     } finally {
@@ -130,7 +196,7 @@ export default function AcademicYearsPage() {
     setNotice('')
     try {
       await deleteAcademicYear(deleting.id)
-      setYears((previous) => previous.filter((year) => year.id !== deleting.id))
+      retryLoad()
       deleteDialog.current?.close()
       setNotice(`Đã xóa năm học ${deleting.code}.`)
     } catch (error) {
@@ -165,17 +231,30 @@ export default function AcademicYearsPage() {
         <fieldset disabled={saving}>
           <div className="academic-years-fields">
             <label>Năm bắt đầu
-              <input name="startYear" type="number" min="1000" max="9998" step="1"
+              <input name="startYear" aria-describedby={yearReason ? 'year-start-help' : undefined} disabled={Boolean(yearReason)} type="number" min="1000" max="9998" step="1"
                 value={form.startYear} onChange={updateField} required />
             </label>
-            <label>Tên năm học<input value={code} readOnly /></label>
-            <label>Ngày bắt đầu<input name="startDate" type="date"
+            <label>Tên năm học<input value={code} disabled aria-describedby="year-name-help" /></label>
+            <label>Ngày bắt đầu<input name="startDate" type="date" disabled={ended} aria-describedby={ended ? 'year-date-help' : undefined}
+              min={code ? startYear + '-01-01' : undefined} max={code ? startYear + '-12-31' : undefined}
               value={form.startDate} onChange={updateField} required /></label>
-            <label>Ngày kết thúc<input name="endDate" type="date"
+            <label>Ngày kết thúc<input name="endDate" type="date" disabled={ended} aria-describedby={ended ? 'year-date-help' : undefined}
+              min={code ? (startYear + 1) + '-01-01' : undefined} max={code ? (startYear + 1) + '-12-31' : undefined}
               value={form.endDate} onChange={updateField} required /></label>
           </div>
+          <p id="year-name-help">Tên năm học tự sinh từ năm bắt đầu.</p>
+          {yearReason && <p id="year-start-help">Không thể đổi năm bắt đầu. {yearReason}</p>}
+          {ended && <p id="year-date-help">Ngày bắt đầu và kết thúc đã khóa vì năm học đã kết thúc.</p>}
+          {problem && (editing || form.startYear) && <p role="alert">{problem}</p>}
+          {warning && <p className="year-warning" role="alert">{warning}</p>}
+          {!editing && previous?.classCount > 0 && (
+            <label className="academic-years-checkbox">
+              <input name="copyClasses" type="checkbox" checked={form.copyClasses} onChange={updateField} />
+              Sao chép {previous.classCount} lớp từ {previous.code} (chỉ mã, tên và khối)
+            </label>
+          )}
           <p>Trạng thái theo ngày: {form.startDate && form.endDate && form.startDate < form.endDate
-            ? statuses[getStatus(form, today)] : 'Chưa xác định'}</p>
+            ? statuses[getStatus(form, today, nextStart(others, today))] : 'Chưa xác định'}</p>
           {!editing && <label className="academic-years-checkbox">
             <input name="createSemesters" type="checkbox" checked={form.createSemesters}
               onChange={updateField} />
@@ -187,7 +266,7 @@ export default function AcademicYearsPage() {
           </label>
           <div className="academic-years-actions">
             <button type="button" onClick={() => dialog.current.close()}>Hủy</button>
-            <button type="submit">{saving ? 'Đang lưu…' : 'Lưu'}</button>
+            <button type="submit" disabled={Boolean(unchanged || problem || loading || loadError)}>{saving ? 'Đang lưu…' : 'Lưu'}</button>
           </div>
         </fieldset>
         {saveError && <p role="alert">{saveError}</p>}
@@ -198,7 +277,7 @@ export default function AcademicYearsPage() {
         onCancel={(event) => { if (saving) event.preventDefault() }}>
         <form onSubmit={handleDelete}>
           <h2 id="delete-year-title">Xóa năm học {deleting?.code}?</h2>
-          <p>Các học kỳ của năm này cũng sẽ bị xóa. Năm học đã có lớp sẽ được giữ lại.</p>
+          <p>Xóa vĩnh viễn năm học và {deleting?.semesterCount} học kỳ. Không thể hoàn tác.</p>
           {deleteError && <p role="alert">{deleteError}</p>}
           <div className="academic-years-actions">
             <button type="button" disabled={saving} onClick={() => deleteDialog.current.close()}>Hủy</button>
@@ -224,6 +303,11 @@ export default function AcademicYearsPage() {
               <option value="">Tất cả trạng thái</option>
               {Object.entries(statuses).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
             </select>
+            <select aria-label="Lọc năm hiện hành" value={currentFilter} onChange={e => setCurrentFilter(e.target.value)}>
+              <option value="">Tất cả năm học</option>
+              <option value="yes">Hiện hành</option>
+              <option value="no">Không hiện hành</option>
+            </select>
           </div>
         )}
         {loading && <p role="status">Đang tải danh sách…</p>}
@@ -234,36 +318,38 @@ export default function AcademicYearsPage() {
           </div>
         )}
         {!loading && !loadError && years.length === 0 && <p>Chưa có năm học.</p>}
-        {years.length > 0 && visibleYears.length === 0 && <p>Không tìm thấy năm học phù hợp.</p>}
-        {visibleYears.length > 0 && (
-          <PaginatedTable className="academic-years-table" rows={visibleYears} filterKey={`${search.trim()}:${statusFilter}`}>
+        {!loading && !loadError && years.length > 0 && visibleYears.length === 0 && <p>Không tìm thấy năm học phù hợp.</p>}
+        {!loading && !loadError && visibleYears.length > 0 && (
+          <PaginatedTable className="academic-years-table" rows={visibleYears} filterKey={`${search.trim()}:${statusFilter}:${currentFilter}`}>
             {(shown) => <table>
               <thead><tr>
-                {['Năm học', 'Bắt đầu', 'Kết thúc', 'Trạng thái', 'Học kỳ', 'Ghi chú', 'Thao tác'].map(
+                {['STT', 'Năm học', 'Bắt đầu', 'Kết thúc', 'Thời gian', 'Hiện hành', 'Học kỳ', 'Ghi chú', 'Thao tác'].map(
                   (label) => <th key={label} scope="col">{label}</th>,
                 )}
               </tr></thead>
               <tbody>
                 {shown.map((year) => (
                   <tr key={year.id}>
-                    <th scope="row">{year.code}<br />
-                      {year.designated ? <strong>Hiện hành</strong> :
+                    <td>{visibleYears.indexOf(year) + 1}</td>
+                    <th scope="row">{year.code}</th>
+                    <td>{formatDate(year.startDate)}</td>
+                    <td>{formatDate(year.endDate)}</td>
+                    <td><span className="academic-years-status" data-status={statusOf(year)}>
+                      {statuses[statusOf(year)]}
+                    </span></td>
+                    <td>
+                      {year.designated ? <strong>Hiện hành</strong> : statusOf(year) !== 'active' ? '—' :
                         <button type="button" disabled={saving} onClick={async () => {
-                          if (!window.confirm('Đặt ' + year.code + ' làm năm học hiện hành?')) return
+                          if (!window.confirm('Đặt ' + year.code + ' làm năm hiện hành? Năm mặc định sẽ thay đổi. Dữ liệu cũ được giữ nguyên.')) return
                           setSaving(true)
                           try {
                             await request('current/' + year.id, 'PUT')
-                            setYears(await listAcademicYears())
+                            retryLoad()
                             setNotice('Năm hiện hành là ' + year.code)
                           } catch (err) { setNotice(err.message) }
                           finally { setSaving(false) }
                         }}>Đặt hiện hành</button>}
-                    </th>
-                    <td>{formatDate(year.startDate)}</td>
-                    <td>{formatDate(year.endDate)}</td>
-                    <td><span className="academic-years-status" data-status={getStatus(year, today)}>
-                      {statuses[getStatus(year, today)]}
-                    </span></td>
+                    </td>
                     <td>{year.semesterCount}</td>
                     <td className="academic-years-note-cell">{year.note || '—'}</td>
                     <td className="academic-years-row-actions">
@@ -273,8 +359,10 @@ export default function AcademicYearsPage() {
                       }}>Học kỳ</button>
                       <button type="button" aria-label={`Sửa năm học ${year.code}`}
                         onClick={() => openForm(year)}>Sửa</button>
-                      <button type="button" aria-label={`Xóa năm học ${year.code}`}
+                      <button type="button" disabled={saving || Boolean(deletionReason(year))}
+                        aria-label={`Xóa năm học ${year.code}`}
                         onClick={() => confirmDeletion(year)}>Xóa</button>
+                      {deletionReason(year) && <small>{deletionReason(year)}</small>}
                     </td>
                   </tr>
                 ))}

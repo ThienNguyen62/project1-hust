@@ -1,5 +1,31 @@
 # Tiến độ Project I
 
+## 18/12/2026 · Chốt F2.1 và F2.1.1
+
+Đã triển khai và kiểm thử tự động. [Hồ sơ F2.1](features/F2.1-school-years/README.md) là nguồn tra cứu hiện hành, gồm cả bốn trạng thái thời gian. [Kết quả](features/F2.1-school-years/test-results.md) ghi nhận 86/86 ca đạt. Nghiệm thu thủ công trên trình duyệt kết nối backend thật còn mở. Đợt chuẩn hóa chỉ kiểm tra tài liệu. Các mục bên dưới phản ánh từng thời điểm.
+
+## Cập nhật 18/12/2026 · Trạng thái năm học
+
+- Năm tương lai gần nhất hiển thị “Sắp diễn ra”, các năm xa hơn hiển thị “Chưa diễn ra”. Đồng bộ bảng, năm thẻ thống kê, bộ lọc và form. Lint, build và 15/15 bài Playwright F2.1 với API mô phỏng đạt.
+
+## Cập nhật 18/12/2026 · F2.1.1 Chỉnh sửa năm học
+
+- [Quy tắc](features/F2.1-school-years/business-rules.md) SY-BR-008, 017 và 018. Trường khóa theo trạng thái gốc. Khi đổi lịch, kiểm tra học kỳ, xếp lớp, phân công, điểm danh và đồng bộ năm hiện hành trước khi ghi ảnh sau chỉnh sửa. Không tự đổi dữ liệu liên quan.
+- [Ma trận](testing/test-matrix.md) và [kết quả](features/F2.1-school-years/test-results.md) đạt 86/86 ca, tăng 18 ca. Unit 7/7, tích hợp HTTP với MySQL tạm đạt, Chrome 16/16 bài gồm smoke test. Build, lint và diff đạt.
+- Chưa nghiệm thu trình duyệt kết nối backend thật. Bước tiếp theo là kiểm tra trực tiếp trên môi trường thử riêng.
+
+
+## Cập nhật 18/12/2026 · F2.1 Quản lý năm học
+
+- [Quy tắc](features/F2.1-school-years/business-rules.md) và [hướng dẫn](features/F2.1-school-years/README.md). Admin xác nhận năm giao nhau và có thể sao chép cấu trúc lớp khi thêm. Năm hiện hành đồng bộ theo giờ Việt Nam khi đăng nhập, tải hoặc lưu dữ liệu năm. Nhật ký phân biệt thủ công và tự động. Không đổi schema.
+- [Ma trận](testing/test-matrix.md) và [kết quả](features/F2.1-school-years/test-results.md). Đạt 68/68 ca, gồm 7 ca unit, 44 ca API trên MySQL tạm và 17 ca chính trên Chrome với API mô phỏng. Playwright đạt 13/13 bài kể cả smoke test. Build, lint và kiểm tra diff đạt.
+- Cần nghiệm thu trên web nối backend thử thật, đặc biệt thao tác liên màn hình và bố cục thiết bị thật.
+
+## Cập nhật 18/12/2026 · Seed Version 1.0
+
+- [Reset và dữ liệu mẫu](testing/seed.md). Đã sao lưu và reset MySQL phát triển, giữ Admin và quyền. 3 năm, 15 lớp, 113 học sinh, 18 giáo viên, 12 phân công, 13 buổi, 95 kết quả và 107 nhật ký. Không thấy bản ghi mồ côi trên 14 khóa ngoại. Lệnh thường chạy lại giữ nguyên dữ liệu.
+- HTTP trên Express và MySQL thật đạt đăng nhập GVCN, từ chối tài khoản khóa và lớp ngoài phạm vi, danh sách học sinh và giáo viên, điểm danh, lịch sử, báo cáo 73,33% và Dashboard. Admin tạm trong transaction đã rollback. Chưa thử mật khẩu Admin chính, khôi phục bản sao hoặc giao diện. Tiếp theo cần nghiệm thu trên web và cập nhật bài thử phụ thuộc mã cũ.
+
 ## Cập nhật 17/12/2026 · T1
 
 - Thiết lập [Playwright](../tests/README.md) độc lập với frontend và backend. [Smoke test](testing/README.md) đạt 1/1 trên Chrome headless. Chưa thêm kiểm thử nghiệp vụ hoặc cấu hình database thử.
@@ -67,7 +93,7 @@ Cập nhật 05/12/2026. MVP quản lý trường THPT có hai vai trò Admin v�
 | --- | --- |
 | Trang công khai và Dashboard | Có trang giới thiệu, đăng nhập và dashboard Admin lấy số liệu từ MySQL. Trang chủ GVCN có lối vào các lớp được phân công. [Dashboard Admin](note/core.md#dashboard) |
 | F1.1, F1.2 | Có đăng nhập, kiểm tra phiên và đăng xuất. API quản lý năm học, học kỳ và lớp yêu cầu Admin. [Xác thực](note/accounts.md#login) |
-| F2.1–F2.3 | Đã có CRUD năm học, học kỳ và lớp. Danh sách lớp hiển thị sĩ số và GVCN theo ngày xem. Chưa có thao tác đặt năm hiện hành. [Năm học](note/school.md#academic-years) · [Học kỳ](note/school.md#semesters) · [Lớp học](note/school.md#classrooms) |
+| F2.1–F2.3 | Đã có CRUD năm học, học kỳ và lớp. Danh sách lớp hiển thị sĩ số và GVCN theo ngày xem. Tại mốc này chưa có thao tác đặt năm hiện hành. Xem cập nhật F2.1 ngày 18/12/2026. [Năm học](features/F2.1-school-years/README.md) · [Học kỳ](note/school.md#semesters) · [Lớp học](note/school.md#classrooms) |
 | F3.1 | Admin có thể thêm, xem, sửa, tìm và xóa hồ sơ chưa xếp lớp. Hồ sơ có liên kết xếp lớp được giữ lại. [Hồ sơ học sinh](note/students.md#profiles) |
 | Phần còn lại | Chưa có luồng hoàn chỉnh cho quản lý tài khoản/mật khẩu, tra cứu học sinh theo phạm vi GVCN, điểm danh, báo cáo và tra cứu nhật ký thao tác. Đề cương |
 

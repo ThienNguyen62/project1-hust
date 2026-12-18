@@ -12,7 +12,7 @@ Admin mở **Giáo viên → Quản lý giáo viên** tại `/dashboard#/tac-vu/
 
 - `GET /api/teachers` đọc danh sách, `POST /api/teachers` tạo hồ sơ. `PUT /api/teachers/:id` sửa và `DELETE /api/teachers/:id` xóa. Các route yêu cầu Admin. Yêu cầu ghi phải có Origin hợp lệ.
 - Hồ sơ lưu trong `GIAO_VIEN`. `TaiKhoanID` có thể trống và tham chiếu `TAI_KHOAN` khi đã được cấp. API hồ sơ chỉ đọc liên kết này. Xóa bị chặn nếu đã có tài khoản hoặc nếu hồ sơ được tham chiếu bởi `PHAN_CONG_CHU_NHIEM`.
-- Seed có `GV-MAU-01` với thông tin liên hệ, `GV-MAU-02` với liên hệ để trống để thử sửa/xóa và `GV-MAU-03` với tài khoản mẫu đã liên kết để thử chặn xóa.
+- [Dữ liệu mẫu Version 1.0](../testing/seed.md). GV001–GV018 đều có thông tin liên hệ và tài khoản.
 
 Đã kiểm tra CRUD, mã trùng, dữ liệu sai, Admin/GVCN, Origin và hai trường hợp chặn xóa qua API trên MySQL. Seed chạy lại hai lần, frontend qua lint và build. Chưa thao tác qua trình duyệt. Bước kế tiếp là phân công giáo viên chủ nhiệm.
 
@@ -34,9 +34,9 @@ Admin chọn khối để giới hạn ba số liệu tổng hợp. Trạng thá
 
 ### Thử trên database phát triển
 
-1. Admin mở màn hình **Phân công chủ nhiệm**. Chọn năm `2029-2030`, bấm **Phân công** ở lớp `10-XL-MAU-2`, chọn giáo viên `GV-MAU-02` và ngày bắt đầu `05/09/2029`.
-2. Tìm lớp `10-XL-MAU-1`, bấm **Thay GVCN**, chọn `GV-MAU-01` và ngày `15/11/2029`. Lịch sử phải hiện cùng mốc cho ngày kết thúc bản ghi cũ và ngày bắt đầu bản ghi mới.
-3. Đăng nhập bằng tài khoản phát triển `gvcn-phancong-demo` với mật khẩu mẫu `GvcnDemo!2029`. Tài khoản chỉ thấy các giai đoạn của `GV-PC-MAU-01`, kể cả sau khi được thay, và không có nút phân công.
+1. Admin mở **Phân công chủ nhiệm**, chọn 2026-2027.
+2. Chọn 10A5 và phân công GV013 từ hôm nay.
+3. Đăng nhập gv013 để kiểm tra lớp mới từ ngày hiệu lực.
 
 Ngày 07/12/2026, đã kiểm tra API trên cổng 3000 và MySQL, gồm quyền Admin/GVCN, Origin, khoảng ngoài năm học, phân công đồng thời, giai đoạn liền nhau, yêu cầu thay gửi lại và nhật ký. Chrome headless đã thao tác tạo, thay, xem lịch sử, lọc tìm kiếm và tra cứu theo quyền GVCN. Seed chạy lại hai lần, frontend qua lint và build.
 

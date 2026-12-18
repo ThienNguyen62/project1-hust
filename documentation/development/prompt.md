@@ -1,3 +1,5 @@
+> **Bản lưu lịch sử, ngoài tài liệu chính thức.** Xem [mục lục hiện hành](../README.md) và [bối cảnh thiết kế](../design/interface-reference.md).
+
 > Yêu cầu của giai đoạn dựng Dashboard mẫu. Xem [tiến độ hiện tại](../status.md) để biết các chức năng đã phát triển.
 
 Hãy tạo giao diện frontend cho trang chủ Dashboard của website quản lý trường THPT.

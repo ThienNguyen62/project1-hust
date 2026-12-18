@@ -23,7 +23,7 @@ Xem [bản đồ module backend](../../backend/src/modules/README.md) để tìm
 
 | Chức năng | Nội dung | Mã nguồn |
 | --- | --- | --- |
-| [F2.1 · Năm học](school.md#academic-years) | Luồng quản lý năm học và các quy tắc liên quan. | [AcademicYearsPage.jsx](../../frontend/src/components/academic-years/AcademicYearsPage.jsx), [academic-year.service.js](../../backend/src/modules/academics/services/academic-year.service.js) |
+| [F2.1 · Năm học](../features/F2.1-school-years/README.md) | [Quy tắc F2.1](../features/F2.1-school-years/business-rules.md) và [kiểm thử](../features/F2.1-school-years/test-cases.md). | [AcademicYearsPage.jsx](../../frontend/src/components/academic-years/AcademicYearsPage.jsx), [academic-year.service.js](../../backend/src/modules/academics/services/academic-year.service.js) |
 | [F2.2 · Học kỳ](school.md#semesters) | Luồng quản lý học kỳ và kiểm tra khoảng ngày. | [Semesters.jsx](../../frontend/src/components/academic-years/Semesters.jsx), [semester.service.js](../../backend/src/modules/academics/services/semester.service.js) |
 | [F2.3 · Lớp học](school.md#classrooms) | Luồng quản lý lớp, bộ lọc và dữ liệu theo ngày. | [ClassroomsPage.jsx](../../frontend/src/components/classrooms/ClassroomsPage.jsx), [classroom.repository.js](../../backend/src/modules/academics/repositories/classroom.repository.js) |
 

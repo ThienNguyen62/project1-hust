@@ -32,6 +32,8 @@ Ghi, chốt và mở khóa dùng giao dịch chung với nhật ký `NHAT_KY_THA
 
 ## Thử trên web
 
+[Dữ liệu mẫu Version 1.0](../testing/seed.md). Dùng gv001, lớp 10A1 ngày 17/12/2026 để xem buổi sáng đã chốt và chiều đã lưu.
+
 Trên dữ liệu thử, kiểm tra lớp trên 10 học sinh, đổi C/K/P, điền tự động và đối chiếu trang 2. Hủy đổi ngày khi chưa lưu rồi kiểm tra bản nháp. Thử GVCN chỉ đọc, ngày kết thúc phân công, chốt thiếu và đủ, mở khóa bằng Admin, xem lịch sử. Giai đoạn 4 dùng Chrome và API mô phỏng, chưa nghiệm thu lưu trên MySQL thật.
 
 ### Ca mẫu và kết quả trước giai đoạn 4

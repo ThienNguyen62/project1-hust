@@ -2,6 +2,17 @@
 
 [Trang chính](../README.md) · [Tiến độ mới nhất](status.md) · [Tra cứu mã nguồn](note/README.md)
 
+## Hồ sơ chức năng
+
+**[F2.1 · Quản lý năm học](features/F2.1-school-years/README.md)** bao gồm cập nhật F2.1.1. Đã có kết quả tự động, còn chờ nghiệm thu thủ công.
+
+| Bạn cần | Đọc trực tiếp |
+|---|---|
+| Dùng website | [Hướng dẫn theo thao tác](features/F2.1-school-years/user-guide.md) |
+| Phân tích nghiệp vụ | [Tác nhân và ca sử dụng](features/F2.1-school-years/README.md) · [Quy tắc SY-BR](features/F2.1-school-years/business-rules.md) |
+| Đối chiếu mã nguồn | [Thiết kế, API và MySQL](features/F2.1-school-years/technical-design.md) |
+| Kiểm tra phạm vi đã xác minh | [Test Case](features/F2.1-school-years/test-cases.md) · [Kết quả](features/F2.1-school-years/test-results.md) · [Ma trận chung](testing/test-matrix.md) |
+
 ## Bắt đầu
 
 | Bạn đang làm gì? | Mở ở đây |
@@ -17,7 +28,7 @@
 | Nhóm | Chức năng |
 | --- | --- |
 | Trang chủ | [Dashboard và thanh điều hướng](note/core.md#dashboard) · [Đăng nhập](note/accounts.md#login) |
-| Nhà trường | [Năm học](note/school.md#academic-years) · [Học kỳ](note/school.md#semesters) · [Lớp](note/school.md#classrooms) |
+| Nhà trường | [Năm học](features/F2.1-school-years/README.md) · [Học kỳ](note/school.md#semesters) · [Lớp](note/school.md#classrooms) |
 | Học sinh | [Hồ sơ](note/students.md#profiles) · [Xếp và chuyển lớp](note/students.md#enrollment) · [Điểm danh](note/attendance.md) |
 | Giáo viên | [Hồ sơ](note/teachers.md#profiles) · [Phân công chủ nhiệm](note/teachers.md#homeroom) |
 | Quản trị hệ thống | [Phân quyền](note/accounts.md#permissions) · [Tài khoản và nhật ký](note/management.md) |
@@ -31,9 +42,10 @@
 
 </details>
 
-<details>
-<summary>Tài liệu ban đầu, chỉ dùng khi cần đối chiếu lịch sử</summary>
 
-[Kế hoạch xác thực](design/authentication-plan.md) · [Định hướng dự án](development/prompt.md) · [Khởi chạy thủ công trước đây](development/manual-start.md)
+## Quy ước tra cứu và bổ sung tài liệu
 
-</details>
+- Người bảo trì và trợ lý AI đọc [tiến độ](status.md), mở hồ sơ chức năng rồi đối chiếu quy tắc, mã nguồn liên kết và bằng chứng kiểm thử. Các mục có ngày cũ chỉ phản ánh mốc lịch sử.
+- Mỗi hồ sơ trong `features/<mã>-<tên>/` dùng sáu file của F2.1 làm mẫu. README giới thiệu phạm vi, business-rules ghi quy tắc một lần, user-guide hướng dẫn thao tác, technical-design nối API với mã nguồn, test-cases và test-results giữ mã truy xuất.
+- [Ghi chú theo module](note/README.md) vẫn là điểm vào cho các chức năng chưa có hồ sơ riêng. Thiết kế chung nằm trong `design/`, hướng dẫn chạy và kiểm tra trong `setup/` và `development/`.
+- Xem [kiểm tra thủ công từng thành phần](development/manual-start.md) và [bối cảnh thiết kế giao diện](design/interface-reference.md) khi cần đối chiếu.

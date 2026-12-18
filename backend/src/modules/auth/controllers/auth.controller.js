@@ -14,7 +14,7 @@ function cookieOptions(req) {
   return { httpOnly: true, sameSite: 'lax', secure: req.secure, path: '/api' };
 }
 
-export function createAuthController(authService, accountRepository, clientOrigin, permissionRepository) {
+export function createAuthController(authService, accountRepository, clientOrigin, permissionRepository, currentYear) {
   function checkOrigin(req, res, next) {
     if (req.get('Origin') !== clientOrigin) {
       return res.status(403).json({ message: 'Nguồn yêu cầu không hợp lệ.' });
@@ -55,6 +55,7 @@ export function createAuthController(authService, accountRepository, clientOrigi
     if (!user) {
       return res.status(401).json({ message: 'Không thể đăng nhập bằng thông tin đã nhập.' });
     }
+    await currentYear.onLogin(user.id);
     await endSession(readSessionId(req));
     const id = await startSession(user);
     if (!id) return res.status(503).json({ message: 'Máy chủ đang bận. Vui lòng thử lại sau.' });

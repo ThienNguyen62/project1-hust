@@ -4,7 +4,7 @@ const currentYear = `
          DATE_FORMAT(TuNgay, '%Y-%m-%d') AS startDate,
          DATE_FORMAT(DenNgay, '%Y-%m-%d') AS endDate
   FROM NAM_HOC
-  WHERE HienHanh = 1 OR ? BETWEEN TuNgay AND DenNgay
+  WHERE ? BETWEEN TuNgay AND DenNgay
   ORDER BY HienHanh DESC, TuNgay DESC, NamHocID DESC LIMIT 1`;
 
 export class DashboardRepository {

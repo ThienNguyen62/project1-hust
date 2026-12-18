@@ -1,4 +1,4 @@
-﻿# Cài đặt frontend lần đầu
+# Cài đặt frontend lần đầu
 
 Mục tiêu: cài React + Vite bằng JavaScript trong `frontend/`. Chưa cần backend hay SQL Server.
 
@@ -120,7 +120,7 @@ Hai lệnh này đã được kiểm tra thành công. Việc kiểm tra giao di
 
 ## Bước 5 — Chạy thử
 
-Làm theo [start.md](./start.md) để chạy server và kiểm tra giao diện.
+Làm theo [start.md](../start.md) để chạy server và kiểm tra giao diện.
 
 **Kết quả cần đạt:** trang mẫu React/Vite mở được, nút đếm hoạt động và giao diện cập nhật khi sửa source.
 
