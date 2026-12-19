@@ -1,6 +1,6 @@
 # Đăng nhập và phiên
 
-[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/note/accounts.md#login)
+[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/features/F1-accounts.md)
 
 ## Luồng xử lý
 

@@ -1,53 +1,26 @@
-# Project I · Hướng dẫn đọc tài liệu
+# Project I · Tra cứu tài liệu
 
-[Trang chính](../README.md) · [Tiến độ mới nhất](status.md) · [Tra cứu mã nguồn](note/README.md)
+[Cài đặt và chạy](start.md) · [Kiến trúc và Git](architecture.md) · [Dữ liệu](database.md) · [Phụ thuộc](dependencies.md)
 
-## Hồ sơ chức năng
+[Tiến độ](status.md) · [Việc còn lại](roadmap.md) · [Kiểm thử](testing/README.md) · [Hồi quy](testing/regression.md)
 
-| Hồ sơ | Thao tác | Nghiệp vụ | Kỹ thuật |
-| --- | --- | --- | --- |
-| [F2.1 · Quản lý năm học](features/F2.1-school-years/README.md) | [Hướng dẫn](features/F2.1-school-years/user-guide.md) | [Quy tắc](features/F2.1-school-years/business-rules.md) | [Thiết kế](features/F2.1-school-years/technical-design.md) |
-| [F2.3 · Quản lý lớp học](features/F2.3-classrooms/README.md) | [Hướng dẫn](features/F2.3-classrooms/user-guide.md) | [Quy tắc](features/F2.3-classrooms/business-rules.md) | [Thiết kế](features/F2.3-classrooms/technical-design.md) |
-| [F3.1–F3.4 · Quản lý học sinh](features/F3.1-students/README.md) | [Hướng dẫn](features/F3.1-students/user-guide.md) | [Quy tắc](features/F3.1-students/business-rules.md) | [Thiết kế](features/F3.1-students/technical-design.md) |
-| [F4.1 · Quản lý giáo viên](features/F4.1-teachers/README.md) | [Hướng dẫn](features/F4.1-teachers/user-guide.md) | [Quy tắc](features/F4.1-teachers/business-rules.md) | [Thiết kế](features/F4.1-teachers/technical-design.md) |
-| [F4.2–F4.4 · Phân công chủ nhiệm](features/F4.2-homeroom/README.md) | [Hướng dẫn](features/F4.2-homeroom/user-guide.md) | [Quy tắc](features/F4.2-homeroom/business-rules.md) | [Thiết kế](features/F4.2-homeroom/technical-design.md) |
-| [F5.1–F5.5 · Quản lý điểm danh](features/F5.1-attendance/README.md) | [Hướng dẫn](features/F5.1-attendance/user-guide.md) | [Quy tắc](features/F5.1-attendance/business-rules.md) | [Thiết kế](features/F5.1-attendance/technical-design.md) |
+## Chọn chức năng
 
-[Ma trận chung](testing/test-matrix.md) · [Ca F2.1](features/F2.1-school-years/test-cases.md) · [Kết quả F2.1 và F2.1.1](features/F2.1-school-years/test-results.md) · [Kết quả F2.3](features/F2.3-classrooms/test-results.md)
+| Hồ sơ | Tra cứu |
+|---|---|
+| [F1 · Xác thực, tài khoản và phân quyền](features/F1-accounts.md) | Phiên, vai trò, đổi mật khẩu |
+| [F2.1 · Quản lý năm học](features/F2.1-school-years.md) | Niên khóa, năm hiện hành, F2.2 học kỳ |
+| [F2.3 · Quản lý lớp học](features/F2.3-classrooms.md) | Sĩ số, GVCN, chi tiết và Excel |
+| [F3.1–F3.4 · Quản lý học sinh](features/F3-students.md) | Hồ sơ, tra cứu, xếp và chuyển lớp |
+| [F4.1 · Quản lý giáo viên](features/F4.1-teachers.md) | Danh bạ và liên kết tài khoản |
+| [F4.2–F4.4 · Phân công chủ nhiệm](features/F4.2-homeroom.md) | Thay GVCN và lịch sử |
+| [F5.1–F5.5 · Quản lý điểm danh](features/F5-attendance.md) | Ghi, chốt, mở khóa và lịch sử |
+| [F6 · Báo cáo chuyên cần](features/F6-reports.md) | Phạm vi, tỷ lệ, xuất Excel |
+| [F7 · Nhật ký, Excel và sao lưu](features/F7-utilities.md) | Nhập tệp, nhật ký, sao lưu và phục hồi |
+| [Trang chủ và thông báo](features/dashboard.md) | Số liệu, chuông và menu |
 
-## Bắt đầu
+Đọc quy tắc và API trong hồ sơ, sau đó tra ảnh hưởng trong [bản đồ phụ thuộc](dependencies.md). [Ma trận](testing/test-matrix.md) dẫn đến ca thử và kết quả.
 
-| Bạn đang làm gì? | Mở ở đây |
-| --- | --- |
-| Lần đầu chạy dự án | [Cài đặt và cấu hình](development/local.md) → [Khởi chạy và xử lý lỗi](start.md) |
-| Tìm hiểu cách ứng dụng hoạt động | [Tổng quan kỹ thuật](design/overview.md) → [Theo dõi một lần lưu điểm danh](development/read-code.md) |
-| Sửa một chức năng | [Tìm theo tên hoặc mã F1–F7](note/README.md) → [Tra REST API](development/api.md) |
-| Kiểm thử | [Chạy Playwright](../tests/README.md) · [Kịch bản và kết quả](testing/README.md) |
-| Viết báo cáo | [Kiến trúc](design/architecture-report.md) · [Công nghệ](design/tech.md) · [Thiết kế dữ liệu](database.md) |
+## Tư liệu lịch sử
 
-## Tra nhanh theo màn hình
-
-| Nhóm | Chức năng |
-| --- | --- |
-| Trang chủ | [Dashboard và thanh điều hướng](note/core.md#dashboard) · [Đăng nhập](note/accounts.md#login) |
-| Nhà trường | [Năm học](features/F2.1-school-years/README.md) · [Học kỳ](note/school.md#semesters) · [Lớp](features/F2.3-classrooms/README.md) |
-| Học sinh | [Hồ sơ](features/F3.1-students/README.md) · [Xếp và chuyển lớp](features/F3.1-students/user-guide.md) · [Điểm danh](features/F5.1-attendance/README.md) |
-| Giáo viên | [Hồ sơ](features/F4.1-teachers/README.md) · [Phân công chủ nhiệm](features/F4.2-homeroom/README.md) |
-| Quản trị hệ thống | [Phân quyền](note/accounts.md#permissions) · [Tài khoản và nhật ký](note/management.md) |
-| Tiện ích | [Báo cáo chuyên cần và Excel](note/management.md) |
-
-<details>
-<summary>Vận hành và làm việc nhóm</summary>
-
-- [Cài từng thành phần](setup/README.md) · [Dữ liệu mẫu](note/core.md#local-data) · [Sao lưu và phục hồi](setup/backup-restore.md)
-- [Git](development/git.md) · [Quy tắc dự án](../.agents/AGENTS.md)
-
-</details>
-
-
-## Quy ước tra cứu và bổ sung tài liệu
-
-- Người bảo trì và trợ lý AI đọc [tiến độ](status.md), mở hồ sơ chức năng rồi đối chiếu quy tắc, mã nguồn liên kết và bằng chứng kiểm thử. Các mục có ngày cũ chỉ phản ánh mốc lịch sử.
-- Mỗi hồ sơ trong `features/<mã>-<tên>/` dùng sáu file của F2.1 làm mẫu. README giới thiệu phạm vi, business-rules ghi quy tắc một lần, user-guide hướng dẫn thao tác, technical-design nối API với mã nguồn, test-cases và test-results giữ mã truy xuất.
-- [Ghi chú theo module](note/README.md) vẫn là điểm vào cho các chức năng chưa có hồ sơ riêng. Thiết kế chung nằm trong `design/`, hướng dẫn chạy và kiểm tra trong `setup/` và `development/`.
-- Xem [kiểm tra thủ công từng thành phần](development/manual-start.md) và [bối cảnh thiết kế giao diện](design/interface-reference.md) khi cần đối chiếu.
+[Khảo sát phụ thuộc](overview.md) · [Tổng quan thiết kế](design/overview.md). Các đường dẫn bên trong báo cáo và tiến độ cũ có thể thuộc cấu trúc trước đây. Dùng bảng trên để tìm hồ sơ hiện hành.

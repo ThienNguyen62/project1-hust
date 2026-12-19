@@ -1,5 +1,13 @@
 # Tiến độ Project I
 
+## 19/12/2026 · Khảo sát phụ thuộc và tinh gọn tài liệu
+
+Đã giảm từ 68 xuống 26 file. [Mục lục](README.md) dẫn đến 10 hồ sơ chức năng, [bản đồ phụ thuộc và 10 luồng nghiệp vụ](dependencies.md), [bằng chứng kiểm thử](testing/README.md) và [công việc còn lại](roadmap.md).
+
+- **Đã đối chiếu** đủ 61 mã quy tắc nghiệp vụ và 106 mã ca kiểm thử. Cả 4 sơ đồ Mermaid mới hiển thị được. Đã sửa mô tả khóa chính của bảng `CHI_TIET_DIEM_DANH` theo schema hiện có.
+- **Chưa nghiệm thu** trên web nối Express và MySQL thật. Đợt tổ chức tài liệu không thay đổi mã nguồn hay database và không chạy lại kiểm thử ứng dụng. 22 kịch bản CROSS trong [ma trận hồi quy](testing/regression.md) vẫn ở trạng thái NOT RUN.
+- **Tiếp theo** rà soát liên kết lịch sử trong tiến độ và [báo cáo khảo sát](overview.md), thống nhất các quyết định còn mở và bổ sung ca tái hiện cho BUG-01 đến BUG-03 trước khi sửa.
+
 ## 18/12/2026 · Hồ sơ năm chức năng
 
 Đã đối chiếu mã nguồn và cập nhật [mục lục](README.md) cho lớp, học sinh, giáo viên, phân công và điểm danh. Giữ nguyên hai file kiểm thử F2.3. Tám file kiểm thử mới để trống. Đợt này chỉ cập nhật tài liệu, chưa chạy kiểm thử hoặc nghiệm thu. Khi tiếp tục, đối chiếu các bằng chứng đã lưu trong ghi chú module.

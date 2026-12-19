@@ -21,4 +21,4 @@ Chọn nghiệp vụ từ bảng. Trong từng module, các file được chia v
 
 [management.routes.js](management.routes.js) giữ đường dẫn /api/management mà frontend đang dùng. Router này ghép tài khoản, báo cáo, năm hiện hành, nhật ký và Excel. Đổi mật khẩu cá nhân và xem báo cáo được xử lý trước bước giới hạn các thao tác còn lại cho Admin.
 
-Ví dụ đọc theo chiều từ web xuống MySQL trong [hướng dẫn điểm danh](../../../documentation/development/read-code.md).
+Ví dụ đọc theo chiều từ web xuống MySQL trong [hướng dẫn điểm danh](../../../documentation/architecture.md).

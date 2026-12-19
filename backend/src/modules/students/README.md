@@ -1,6 +1,6 @@
 # Học sinh và xếp lớp
 
-[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/note/students.md#enrollment)
+[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/features/F3-students.md)
 
 ## Luồng xử lý
 

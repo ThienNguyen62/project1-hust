@@ -1,10 +1,10 @@
 # Ma trận kiểm thử Version 1.0
 
-Ma trận hiện bao phủ [F2.1 và F2.1.1](../features/F2.1-school-years/README.md). Xem thêm F2.3 bên dưới. Mỗi ca chỉ tính theo quy tắc chính, dù có thể kiểm tra nhiều bước.
+[Các đợt kiểm tra khác](README.md) · [Hồi quy](regression.md). Mỗi ca chỉ tính theo quy tắc chính, dù có thể kiểm tra nhiều bước.
 
 ## F2.3 · Quản lý lớp học · 18/12/2026
 
-[15 quy tắc](../features/F2.3-classrooms/business-rules.md) · [16 ca](../features/F2.3-classrooms/test-cases.md) · [Bằng chứng](../features/F2.3-classrooms/test-results.md)
+[15 quy tắc](../features/F2.3-classrooms.md) · [16 ca](F2.3-classrooms.md#cases) · [Bằng chứng](F2.3-classrooms.md#results)
 
 | Ca CL-TC | Tầng kiểm tra | Kết quả |
 |---|---|---|
@@ -15,7 +15,7 @@ Ma trận hiện bao phủ [F2.1 và F2.1.1](../features/F2.1-school-years/READM
 
 ## F2.1 · Quản lý năm học · 18/12/2026
 
-[Quy tắc](../features/F2.1-school-years/business-rules.md) · [Test Case](../features/F2.1-school-years/test-cases.md) · [Kết quả và môi trường](../features/F2.1-school-years/test-results.md)
+[Quy tắc](../features/F2.1-school-years.md) · [Test Case](F2.1-school-years.md#cases) · [Kết quả và môi trường](F2.1-school-years.md#results)
 
 | Chức năng | Tổng | PASS | FAIL | BLOCKED | NOT RUN |
 |---|---:|---:|---:|---:|---:|
@@ -44,4 +44,4 @@ Ma trận hiện bao phủ [F2.1 và F2.1.1](../features/F2.1-school-years/READM
 
 ## F3.1 · 18/12/2026
 
-[HS-TC-01–04](../note/students.md#profiles) PASS. Trạng thái và Excel qua MySQL tạm, cuộn bảng và tải tệp qua Chrome với API mô phỏng.
+[HS-TC-01–04](F3-students.md) PASS. Trạng thái và Excel qua MySQL tạm, cuộn bảng và tải tệp qua Chrome với API mô phỏng.

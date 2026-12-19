@@ -42,7 +42,7 @@ npm.cmd --prefix tests run e2e -- --workers=1
 
 Node test runner chạy logic ngày và HTTP. Integration tạo instance MySQL tạm chỉ nghe loopback, cổng ngẫu nhiên 34000–35999. Helper kiểm tra thư mục dữ liệu và cổng trước khi nạp schema, ghi dữ liệu và đóng instance. Không cần chạy seed. Lỗi `test rollback` được gây ra có chủ đích để kiểm tra giao dịch. Playwright dùng API mô phỏng.
 
-[Kết quả F2.1](../documentation/features/F2.1-school-years/test-results.md). [Bộ HTTP cũ](../backend/test/README.md) nằm riêng và có thao tác ghi MySQL.
+[Kết quả F2.1](../documentation/testing/F2.1-school-years.md). [Bộ HTTP cũ](../backend/test/README.md) nằm riêng và có thao tác ghi MySQL.
 
 Khi sửa lỗi, viết ca tái hiện trước. Khi thêm chức năng, xác định đầu vào, quyền và kết quả mong đợi. Chọn tầng phù hợp, dùng dữ liệu độc lập và ưu tiên locator theo vai trò hoặc nhãn. Chạy riêng ca mới, chạy hồi quy, sau đó ghi môi trường và giới hạn trong [tài liệu kiểm thử](../documentation/testing/README.md).
 

@@ -1,6 +1,6 @@
 # Nhập và xuất Excel
 
-[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/note/management.md)
+[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/features/F7-utilities.md)
 
 ## Luồng xử lý
 

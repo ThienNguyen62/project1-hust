@@ -1,6 +1,6 @@
 # School Management API
 
-[Kiểm thử tích hợp](test/README.md) · [Tra cứu API](../documentation/development/api.md)
+[Kiểm thử tích hợp](test/README.md) · [Tra cứu API](../documentation/architecture.md)
 
 ## Bản đồ file để đọc code
 
@@ -16,7 +16,7 @@
 Quay lại [Project I](../README.md).
 
 
-Database được chọn hiện tại là **MySQL**, driver `mysql2` 3.24.6. Xem [hướng dẫn database](../documentation/setup/setup_database.md) để tạo database, tài khoản và điền DB_* vào .env. Chạy `npm run db:check` để kiểm tra SELECT 1. Những ghi chú SQL Server phía dưới là phạm vi bước thiết lập backend trước đây, không phải database được chọn hiện tại.
+Database được chọn hiện tại là **MySQL**, driver `mysql2` 3.24.6. Xem [hướng dẫn database](../documentation/start.md) để tạo database, tài khoản và điền DB_* vào .env. Chạy `npm run db:check` để kiểm tra SELECT 1. Những ghi chú SQL Server phía dưới là phạm vi bước thiết lập backend trước đây, không phải database được chọn hiện tại.
 
 ## 1. Cài đặt lần đầu
 
