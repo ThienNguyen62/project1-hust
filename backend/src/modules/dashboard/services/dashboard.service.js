@@ -25,9 +25,12 @@ export class DashboardService {
     }));
     const totals = Object.fromEntries(attendanceKeys.map((key) =>
       [key, daily.reduce((total, row) => total + row[key], 0)]));
-    const trendStart = new Date(`${today}T00:00:00Z`);
-    trendStart.setUTCDate(trendStart.getUTCDate() - 6);
-    const trend = daily.filter(({ day }) => day >= trendStart.toISOString().slice(0, 10));
+    function recent(days) {
+      const start = new Date(`${today}T00:00:00Z`);
+      start.setUTCDate(start.getUTCDate() - days + 1);
+      const first = start.toISOString().slice(0, 10);
+      return daily.filter(({ day }) => day >= first && day <= today);
+    }
     const grades = [10, 11, 12].map((grade) => {
       const rows = classrooms.filter((row) => row.grade === grade);
       return { grade, classrooms: rows.length, students: rows.reduce((total, row) => total + row.size, 0) };
@@ -42,7 +45,8 @@ export class DashboardService {
         teachers: new Set(classrooms.map(({ teacherCode }) => teacherCode).filter(Boolean)).size,
       },
       grades,
-      attendance: { ...totals, trend },
+      membership: data.membership,
+      attendance: { ...totals, trend: recent(7), trend30: recent(30) },
       todaySessions: {
         total: sessions.length,
         recorded: sessions.filter(({ status }) => status !== 'PLANNED').length,

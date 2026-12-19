@@ -10,10 +10,12 @@ Mở **Học sinh → Quản lý điểm danh**.
 
 Admin chọn năm, ngày, buổi sáng hoặc chiều, khối và lớp. GVCN chọn ngày và buổi, sau đó chọn trong các lớp được giao. Nếu chỉ có một lớp, hệ thống chọn sẵn. Nếu danh sách trống, kiểm tra ngày phân công và ngày vào lớp.
 
+**BR-01 · Ngày tương lai.** Vẫn chọn được ngày trong năm và xem dữ liệu theo quyền. Sau hôm nay (Asia/Ho_Chi_Minh), không nhập C/K/P hoặc ghi chú, điền tự động, lưu hay chốt. Khi sang ngày mới, chọn **Tải lại** để cập nhật quyền thao tác. Giữ quyền mở khóa riêng của Admin.
+
 ### Ghi và sửa
 
 1. Đối chiếu mã học sinh. Chọn **C** cho có mặt, **K** cho vắng không phép hoặc **P** cho vắng có phép. Chọn lại ô đang đánh dấu để trở về trạng thái đã lưu.
-2. Dùng biểu tượng bút để ghi chú. Ví dụ chọn P và ghi “Gia đình đã báo nghỉ”. Chọn **Điểm danh tự động** để điền có mặt cho mọi dòng còn trống, kể cả trang khác.
+2. Nhập trực tiếp vào cột **Ghi chú** bên phải **Họ và tên**. Buổi đã chốt chỉ hiển thị ghi chú để đọc. Ví dụ chọn P và ghi “Gia đình đã báo nghỉ”. Chọn **Điểm danh tự động** để điền có mặt cho mọi dòng còn trống, kể cả trang khác.
 3. Kiểm tra tổng theo trạng thái rồi **Lưu điểm danh**. Nếu chỉ nhập ghi chú cho dòng trống, chọn thêm trạng thái. Khi được hỏi bỏ thay đổi, chọn hủy nếu muốn quay lại lưu trước.
 
 ### Chốt và đối chiếu
@@ -47,6 +49,11 @@ flowchart LR
 
 CANCELLED là trạng thái chỉ đọc trên màn hình này. Khi đổi phạm vi hoặc tải lại trong lúc còn bản nháp, giao diện hỏi trước khi bỏ thay đổi. Nếu máy chủ báo xung đột, đối chiếu thay đổi của người khác trước khi nhập lại.
 
+## FIX-01 · Bảo vệ thay đổi chưa lưu
+
+- **DD-BR-09** So sánh kết quả và ghi chú của toàn bộ danh sách với dữ liệu đã lưu. Khi có khác biệt, hỏi trước khi đổi phạm vi, tải lại bảng, chuyển chức năng, đi Back/Forward hoặc đăng xuất. Hủy phải giữ bộ lọc, URL, trang bảng và nháp. Đồng ý cho phép bỏ nháp.
+- **DD-BR-10** Chặn rời màn hình trong ứng dụng khi đang lưu. Lỗi ghi giữ nháp. Lưu thành công hoặc sửa về giá trị cũ thì ngừng cảnh báo. Khi tải lại hoặc đóng trang, yêu cầu cảnh báo trình duyệt nếu còn thay đổi hoặc đang lưu.
+
 ## Thiết kế và xử lý
 
 ### Giao diện
@@ -59,11 +66,13 @@ Cần phiên và attendance.read cho GVCN, độc lập với students.read. Adm
 
 | Phương thức và đường dẫn dưới /api | Đầu vào và hành vi |
 | --- | --- |
-| GET /attendance/scope | Trả session, students, canWrite, canLock và canViewHistory |
+| GET /attendance/scope | Trả session, students, canWrite, canLock, canViewHistory và isFuture. Ngày tương lai trả canWrite và canLock bằng false |
 | GET /attendance/history | attendance.history, trả nhật ký mới nhất trước |
 | PUT /attendance/results | attendance.write, thêm entries gồm studentId, enrollmentId, status, note, previousStatus, previousNote |
 | POST /attendance/lock | attendance.lock, chốt theo dữ liệu đã lưu |
 | POST /attendance/unlock | Chỉ Admin, đưa buổi về OPEN |
+
+BR-01 · Máy chủ so sánh ngày học với ngày Việt Nam của yêu cầu. Sau khi kiểm tra phạm vi và quyền, PUT results và POST lock trả 409 cho ngày tương lai, trước khi ghi buổi, chi tiết hay nhật ký. Giao diện dùng isFuture từ server, dự phòng bằng giờ Việt Nam khi phản hồi cũ thiếu trường này.
 
 ### Xử lý trong giao dịch
 
@@ -81,7 +90,7 @@ C → P (có mặt), K → U (vắng không phép), P → E (vắng có phép). 
 
 Khóa ngoại ghép giữ đúng lần xếp lớp. Từ chối xếp hoặc chuyển lớp làm đổi danh sách buổi đã chốt.
 
-[BUG-01](../roadmap.md) · Rời màn hình qua menu có thể mất nháp. Lưu trước khi chuyển trang.
+[Dashboard](../../frontend/src/Dashboard.jsx) dùng [Navigation Guard](../../frontend/src/hooks/useNavigationGuard.js) với ref của bảng. Bảng dùng `entries` và `busy` để quyết định cho rời hay giữ lại. Khi hủy Back/Forward, quay lại đúng mục lịch sử mà không dựng lại bảng. Đăng xuất thành công mới tháo cảnh báo đóng trang. Nháp chỉ ở bộ nhớ React, trình duyệt quyết định có hiển thị cảnh báo khi đóng trang. [Kiểm thử FIX-01](../testing/regression.md).
 
 ## Phụ thuộc
 

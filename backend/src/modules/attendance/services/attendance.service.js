@@ -7,6 +7,17 @@ const statuses = ['P', 'E', 'U'];
 const validId = (value) => Number.isInteger(value) && value > 0 && value <= 2147483647;
 const validNote = (value) => value === null || (typeof value === 'string' && [...value].length <= 500);
 
+function viewScope(data, scope) {
+  const isFuture = scope.date > scope.today;
+  return { ...data, isFuture, canWrite: data.canWrite && !isFuture };
+}
+
+function requireAttendanceDate(scope) {
+  if (scope.date > scope.today) {
+    throw recordError(409, 'Không thể lưu hoặc chốt điểm danh cho ngày tương lai.');
+  }
+}
+
 export class AttendanceService {
   constructor(repository) {
     this.repository = repository;
@@ -28,7 +39,8 @@ export class AttendanceService {
   }
 
   async findScope(user, input) {
-    return this.requireScope(user, await this.repository.findScope(this.scopeFor(user, input)));
+    const scope = this.scopeFor(user, input);
+    return viewScope(this.requireScope(user, await this.repository.findScope(scope)), scope);
   }
 
   async listHistory(user, input) {
@@ -42,7 +54,7 @@ export class AttendanceService {
       this.requireScope(user, data);
       if (!data.canWrite) throw recordError(403, 'Bạn cần đang phụ trách lớp để ghi hoặc chốt điểm danh.');
       await operation(connection, scope, data);
-      return this.repository.findScope(scope, connection);
+      return viewScope(await this.repository.findScope(scope, connection), scope);
     });
   }
 
@@ -57,6 +69,7 @@ export class AttendanceService {
     }
 
     return this.mutate(user, input, async (connection, scope, { session, students }) => {
+      requireAttendanceDate(scope);
       if (['LOCKED', 'CANCELLED'].includes(session?.status)) {
         throw recordError(409, 'Buổi đã chốt hoặc đã hủy. Không thể lưu điểm danh.');
       }
@@ -88,6 +101,7 @@ export class AttendanceService {
 
   lock(user, input) {
     return this.mutate(user, input, async (connection, scope, { session, students }) => {
+      requireAttendanceDate(scope);
       if (session?.status === 'LOCKED') return;
       if (session?.status === 'CANCELLED') throw recordError(409, 'Buổi đã hủy.');
       if (!students.length) throw recordError(409, 'Buổi không có học sinh để chốt.');

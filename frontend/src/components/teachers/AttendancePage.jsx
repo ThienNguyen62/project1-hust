@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { requestSchoolRecords } from '../../api/school-records.js'
 import { defaultClassDate } from '../classrooms/school-date.js'
 import Icon from '../shared/Icon.jsx'
@@ -30,8 +30,7 @@ function assigned(row, date) {
   return row.startDate <= date && date <= row.yearEndDate && (!row.endDate || date < row.endDate)
 }
 
-export default function AttendancePage({ canManage }) {
-  const panel = useRef(null)
+export default function AttendancePage({ canManage, panel }) {
   const [scope, setScope] = useState({ grade: 10, period: 'AM', classId: '' })
   const { grade, period } = scope
   const source = useRows(canManage ? '/academic-years' : '/homeroom-assignments')

@@ -45,3 +45,9 @@
 ## F3.1 · 18/12/2026
 
 [HS-TC-01–04](F3-students.md) PASS. Trạng thái và Excel qua MySQL tạm, cuộn bảng và tải tệp qua Chrome với API mô phỏng.
+
+## F5 · 19/12/2026
+
+[FIX-01 · DD-BR-09–10, REG-21, CROSS-15–16](regression.md#fix-01) · PASS 8/8 bài Playwright trên Chrome với API mô phỏng. Xem phạm vi và giới hạn trong kết quả hồi quy.
+
+[BR01-TC-01–04](regression.md#br-01) · 19/12/2026 · PASS kiểm tra giờ Việt Nam, HTTP với MySQL độc lập và Chrome mô phỏng API.

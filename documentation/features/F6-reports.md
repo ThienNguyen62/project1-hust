@@ -2,7 +2,7 @@
 
 ## Lọc và xuất · /api/management
 
-**Tiện ích → Báo cáo chuyên cần** và tổng quan trang chủ GVCN. GET options lấy lớp và học kỳ. GET report và GET excel cùng dùng ReportService, các tham số year, grade, classroom, from, to và search khi xuất. Chọn ngày bắt đầu trước khi bấm tuần hoặc tháng. Nút Excel xuất tất cả trang theo bộ lọc. Tìm học sinh lọc bảng đang xem và tệp xuất, các thẻ tổng quan trên web vẫn theo phạm vi lớp và ngày.
+**Học sinh → Báo cáo chuyên cần** và tổng quan trang chủ GVCN. GET options lấy lớp và học kỳ. GET report và GET excel cùng dùng ReportService, các tham số year, grade, classroom, from, to và search khi xuất. Chọn ngày bắt đầu trước khi bấm tuần hoặc tháng. Nút Excel xuất tất cả trang theo bộ lọc. Tìm học sinh lọc bảng đang xem và tệp xuất, các thẻ tổng quan trên web vẫn theo phạm vi lớp và ngày.
 
 ## Phạm vi và công thức
 

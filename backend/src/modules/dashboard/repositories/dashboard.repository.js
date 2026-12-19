@@ -24,6 +24,15 @@ export class DashboardRepository {
       }
       const asOf = today < year.startDate ? year.startDate : today > year.endDate ? year.endDate : today;
       const classrooms = await this.classrooms.list(year.id, asOf, connection);
+      // Current membership differs from never having enrolled during this year.
+      const [[membership]] = await connection.execute(`
+        SELECT COUNT(*) AS total, COUNT(x.HocSinhID) AS assigned
+        FROM HOC_SINH h
+        LEFT JOIN (
+          SELECT DISTINCT e.HocSinhID FROM XEP_LOP e
+          JOIN LOP_HOC l ON l.LopHocID = e.LopHocID
+          WHERE l.NamHocID = ? AND e.TuNgay <= ? AND (e.DenNgay IS NULL OR e.DenNgay > ?)
+        ) x ON x.HocSinhID = h.HocSinhID`, [year.id, asOf, asOf]);
       const [unassigned] = await connection.execute(`
         SELECT h.HocSinhID AS id, h.MaHocSinh AS code, h.HoTen AS name
         FROM HOC_SINH h
@@ -53,7 +62,7 @@ export class DashboardRepository {
           AND x.TuNgay <= b.NgayHoc AND (x.DenNgay IS NULL OR x.DenNgay > b.NgayHoc)
         GROUP BY b.NgayHoc ORDER BY b.NgayHoc`, [year.id, year.startDate, year.endDate, today]);
       await connection.commit();
-      return { year, asOf, classrooms, unassigned, sessions, attendance };
+      return { year, asOf, membership, classrooms, unassigned, sessions, attendance };
     } catch (error) {
       await connection.rollback();
       throw error;

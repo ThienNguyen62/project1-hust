@@ -1,5 +1,25 @@
 # Tiến độ Project I
 
+## 19/12/2026 · BR-01 giới hạn điểm danh tương lai
+
+Cho phép xem, chặn nhập, lưu và chốt sau hôm nay theo giờ Việt Nam. MySQL phát triển không có buổi tương lai. [Kiểm thử](testing/regression.md#br-01) HTTP với MySQL tạm và 30/30 bài Chrome đạt. Còn nghiệm thu giao diện nối backend thật.
+
+## 19/12/2026 · Cột ghi chú điểm danh
+
+Đã chuyển [ghi chú](features/F5-attendance.md) sang cột sau họ tên. Lint và 9/9 [bài Playwright](../tests/e2e/attendance.spec.js) đạt với API mô phỏng, gồm kiểm tra ở 1440, 768 và 390 px. Còn kiểm tra lưu trên web nối backend thật.
+
+## 19/12/2026 · FIX-01 bảo vệ nháp điểm danh
+
+Đã chặn rời trang trong lúc lưu và hỏi trước khi bỏ thay đổi. [Kiểm thử](testing/regression.md#fix-01) đạt 8/8 bài FIX-01 và 19/19 bài hồi quy trên Chrome. Còn nghiệm thu với backend và MySQL thử thật.
+
+## 19/12/2026 · Điều hướng F6
+
+Đã chuyển [Báo cáo chuyên cần](features/F6-reports.md) sang **Học sinh**, ngay sau Quản lý điểm danh. Giữ nguyên đường dẫn, quyền và xử lý báo cáo. Chưa nghiệm thu trên trình duyệt.
+
+## 19/12/2026 · Nâng cấp Dashboard Admin
+
+Đã cập nhật [Dashboard](features/dashboard.md) với bố cục Bento Grid, hiệu ứng kính mờ và 5 biểu đồ. API bổ sung số học sinh thuộc lớp theo ngày và xu hướng chuyên cần 30 ngày. Lint và build đạt. Đã kiểm tra giao diện trên Chrome với API mô phỏng và đối chiếu riêng số liệu học sinh trên MySQL thật. Còn nghiệm thu trên web nối backend và MySQL thật.
+
 ## 19/12/2026 · Khảo sát phụ thuộc và tinh gọn tài liệu
 
 Đã giảm từ 68 xuống 26 file. [Mục lục](README.md) dẫn đến 10 hồ sơ chức năng, [bản đồ phụ thuộc và 10 luồng nghiệp vụ](dependencies.md), [bằng chứng kiểm thử](testing/README.md) và [công việc còn lại](roadmap.md).
