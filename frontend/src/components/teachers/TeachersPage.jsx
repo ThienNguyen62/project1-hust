@@ -3,7 +3,8 @@ import Icon from '../shared/Icon.jsx'
 import SchoolRecords from '../shared/SchoolRecords.jsx'
 
 const fields = [
-  { name: 'code', label: 'Mã giáo viên', maxLength: 20 },
+  { name: 'code', label: 'Mã giáo viên', placeholder: 'GV000 – GV999 (ví dụ: GV019)',
+    pattern: 'GV[0-9]{3}', title: 'GV và đúng 3 chữ số, từ GV000 đến GV999' },
   { name: 'name', label: 'Họ và tên', maxLength: 100 },
   { name: 'email', label: 'Email', type: 'email', maxLength: 254, required: false },
   { name: 'phone', label: 'Điện thoại', type: 'tel', maxLength: 20, required: false },

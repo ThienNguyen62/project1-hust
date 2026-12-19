@@ -1,6 +1,6 @@
 # Thống kê chuyên cần
 
-[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/note/management.md)
+[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/features/F6-reports.md)
 
 ## Luồng xử lý
 

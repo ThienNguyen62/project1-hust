@@ -31,11 +31,12 @@ export default function ProtectedDashboard() {
     }
   }, [])
 
-  async function handleLogout() {
+  async function handleLogout(onSuccess) {
     setLoggingOut(true)
     setError('')
     try {
       await logout()
+      onSuccess()
       window.location.replace('/login')
     } catch (error) {
       setError(error.message)

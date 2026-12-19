@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { accounts, attendance, academicYears, classrooms, home, students, teachers, userPermissions, navigationGroups } from '../../navigation.js'
+import { accounts, attendance, reports, academicYears, classrooms, home, students, teachers, userPermissions, navigationGroups } from '../../navigation.js'
 import Icon from '../shared/Icon.jsx'
 import logo from '../../assets/logo.png'
 
@@ -47,7 +47,7 @@ export default function Sidebar({ page, collapsed, canManageSchool, canViewAtten
 
   function renderItem(item) {
     const target = item.page ?? item
-    if (target === attendance && !canViewAttendance) return null
+    if (!canViewAttendance && (target === attendance || target === reports)) return null
     if (!canManageSchool && (target.admin || adminTasks.has(target))) return null
     if (!item.children) {
       return <NavigationItem key={item.href} item={item} current={page === item} onNavigate={onNavigate} />

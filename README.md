@@ -1,14 +1,18 @@
-# Project I · Quản lý trường THPT
+# Project I V1.0 · Quản lý trường THPT
 
 Ứng dụng dành cho **Admin** và **giáo viên chủ nhiệm (GVCN)**. Admin quản lý tài khoản, năm học, lớp, học sinh và giáo viên. GVCN tra cứu lớp phụ trách, điểm danh và xem chuyên cần theo phạm vi phân công.
 
-**[Bắt đầu với tài liệu dự án](documentation/README.md)** · [Tìm chức năng và mã nguồn](documentation/note/README.md) · [Tiến độ](documentation/status.md)
+**[Bắt đầu với tài liệu dự án](documentation/README.md)** · [Release Notes V1.0 và tiến độ](documentation/status.md)
 
-Máy mới cần [cài đặt và cấu hình](documentation/development/local.md). Để kiểm tra nhanh giao diện, xem [hướng dẫn Playwright](tests/README.md).
+## Phạm vi V1.0
 
-## Quản lý năm học
+Năm học và học kỳ → lớp → hồ sơ → xếp lớp và phân công → điểm danh thủ công → báo cáo, Excel và nhật ký. Dashboard dùng dữ liệu theo quyền. Việc sao lưu và phục hồi thực hiện qua công cụ MySQL.
 
-[Hồ sơ F2.3 · Lớp học](documentation/features/F2.3-classrooms/README.md) · [Hồ sơ F2.1](documentation/features/F2.1-school-years/README.md) · [Hướng dẫn Admin](documentation/features/F2.1-school-years/user-guide.md) · [Kết quả kiểm thử](documentation/features/F2.1-school-years/test-results.md)
+- **Chạy thử** · [Cài đặt và demo](documentation/start.md) · [Dữ liệu mẫu](documentation/testing/seed.md)
+- **Vận hành** · [Sao lưu và phục hồi](documentation/features/F7-utilities.md) · [Tài khoản và quyền](documentation/features/F1-accounts.md)
+- **Nghiệm thu** · [Kết quả V1.0](documentation/testing/test-matrix.md) · [Chạy lại kiểm thử](tests/README.md)
+
+[Phụ thuộc](documentation/dependencies.md) · [Kiểm thử](documentation/testing/README.md) · [Backlog sau V1.0](documentation/roadmap.md)
 
 ## Khởi chạy
 
@@ -29,4 +33,4 @@ Mở [website trên cổng 5173](http://localhost:5173). [API trên cổng 3000]
 | [database](database/README.md) | MySQL lưu dữ liệu, ràng buộc và lịch sử | [schema.sql](database/schema.sql) · [seed.sql](database/seed.sql) · [Migration](database/migrations/README.md) |
 | [documentation](documentation/README.md) | Tài liệu học, phát triển và vận hành | [Toàn bộ tài liệu](documentation/README.md) |
 
-Khi đóng góp, xem [hướng dẫn Git](documentation/development/git.md) và [quy tắc làm việc của dự án](.agents/AGENTS.md).
+Khi đóng góp, xem [hướng dẫn Git](documentation/architecture.md) và [quy tắc làm việc của dự án](.agents/AGENTS.md).

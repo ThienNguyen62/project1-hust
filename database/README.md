@@ -7,8 +7,8 @@
 | File | Nhiệm vụ | File liên quan |
 | --- | --- | --- |
 | [schema.sql](schema.sql) | Tạo schema, bảng, khóa và ràng buộc cho database mới. | [migrations](migrations/README.md), [seed.sql](seed.sql), [repositories](../backend/src/modules/README.md) |
-| [seed.sql](seed.sql) | Nạp dữ liệu mẫu theo thứ tự phụ thuộc để thử các màn hình. | [schema.sql](schema.sql), [seed-database.js](../backend/src/scripts/seed-database.js), [Khởi chạy và seed](../documentation/note/core.md#local-data) |
-| [setup-user.sql](setup-user.sql) | Chuẩn bị tài khoản MySQL để backend kết nối theo hướng dẫn cài đặt. | [schema.sql](schema.sql), [database.js](../backend/src/config/database.js), [setup_database.md](../documentation/setup/setup_database.md) |
+| [seed.sql](seed.sql) | Nạp dữ liệu mẫu theo thứ tự phụ thuộc để thử các màn hình. | [schema.sql](schema.sql), [seed-database.js](../backend/src/scripts/seed-database.js), [Khởi chạy và seed](../documentation/start.md) |
+| [setup-user.sql](setup-user.sql) | Chuẩn bị tài khoản MySQL để backend kết nối theo hướng dẫn cài đặt. | [schema.sql](schema.sql), [database.js](../backend/src/config/database.js), [Cài đặt MySQL](../documentation/start.md) |
 
 ### Thư mục con
 

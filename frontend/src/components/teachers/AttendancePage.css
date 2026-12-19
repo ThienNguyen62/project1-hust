@@ -1,3 +1,4 @@
+.attendance-page .records-layout { grid-template-columns: minmax(0, 1fr); }
 .attendance-scope { align-items: end; margin-bottom: 16px; }
 .attendance-scope .homeroom-grades { margin: 0; }
 .attendance-scope .homeroom-grades button { min-height: 42px; }
@@ -12,14 +13,16 @@
 .attendance-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; font-weight: 600; }
 .attendance-tools button { margin-left: auto; }
 .attendance-grid { overflow-x: auto; margin-bottom: 14px; }
-.attendance-grid table { width: 100%; min-width: 320px; }
+.attendance-grid table { width: 100%; min-width: 520px; table-layout: fixed; }
 .attendance-grid :is(th,td) { padding: 8px; vertical-align: middle; }
 .attendance-grid th[scope=row] { font-weight: 500; text-align: left; overflow-wrap: anywhere; }
-.attendance-grid details { font-size: .8rem; color: #53637b; }
-.attendance-grid summary { cursor: pointer; }
-.attendance-grid details:not([open]) { display: inline-block; margin-left: 8px; }
-.attendance-grid summary { list-style: none; }
-.attendance-grid details input { width: 100%; min-width: 0; }
+.attendance-grid .attendance-note { width: 31%; overflow-wrap: anywhere; }
+.attendance-grid td.attendance-note { text-align: left; }
+.attendance-page .attendance-grid .attendance-note input {
+  box-sizing: border-box; width: 100%; min-width: 0; padding: 6px 9px;
+  font: inherit; border: 1px solid #cbd4ea; border-radius: 6px; background: #fff;
+}
+.attendance-grid .attendance-note input:focus { outline: 2px solid #6445b8; }
 .attendance-grid :is([data-mark],td:first-child,th:first-child) { text-align: center; width: 10%; }
 .attendance-grid td:has(:checked) { background: var(--tint); }
 .attendance-page .attendance-grid input[type=checkbox] {

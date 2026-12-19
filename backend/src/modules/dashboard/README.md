@@ -1,6 +1,6 @@
 # Tổng quan trường
 
-[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/note/core.md#dashboard)
+[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/features/dashboard.md)
 
 ## Luồng xử lý
 

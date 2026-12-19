@@ -1,6 +1,6 @@
 # Trạng thái API
 
-[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/note/core.md#local-data)
+[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/start.md)
 
 ## Luồng xử lý
 

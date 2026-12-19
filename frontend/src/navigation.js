@@ -31,10 +31,11 @@ export const pages = [home, password, ...tasks, ...permissionItems, utilities, .
 
 // Trang chủ đứng riêng. Giữ thứ tự utilityItems cho Dashboard hiện tại.
 const [reports, importExcel, logs] = utilityItems
+export { reports }
 
 export const navigationGroups = [
   { id: 'school', label: 'Nhà trường', icon: 'school', children: [academicYears, classrooms] },
-  { id: 'students', label: 'Học sinh', icon: 'book', children: [students, attendance] },
+  { id: 'students', label: 'Học sinh', icon: 'book', children: [students, attendance, reports] },
   { id: 'teachers', label: 'Giáo viên', icon: 'users', children: [teachers, homeroom] },
   {
     id: 'administration',
@@ -46,5 +47,5 @@ export const navigationGroups = [
       logs,
     ],
   },
-  { id: 'utilities', label: utilities.label, icon: utilities.icon, children: [reports, importExcel] },
+  { id: 'utilities', label: utilities.label, icon: utilities.icon, children: [importExcel] },
 ]

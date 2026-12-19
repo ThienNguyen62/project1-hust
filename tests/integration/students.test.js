@@ -8,7 +8,6 @@ import { schoolDay } from '../../backend/src/modules/academics/services/current-
 test('HS-TC-01/02 student status and workbook',{timeout:120000},() => isolated(async db => {
   const {getPool} = await import('../../backend/src/config/database.js')
   const pool = getPool()
-  const service = new ClassroomService(new ClassroomRepository(getPool))
   const q = async (sql,args=[]) => (await db.query(sql,args))[0]
   const {default:app}=await import('../../backend/src/app.js')
   const {hashPassword}=await import('../../backend/src/modules/auth/services/auth.service.js')
@@ -46,6 +45,7 @@ test('HS-TC-01/02 student status and workbook',{timeout:120000},() => isolated(a
       if(i===12) await q("INSERT INTO XEP_LOP (HocSinhID,LopHocID,TuNgay,DenNgay) VALUES (?,1,DATE_SUB(?,INTERVAL 1 DAY),?)",[i,day,day])
       else await q("INSERT INTO XEP_LOP (HocSinhID,LopHocID,TuNgay) VALUES (?,?,?)",[i,i===15?2:1,day])
     }
+    await api('students/excel?yearId=abc','GET',undefined,400)
     const rows=await api(base)
     assert.equal(rows[0].enrollmentStatus,'Đang học')
     assert.equal(rows[11].enrollmentStatus,'Chưa xếp lớp')
@@ -58,5 +58,10 @@ test('HS-TC-01/02 student status and workbook',{timeout:120000},() => isolated(a
     assert.equal(sheet.getCell('G2').value,'Đang học')
     assert.equal(sheet.getCell('A13').value,12)
     assert.equal(sheet.getCell('G13').value,'Chưa xếp lớp')
+    await api('students/excel?status=invalid','GET',undefined,400)
+    const filtered=new (backend('exceljs').Workbook)()
+    await filtered.xlsx.load(await api('students/excel?yearId=1&classroomId=1&search=MINH&status='+encodeURIComponent('Chưa xếp lớp')))
+    assert.equal(filtered.worksheets[0].rowCount,2)
+    assert.equal(filtered.worksheets[0].getCell('B2').value,'HS-2026-0012')
   } finally { server.close(); await pool.end() }
 }))

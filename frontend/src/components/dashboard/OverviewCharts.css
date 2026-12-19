@@ -1,0 +1,63 @@
+.admin-overview .ov-grid {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.admin-overview .ov-card {grid-column:span 4;--rest:#cbd8f4;animation:ov-enter .35s ease-out}
+.admin-overview .ov-wide {grid-column:span 8}
+.admin-overview .ov-half {grid-column:span 6}
+.admin-overview .ov-card:hover {box-shadow:0 9px 22px #38558b1c}
+.admin-overview .ov-card:focus-within,.admin-overview .ov-card:hover {z-index:1}
+.admin-overview .ov-card header {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px}
+.admin-overview .ov-card p {margin-top:6px;color:var(--muted);font-size:13px}
+.admin-overview .ov-empty {display:grid;min-height:145px;place-items:center;text-align:center}
+.admin-overview .ov-switch {display:flex;padding:3px;border-radius:10px;background:#edf1fc}
+.admin-overview .ov-switch button {padding:6px 10px;border:none;border-radius:8px;color:var(--muted);background:none}
+.admin-overview .ov-switch [aria-pressed=true] {background:white;color:#315fc8;box-shadow:0 2px 5px #29375d19;font-weight:600}
+.admin-overview .ov-gauge {position:relative;width:152px;margin:14px auto;cursor:help}
+.admin-overview .ov-gauge svg {display:block;width:100%;height:auto}
+.admin-overview .ov-gauge div {position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:12px;color:var(--muted)}
+.admin-overview .ov-gauge strong {font-size:23px;color:var(--ink)}
+.admin-overview :is(.ov-key,.ov-legend,.ov-legend span) {display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px}
+.admin-overview .ov-key {position:relative;margin-top:9px;cursor:help}
+.admin-overview .ov-key b {margin-left:auto;color:var(--ink)}
+.admin-overview .ov-legend {flex-wrap:wrap;gap:8px 14px;font-size:12px}
+.admin-overview :is(.ov-key,.ov-legend) i {width:9px;height:9px;border-radius:50%;background:var(--color);flex:none}
+.admin-overview .ov-plot {height:150px;position:relative;display:flex;margin:29px 0 42px 36px}
+.admin-overview .ov-axis {position:absolute;right:0;width:100%;border-top:1px dashed #d9e2f4;line-height:0;text-indent:-36px;color:var(--muted);font-size:11px}
+.admin-overview .ov-area {position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.admin-overview .ov-hit {position:relative;flex:1;min-width:0;padding:0;border:none;background:transparent;display:flex;justify-content:center}
+.admin-overview .ov-hit:is(:hover,:focus) {background:#5077da0d;border-radius:5px}
+.admin-overview .ov-date {position:absolute;bottom:-24px;font-size:11px;color:var(--muted)}
+.admin-overview .ov-point {position:absolute;width:9px;height:9px;transform:translateY(50%);border-radius:50%;background:white;border:2px solid #426ce6}
+.admin-overview .ov-hit:is(:hover,:focus) .ov-point {box-shadow:0 0 0 5px #426ce633}
+.admin-overview .ov-stack {display:flex;flex-direction:column-reverse;width:min(55%,36px);height:100%}
+.admin-overview .ov-stack i {background:var(--color)}
+.admin-overview .ov-stack i:last-child {border-radius:4px 4px 0 0}
+.admin-overview .ov-tip {
+  display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(var(--shift,-50%));
+  color:white;background:#172d54;border-radius:10px;font-size:12px;font-weight:500;
+  padding:9px 12px;width:max-content;max-width:min(194px,60cqi);line-height:1.5;
+  pointer-events:none;text-align:left;box-shadow:0 6px 16px #213e7330;z-index:3;
+}
+.admin-overview .ov-hit[aria-pressed=true] {background:#5478eb11}
+.admin-overview :hover>.ov-tip,
+.admin-overview .ov-grid:not(:has(.ov-hit:hover,.ov-key:hover,.ov-grade:hover,.ov-gauge:hover)) :focus>.ov-tip {display:block}
+.admin-overview .ov-grade {position:relative;display:grid;grid-template-columns:auto 1fr;gap:7px;margin-top:17px;cursor:help}
+.admin-overview .ov-grade span {text-align:right;color:var(--muted);font-size:13px}
+.admin-overview .ov-card progress {appearance:none;grid-column:1/-1;width:100%;height:9px;border:0;background:#e7edf9;border-radius:20px;overflow:hidden}
+.admin-overview .ov-card progress::-webkit-progress-bar {background:#e7edf9}
+.admin-overview .ov-card progress::-webkit-progress-value {background:var(--color);border-radius:20px}
+.admin-overview .ov-card progress::-moz-progress-bar {background:var(--color)}
+.admin-overview .ov-progress strong {display:block;font-size:32px;margin:22px 0 6px}
+.admin-overview .ov-progress progress {display:block;margin:17px 0}
+@keyframes ov-enter {from {opacity:0;transform:translateY(5px)}}
+@container (max-width: 810px) {
+  .admin-overview .ov-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .admin-overview .ov-card {grid-column:span 1}
+  .admin-overview .ov-wide {grid-column:1/-1}
+  .admin-overview .ov-ring {grid-row:3}
+}
+@container (max-width: 575px) {
+  .admin-overview .ov-grid {display:flex;flex-direction:column}
+  .admin-overview .ov-date {font-size:10px}
+  .admin-overview .ov-point {width:6px;height:6px}
+  .admin-overview .ov-plot {margin-left:29px}
+  .admin-overview .ov-axis {text-indent:-29px}
+}

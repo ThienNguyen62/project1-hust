@@ -8,7 +8,7 @@ Hướng dẫn dưới đây thuộc phiên bản trước. Script dùng mã cũ
 
 1. Dùng một MySQL thử trên 127.0.0.1 với cổng riêng khác 3306. Tên thư mục dữ liệu phải là `school-mvp-` kèm 32 ký tự hex theo điều kiện trong script.
 2. Dùng schema và dữ liệu tương ứng với phiên bản bài thử trên máy chủ thử riêng. Không nạp seed.sql 1.0 trực tiếp.
-3. Đọc [điều kiện ngày của tài khoản GVCN mẫu](../../documentation/note/management.md) trước khi chạy. Ca ghi phụ thuộc ngày hệ thống và năm học 2026–2027.
+3. Đọc [điều kiện ngày của tài khoản GVCN mẫu](../../documentation/testing/README.md) trước khi chạy. Ca ghi phụ thuộc ngày hệ thống và năm học 2026–2027.
 
 Từ thư mục gốc chạy `node backend/test/mvp.integration.js`. Dòng cuối `Passed HTTP checks` cho biết số yêu cầu đã kiểm tra. Các thao tác trên trình duyệt được nghiệm thu riêng.
 

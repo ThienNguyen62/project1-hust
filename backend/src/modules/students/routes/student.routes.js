@@ -24,7 +24,11 @@ export function studentRouter(service, auth) {
     }
   });
   router.get('/students/excel', workbook(req =>
-    exportStudents(service, listFilters(req.query), req.query.search)));
+    exportStudents(service, listFilters(req.query), req.query.search, req.query.status)));
   router.use(recordRouter('/students', service, { listFilters }));
+  router.use((error, req, res, next) => {
+    if (!error.recordStatus) return next(error);
+    res.status(error.recordStatus).json({ message: error.message });
+  });
   return router;
 }
