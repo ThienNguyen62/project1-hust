@@ -31,21 +31,21 @@ Xem [bản đồ module backend](../../backend/src/modules/README.md) để tìm
 
 | Chức năng | Nội dung | Mã nguồn |
 | --- | --- | --- |
-| [F3.1–F3.2 · Hồ sơ học sinh](students.md#profiles) | Luồng CRUD và tra cứu học sinh theo vai trò. | [StudentsPage.jsx](../../frontend/src/components/students/StudentsPage.jsx), [student.repository.js](../../backend/src/modules/students/repositories/student.repository.js) |
-| [F3.3–F3.4 · Xếp và chuyển lớp](students.md#enrollment) | Luồng xếp/chuyển lớp và giữ lịch sử. | [EnrollmentDialog.jsx](../../frontend/src/components/students/EnrollmentDialog.jsx), [enrollment.service.js](../../backend/src/modules/students/services/enrollment.service.js) |
+| [F3.1–F3.2 · Hồ sơ học sinh](../features/F3.1-students/README.md) | Luồng CRUD và tra cứu học sinh theo vai trò. | [StudentsPage.jsx](../../frontend/src/components/students/StudentsPage.jsx), [student.repository.js](../../backend/src/modules/students/repositories/student.repository.js) |
+| [F3.3–F3.4 · Xếp và chuyển lớp](../features/F3.1-students/user-guide.md) | Luồng xếp/chuyển lớp và giữ lịch sử. | [EnrollmentDialog.jsx](../../frontend/src/components/students/EnrollmentDialog.jsx), [enrollment.service.js](../../backend/src/modules/students/services/enrollment.service.js) |
 
 ## Giáo viên
 
 | Chức năng | Nội dung | Mã nguồn |
 | --- | --- | --- |
-| [F4.1 · Hồ sơ giáo viên](teachers.md#profiles) | Luồng quản lý hồ sơ giáo viên. | [TeachersPage.jsx](../../frontend/src/components/teachers/TeachersPage.jsx), [teacher.service.js](../../backend/src/modules/teachers/services/teacher.service.js) |
-| [F4.2–F4.4 · Phân công chủ nhiệm](teachers.md#homeroom) | Luồng phân công, thay GVCN và lịch sử theo quyền. | [HomeroomPage.jsx](../../frontend/src/components/teachers/HomeroomPage.jsx), [homeroom.service.js](../../backend/src/modules/teachers/services/homeroom.service.js) |
+| [F4.1 · Hồ sơ giáo viên](../features/F4.1-teachers/README.md) | Luồng quản lý hồ sơ giáo viên. | [TeachersPage.jsx](../../frontend/src/components/teachers/TeachersPage.jsx), [teacher.service.js](../../backend/src/modules/teachers/services/teacher.service.js) |
+| [F4.2–F4.4 · Phân công chủ nhiệm](../features/F4.2-homeroom/README.md) | Luồng phân công, thay GVCN và lịch sử theo quyền. | [HomeroomPage.jsx](../../frontend/src/components/teachers/HomeroomPage.jsx), [homeroom.service.js](../../backend/src/modules/teachers/services/homeroom.service.js) |
 
 ## Điểm danh, báo cáo và tiện ích
 
 | Chức năng | Nội dung | Mã nguồn |
 | --- | --- | --- |
-| [F5 · Điểm danh](attendance.md) | Chọn phạm vi, C/K/P, điền tự động, lưu, chốt và lịch sử. | [AttendancePage.jsx](../../frontend/src/components/teachers/AttendancePage.jsx), [AttendancePanel.jsx](../../frontend/src/components/teachers/AttendancePanel.jsx), [attendance.service.js](../../backend/src/modules/attendance/services/attendance.service.js) |
+| [F5 · Điểm danh](../features/F5.1-attendance/README.md) | Chọn phạm vi, C/K/P, điền tự động, lưu, chốt và lịch sử. | [AttendancePage.jsx](../../frontend/src/components/teachers/AttendancePage.jsx), [AttendancePanel.jsx](../../frontend/src/components/teachers/AttendancePanel.jsx), [attendance.service.js](../../backend/src/modules/attendance/services/attendance.service.js) |
 | [F1.3–F1.4, F2.1, F6 và F7 · Tài khoản, báo cáo và tiện ích](management.md) | Tài khoản, năm hiện hành, báo cáo, nhật ký và Excel. | [management.routes.js](../../backend/src/modules/management.routes.js), [giao diện](../../frontend/src/components/management/) |
 
 Khi thay đổi chức năng, cập nhật mục tương ứng trong bảy tài liệu trên, ghi rõ quyền, đường dẫn, API, dữ liệu và ca thử. Cập nhật bảng tra cứu và [tiến độ](../status.md) khi luồng xử lý thay đổi.

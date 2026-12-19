@@ -1,5 +1,9 @@
 # Giáo viên và phân công chủ nhiệm
 
+Hồ sơ hiện hành · [Quản lý giáo viên](../features/F4.1-teachers/README.md) · [Phân công chủ nhiệm](../features/F4.2-homeroom/README.md)
+
+Ghi chú dưới đây giữ các tham chiếu và bằng chứng theo từng giai đoạn.
+
 [← Tra cứu chức năng](README.md) · [Tài liệu](../README.md)
 
 [F4.1 Quản lý hồ sơ giáo viên](#profiles) · [F4.2–F4.4 Phân công chủ nhiệm](#homeroom)

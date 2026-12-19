@@ -28,6 +28,7 @@ export default function StudentsPage() {
   const [revision, setRevision] = useState(0)
   const [exporting, setExporting] = useState(false)
   const [exportError, setExportError] = useState('')
+  const [status, setStatus] = useState('')
   const [search, setSearch] = useState('')
   const [student, setStudent] = useState(null)
   const [years, setYears] = useState([])
@@ -46,6 +47,7 @@ export default function StudentsPage() {
     setExportError('')
     const params = new URLSearchParams(query)
     params.set('search', keyword)
+    if (status) params.set('status', status)
     try {
       await requestSchoolRecords('/students/excel?' + params, { filename: 'hoc-sinh.xlsx' })
     } catch {
@@ -80,12 +82,13 @@ export default function StudentsPage() {
     <section className="academic-years classrooms student-list" aria-labelledby="students-heading">
       <SchoolRecords numbered key={listPath + ':' + revision} path="/students" listPath={listPath} label="học sinh" fields={fields} toPayload={toPayload}
         columns={[...fields, { name: 'enrollmentStatus', label: 'Trạng thái' }]}
-        filterKey={keyword}
+        filterKey={JSON.stringify([keyword, status])}
         renderRowActions={(row) => <>
           <button type="button" onClick={() => setStudent({ row, transfer: false })}>Xếp lớp</button>
           <button type="button" onClick={() => setStudent({ row, transfer: true })}>Chuyển lớp</button>
         </>}
-        filter={(row) => [row.code, row.name].some((value) => value.toLocaleLowerCase('vi').includes(keyword))}
+        filter={(row) => (!status || row.enrollmentStatus === status) &&
+          [row.code, row.name].some((value) => value.toLocaleLowerCase('vi').includes(keyword))}
         renderHeader={({ addButton, loading, loadError }) => (
           <>
             <header className="classrooms-heading">
@@ -119,6 +122,11 @@ export default function StudentsPage() {
                 onChange={(event) => setClassroomId(event.target.value)}>
                 <option value="">{loadingClasses ? 'Đang tải lớp…' : 'Tất cả lớp'}</option>
                 {classes.map(({ id, code, name }) => <option key={id} value={id}>{code} · {name}</option>)}
+              </select>
+              <select aria-label="Lọc theo trạng thái" value={status} onChange={event => setStatus(event.target.value)}>
+                <option value="">Tất cả trạng thái</option>
+                <option>Đang học</option>
+                <option>Chưa xếp lớp</option>
               </select>
             </div>
             {yearId && <p>Danh sách theo lịch sử xếp lớp. Trạng thái tính theo hôm nay.</p>}

@@ -4,16 +4,16 @@
 
 ## Hồ sơ chức năng
 
-[F2.3 · Quản lý lớp học](features/F2.3-classrooms/README.md) · [Kiểm thử](features/F2.3-classrooms/test-results.md)
+| Hồ sơ | Thao tác | Nghiệp vụ | Kỹ thuật |
+| --- | --- | --- | --- |
+| [F2.1 · Quản lý năm học](features/F2.1-school-years/README.md) | [Hướng dẫn](features/F2.1-school-years/user-guide.md) | [Quy tắc](features/F2.1-school-years/business-rules.md) | [Thiết kế](features/F2.1-school-years/technical-design.md) |
+| [F2.3 · Quản lý lớp học](features/F2.3-classrooms/README.md) | [Hướng dẫn](features/F2.3-classrooms/user-guide.md) | [Quy tắc](features/F2.3-classrooms/business-rules.md) | [Thiết kế](features/F2.3-classrooms/technical-design.md) |
+| [F3.1–F3.4 · Quản lý học sinh](features/F3.1-students/README.md) | [Hướng dẫn](features/F3.1-students/user-guide.md) | [Quy tắc](features/F3.1-students/business-rules.md) | [Thiết kế](features/F3.1-students/technical-design.md) |
+| [F4.1 · Quản lý giáo viên](features/F4.1-teachers/README.md) | [Hướng dẫn](features/F4.1-teachers/user-guide.md) | [Quy tắc](features/F4.1-teachers/business-rules.md) | [Thiết kế](features/F4.1-teachers/technical-design.md) |
+| [F4.2–F4.4 · Phân công chủ nhiệm](features/F4.2-homeroom/README.md) | [Hướng dẫn](features/F4.2-homeroom/user-guide.md) | [Quy tắc](features/F4.2-homeroom/business-rules.md) | [Thiết kế](features/F4.2-homeroom/technical-design.md) |
+| [F5.1–F5.5 · Quản lý điểm danh](features/F5.1-attendance/README.md) | [Hướng dẫn](features/F5.1-attendance/user-guide.md) | [Quy tắc](features/F5.1-attendance/business-rules.md) | [Thiết kế](features/F5.1-attendance/technical-design.md) |
 
-**[F2.1 · Quản lý năm học](features/F2.1-school-years/README.md)** bao gồm cập nhật F2.1.1. Đã có kết quả tự động, còn chờ nghiệm thu thủ công.
-
-| Bạn cần | Đọc trực tiếp |
-|---|---|
-| Dùng website | [Hướng dẫn theo thao tác](features/F2.1-school-years/user-guide.md) |
-| Phân tích nghiệp vụ | [Tác nhân và ca sử dụng](features/F2.1-school-years/README.md) · [Quy tắc SY-BR](features/F2.1-school-years/business-rules.md) |
-| Đối chiếu mã nguồn | [Thiết kế, API và MySQL](features/F2.1-school-years/technical-design.md) |
-| Kiểm tra phạm vi đã xác minh | [Test Case](features/F2.1-school-years/test-cases.md) · [Kết quả](features/F2.1-school-years/test-results.md) · [Ma trận chung](testing/test-matrix.md) |
+[Ma trận chung](testing/test-matrix.md) · [Ca F2.1](features/F2.1-school-years/test-cases.md) · [Kết quả F2.1 và F2.1.1](features/F2.1-school-years/test-results.md) · [Kết quả F2.3](features/F2.3-classrooms/test-results.md)
 
 ## Bắt đầu
 
@@ -31,8 +31,8 @@
 | --- | --- |
 | Trang chủ | [Dashboard và thanh điều hướng](note/core.md#dashboard) · [Đăng nhập](note/accounts.md#login) |
 | Nhà trường | [Năm học](features/F2.1-school-years/README.md) · [Học kỳ](note/school.md#semesters) · [Lớp](features/F2.3-classrooms/README.md) |
-| Học sinh | [Hồ sơ](note/students.md#profiles) · [Xếp và chuyển lớp](note/students.md#enrollment) · [Điểm danh](note/attendance.md) |
-| Giáo viên | [Hồ sơ](note/teachers.md#profiles) · [Phân công chủ nhiệm](note/teachers.md#homeroom) |
+| Học sinh | [Hồ sơ](features/F3.1-students/README.md) · [Xếp và chuyển lớp](features/F3.1-students/user-guide.md) · [Điểm danh](features/F5.1-attendance/README.md) |
+| Giáo viên | [Hồ sơ](features/F4.1-teachers/README.md) · [Phân công chủ nhiệm](features/F4.2-homeroom/README.md) |
 | Quản trị hệ thống | [Phân quyền](note/accounts.md#permissions) · [Tài khoản và nhật ký](note/management.md) |
 | Tiện ích | [Báo cáo chuyên cần và Excel](note/management.md) |
 

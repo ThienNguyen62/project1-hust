@@ -1,5 +1,18 @@
 # Tiến độ Project I
 
+## 18/12/2026 · Hồ sơ năm chức năng
+
+Đã đối chiếu mã nguồn và cập nhật [mục lục](README.md) cho lớp, học sinh, giáo viên, phân công và điểm danh. Giữ nguyên hai file kiểm thử F2.3. Tám file kiểm thử mới để trống. Đợt này chỉ cập nhật tài liệu, chưa chạy kiểm thử hoặc nghiệm thu. Khi tiếp tục, đối chiếu các bằng chứng đã lưu trong ghi chú module.
+
+## 18/12/2026 · F3.1 Lọc trạng thái
+
+[Bảng và Excel](note/students.md#profiles) lọc theo trạng thái hiện tại. HS-TC-04 đạt trên Chrome mô phỏng API và MySQL tạm. Chưa nghiệm thu web nối backend thật.
+
+## 18/12/2026 · F3.1 Trạng thái và xuất Excel
+
+[Bảng học sinh](note/students.md#profiles) cuộn ngang riêng, hiển thị trạng thái theo ngày hiện tại và xuất đủ kết quả lọc. HS-TC-01–03 đạt qua MySQL tạm và Chrome mô phỏng API. Build và lint đạt. Còn kiểm tra tải tệp qua web nối backend thật sau chuyển lớp.
+
+
 ## 18/12/2026 · F3.1 Số thứ tự học sinh
 
 [Danh sách học sinh](note/students.md#profiles) dùng cột STT của bảng chung. Kiểm tra trang hai từ 11 và kết quả tìm kiếm từ 1.

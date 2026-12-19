@@ -1,5 +1,9 @@
 [← Tra cứu chức năng](README.md) · [Tài liệu](../README.md)
 
+Hồ sơ hiện hành · [Quản lý điểm danh](../features/F5.1-attendance/README.md)
+
+Ghi chú dưới đây giữ các tham chiếu và bằng chứng theo từng giai đoạn.
+
 # F5.1–F5.5 Quản lý điểm danh
 
 Mở **Học sinh → Quản lý điểm danh** tại `/dashboard#/diem-danh`. Mỗi lần thao tác áp dụng cho một lớp, ngày và buổi.

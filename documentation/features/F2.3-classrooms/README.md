@@ -11,3 +11,7 @@ Admin quản lý danh mục lớp của từng năm học. GVCN dùng các màn 
 [Thao tác trên web](user-guide.md) · [Quy tắc](business-rules.md) · [Thiết kế](technical-design.md) · [Ca thử](test-cases.md) · [Kết quả](test-results.md)
 
 [Sao chép lớp khi tạo năm](../F2.1-school-years/user-guide.md) · [Mục lục](../../README.md)
+
+## Phụ thuộc theo ngày
+
+[Xếp lớp](../F3.1-students/README.md) xác định sĩ số và danh sách chi tiết. [Phân công](../F4.2-homeroom/README.md) xác định GVCN. [Điểm danh](../F5.1-attendance/README.md) có thể khóa đổi khối hoặc xóa lớp ngay cả khi sĩ số hiện tại bằng 0.

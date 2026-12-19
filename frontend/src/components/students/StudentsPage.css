@@ -4,5 +4,8 @@
 .student-list .academic-years-table :is(th, td) { white-space: nowrap; }
 .student-list .academic-years-table td:nth-child(2) { font-weight: 700; }
 @container (min-width: 981px) {
-  .student-list .classrooms-filters { grid-template-columns: 2fr 1fr 1fr; }
+  .student-list .classrooms-filters { grid-template-columns: 2fr 1fr 1fr 1.2fr; }
+}
+@container (491px <= width <= 980px) {
+  .student-list .classrooms-filters select:last-child { grid-column: 1 / -1; }
 }

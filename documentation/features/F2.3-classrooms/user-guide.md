@@ -2,9 +2,11 @@
 
 1. Đăng nhập Admin, mở **Nhà trường → Quản lý lớp học**. Kiểm tra năm đang chọn. Nếu không có năm nào, tạo năm trong Quản lý năm học.
 2. Chọn ngày trong năm. Với [dữ liệu mẫu](../../testing/seed.md) đã bổ sung cho 2025–2026, chọn 15/10/2025 và tìm 10A1. Dự kiến có 5 học sinh. Bốn thẻ vẫn thống kê cả năm với tổng 15 lớp.
-3. Các bộ lọc lần lượt là tìm mã hoặc tên, năm học, khối, GVCN và ngày xem. Năm nằm ở bộ lọc và trong chi tiết, không lặp lại trên bảng lớp. Chọn lớp chưa phân công để rà soát chỗ trống. Khi đổi ngày, chọn lại GVCN. Nếu không có kết quả, bỏ từng bộ lọc.
+3. Các bộ lọc lần lượt là tìm mã hoặc tên, năm học, khối, GVCN và ngày xem. Năm nằm ở bộ lọc và trong chi tiết, không lặp lại trên bảng lớp. Chọn **Chưa có GVCN** để rà soát chỗ trống. Khi đổi ngày, chọn lại GVCN. Nếu không có kết quả, bỏ từng bộ lọc.
 4. Chọn **Chi tiết** để mở hộp thoại. Kiểm tra lớp, năm, khối, ngày xem, GVCN và sĩ số. Cuộn bên trong hộp thoại, tìm mã hoặc tên học sinh và chuyển trang. STT tiếp tục từ 11 ở trang hai. Nhấn **Đóng** hoặc Esc để trở lại đúng trang lớp với các bộ lọc đã chọn. Muốn đổi học sinh hoặc GVCN, dùng màn hình xếp lớp hoặc phân công.
 5. Chọn **Xuất Excel** để tải lop-hoc.xlsx cho mọi trang phù hợp. Nếu mạng lỗi, kiểm tra kết nối rồi chọn **Thử lại**.
+
+Ví dụ, nếu cần tìm lớp khối 10 chưa có người phụ trách, chọn ngày trước, chọn khối 10 rồi **Chưa có GVCN**. Để bổ sung giáo viên, mở [Phân công chủ nhiệm](../F4.2-homeroom/user-guide.md).
 
 ## Thay đổi trong năm chưa kết thúc
 

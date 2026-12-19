@@ -1,5 +1,9 @@
 # Hồ sơ học sinh và xếp lớp
 
+Hồ sơ hiện hành · [Quản lý học sinh](../features/F3.1-students/README.md)
+
+Ghi chú dưới đây giữ các tham chiếu và bằng chứng theo từng giai đoạn.
+
 [← Tra cứu chức năng](README.md) · [Tài liệu](../README.md)
 
 [F3.1 Quản lý hồ sơ học sinh](#profiles) · [F3.3 Xếp lớp và F3.4 Chuyển lớp](#enrollment)
@@ -10,13 +14,20 @@
 
 **HS-BR-01.** Trạng thái phản ánh ngày tải danh sách theo giờ Việt Nam. Đang học khi có lớp bất kỳ trong năm còn hiệu lực và ngày bắt đầu xếp lớp không sau hôm nay, ngày kết thúc để trống hoặc sau hôm nay. Các trường hợp khác hiển thị Chưa xếp lớp. Lọc lịch sử không thay đổi mốc tính trạng thái.
 
-**HS-BR-02.** Admin cuộn ngang trong bảng để xem đủ địa chỉ, trạng thái và thao tác. Chọn **Xuất Excel** để tải toàn bộ kết quả theo năm, lớp và từ khóa, kể cả các trang sau. Tệp không chứa cột thao tác.
+**HS-BR-02.** Admin cuộn ngang trong bảng để xem đủ địa chỉ, trạng thái và thao tác. Chọn **Xuất Excel** để tải toàn bộ kết quả theo năm, lớp, trạng thái và từ khóa, kể cả các trang sau. Tệp không chứa cột thao tác.
 
 | Ca ưu tiên cao | Điều kiện và thao tác | Kỳ vọng |
 |---|---|---|
 | HS-TC-01 · HS-BR-01 | Xếp lớp bắt đầu hôm nay, kết thúc hôm nay, chưa xếp | Lần lượt Đang học, Chưa xếp lớp, Chưa xếp lớp |
 | HS-TC-02 · HS-BR-02 | Admin lọc năm, lớp và tên, xuất trên 10 dòng. Thử thêm khách và GVCN | Đủ 7 cột, đúng trạng thái, từ chối 401 và 403 |
+| HS-TC-04 · HS-BR-01, 02 | Từ trang 2 chọn từng trạng thái rồi xuất Excel | Về trang 1, chỉ hiện và xuất học sinh khớp mọi bộ lọc |
 | HS-TC-03 · HS-BR-02 | Xem địa chỉ dài, cuộn bảng và tải tệp | Dòng không ngắt, trang không tràn, tải được xlsx |
+
+GET /api/students trả thêm enrollmentStatus. GET /api/students/excel dùng cùng quyền Admin và cùng truy vấn với yearId, classroomId, sau đó lọc status và search theo mã hoặc tên trong [dịch vụ Excel](../../backend/src/modules/excel/services/export.service.js). Sau khi xếp hoặc chuyển lớp, bảng tự tải lại.
+
+Ngày 18/12/2026, từ gốc dự án chạy `node --test tests/integration/students.test.js`. [HS-TC-01 và 02](../../tests/integration/students.test.js) PASS trên Express và MySQL tạm sau sửa khởi tạo test. Tệp thật có 7 cột, 12 học sinh sau lọc, khách nhận 401, GVCN nhận 403. Chạy `npm.cmd --prefix tests run e2e -- e2e/students.spec.js e2e/classrooms.spec.js --workers=1` đạt 3/3 gồm [HS-TC-03](../../tests/e2e/students.spec.js) PASS với Chrome mô phỏng API ở 1440 và 390 px. Chưa thử trình duyệt nối máy chủ thật.
+
+HS-TC-04 PASS ngày 18/12/2026 với hai bộ thử trên. Chrome mô phỏng API xác nhận đổi trạng thái về trang đầu. MySQL tạm trả tệp chỉ có HS-2026-0012 khi kết hợp bốn bộ lọc. Chọn **Tất cả trạng thái** để bỏ điều kiện này.
 
 Cột STT đứng trước Mã học sinh, đánh số liên tục qua các trang và bắt đầu từ 1 trong kết quả đã lọc.
 

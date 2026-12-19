@@ -41,3 +41,7 @@ Ma trận hiện bao phủ [F2.1 và F2.1.1](../features/F2.1-school-years/READM
 | SY-BR-016 | 005, 051, 052, 053, 060 | 5 | 5 |
 | SY-BR-017 | 020, 021, 073, 075, 076, 077, 078, 083, 086 | 9 | 9 |
 | SY-BR-018 | 070, 082 | 2 | 2 |
+
+## F3.1 · 18/12/2026
+
+[HS-TC-01–04](../note/students.md#profiles) PASS. Trạng thái và Excel qua MySQL tạm, cuộn bảng và tải tệp qua Chrome với API mô phỏng.
