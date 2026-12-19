@@ -4,6 +4,10 @@
 
 Chỉ ghi dữ liệu trên MySQL thử độc lập đã xác minh. Phân biệt Unit, HTTP với MySQL, Playwright giả lập API và web nối backend thật. Ghi ngày, phiên bản, môi trường, lệnh, kỳ vọng, kết quả, lỗi và giới hạn. Bộ [HTTP cũ](../../backend/test/README.md) có thao tác ghi và phụ thuộc mã mẫu cũ.
 
+## Nghiệm thu V1.0
+
+Xem [FINAL-03 đến FINAL-05](test-matrix.md) và [cách chạy lại](../../tests/README.md). Các mục dưới đây lưu kết quả theo từng đợt, kể cả phần chưa chạy ở thời điểm đó. Mã dữ liệu mẫu cũ có thể khác [bộ mẫu hiện hành](seed.md).
+
 ## T1 · 17/12/2026
 
 Playwright phát hiện một [smoke test](../../tests/e2e/smoke.spec.js). Chrome headless và headed đều đạt 1/1 khi tải trang chủ và kiểm tra tiêu đề chính. Không gọi backend hay ghi database.

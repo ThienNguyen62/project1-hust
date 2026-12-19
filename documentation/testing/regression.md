@@ -62,12 +62,14 @@ Chọn hàng REG theo thay đổi, tra [luồng](../dependencies.md) và chạy 
 | CROSS-14 | Hai phiên cùng sửa điểm danh | Phát hiện dữ liệu cũ bị thay đổi | P0 |
 | CROSS-15 | Điểm danh 12 học sinh rồi chuyển trang bảng | Giữ đầy đủ bản nháp và thống kê | P0 |
 | CROSS-16 | Rời màn hình khi chưa lưu | DD-BR-09–10 · Hủy giữ nguyên nháp và trang, đồng ý bỏ nháp, không hỏi trùng | P0 |
-| CROSS-17 | Lọc giáo viên mã `none` | Web và Excel trả đúng lớp được phân công | P1 |
+| CROSS-17 | Lọc giáo viên cũ mã `none` | Web và Excel trả đúng lớp được phân công | P1 |
 | CROSS-18 | Nhập Excel có một dòng sai | Không nhập một phần | P0 |
 | CROSS-19 | Tắt quyền đọc điểm danh | Kiểm tra điểm danh, báo cáo, Trang chủ và Excel GVCN | P0 |
 | CROSS-20 | Ghi nhật ký thất bại trong giao dịch | Dữ liệu nghiệp vụ liên quan được rollback | P0 |
 | CROSS-21 | Xác nhận giao năm rồi tập giao thay đổi | Yêu cầu xác nhận lại theo SY-BR-005 | P1 |
-| CROSS-22 | Xếp lớp tương lai | Phân biệt trạng thái hôm nay và lịch sử xếp lớp trong năm | P1 |
+| CROSS-22 | Xếp lớp tương lai | Hôm nay chưa xếp lớp, có lịch sử trong năm, không thuộc nhóm chưa từng xếp (HS-BR-01) | P1 |
+| BC-TC-01 | GVCN thiếu attendance.read | Không có menu báo cáo, đường dẫn trực tiếp báo thiếu quyền, API báo cáo và Excel trả 403 (BC-BR-01) | P0 |
+| BC-TC-02 | GVCN có attendance.read, thiếu students.read | Báo cáo và Excel đúng lớp, không xem được hồ sơ (BC-BR-01) | P0 |
 
 <a id="fix-01"></a>
 
@@ -109,3 +111,7 @@ Từ `tests/`, dùng frontend localhost:5173 và chạy `node node_modules/@play
 - PASS kiểm tra riêng AttendanceService bằng đồng hồ giả Node tại 16:59:59 và 17:00 UTC ngày 19/12. Quyền ghi ngày 20/12 đổi từ false sang true.
 - PASS Chrome với API mô phỏng từ tests/ bằng `node node_modules/@playwright/test/cli.js test --reporter=list --workers=3 --timeout=30000` với E2E_BASE_URL=http://localhost:5173. 30/30 bài, chạy lại riêng [11 bài điểm danh](../../tests/e2e/attendance.spec.js) sau điều chỉnh frontend đạt 11/11, gồm FIX-01. Lint và build đạt. Chưa chạy web nối backend thật.
 - Kiểm kê MySQL phát triển bằng SELECT trên BUOI_DIEM_DANH và CHI_TIET_DIEM_DANH với NgayHoc sau 19/12/2026 theo giờ Việt Nam. Không có buổi hoặc chi tiết tương lai. Không sửa dữ liệu.
+
+## GV-BR-02 · Mã giáo viên
+
+GV-TC-01 (P1) · Thêm và sửa với GV000, GV999, từ chối mã thiếu hoặc thừa chữ số, chữ thường và none. Kiểm tra chữ chìm, API và nhập Excel. Hồi quy CROSS-17 với mã cũ và CROSS-21 khi tập mã năm giao bị thu hẹp.

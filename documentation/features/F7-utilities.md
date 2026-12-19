@@ -18,14 +18,16 @@ $file = Join-Path $HOME ("school-" + (Get-Date -Format yyyyMMdd-HHmmss) + ".sql"
 if (Test-Path -LiteralPath $file) { throw "Tệp đã tồn tại" }
 & "$bin\mysqldump.exe" -u root -p --single-transaction --no-tablespaces --set-gtid-purged=OFF --no-create-db --skip-add-drop-table --result-file="$file" school_management
 if ($LASTEXITCODE -ne 0 -or (Get-Item $file).Length -eq 0) { throw "Sao lưu lỗi" }
-Get-FileHash -Algorithm SHA256 -LiteralPath $file
+$hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $file).Hash
+$hash
 ```
 
 Lưu mã SHA-256 riêng. Trước khi phục hồi, đối chiếu mã với tệp gốc, kiểm tra nguồn và nội dung SQL, chỉ dùng bản tin cậy. Bản sao có dữ liệu học sinh và mật khẩu băm nên cần lưu mã hóa. Thu hồi toàn bộ phiên trong bản phục hồi trước khi kết nối ứng dụng.
 
-Tạo database mới với tên chưa dùng. Dừng nếu lệnh tạo lỗi. Lệnh sau dùng đường dẫn tệp của lần sao lưu đã xác minh.
+Lưu mã SHA-256 riêng cùng thời điểm và số lượng bản ghi đối chiếu. Khi phục hồi từ phiên PowerShell khác, gán lại `$bin`, `$file` và `$hash` từ thông tin đã lưu. Tạo database mới với tên chưa dùng. Dừng nếu lệnh tạo lỗi. Lệnh sau dùng đường dẫn tệp của lần sao lưu đã xác minh.
 
 ```powershell
+if ((Get-FileHash -Algorithm SHA256 -LiteralPath $file).Hash -ne $hash) { throw "Sai mã SHA-256" }
 $target = 'school_restore_' + (Get-Date -Format yyyyMMddHHmmss)
 & "$bin\mysql.exe" -u root -p -e "CREATE DATABASE $target CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
 if ($LASTEXITCODE -ne 0) { throw "Không tạo được database mới" }
@@ -35,4 +37,4 @@ if ($LASTEXITCODE -ne 0) { throw "Phục hồi lỗi, không sử dụng bản n
 & "$bin\mysql.exe" -u root -p $target -e "UPDATE PHIEN_DANG_NHAP SET ThuHoiLuc=UTC_TIMESTAMP(3) WHERE ThuHoiLuc IS NULL; SHOW TABLES; SELECT COUNT(*) FROM HOC_SINH; SELECT COUNT(*) FROM CHI_TIET_DIEM_DANH; SELECT COUNT(*) FROM PHIEN_DANG_NHAP WHERE ThuHoiLuc IS NULL;"
 ```
 
-So sánh số bảng, số hồ sơ, lịch sử và báo cáo mẫu với dữ liệu tại thời điểm sao lưu. Số phiên chưa thu hồi phải bằng 0. Kiểm tra đăng nhập trên môi trường thử. Chỉ sau nghiệm thu mới cấp quyền ứng dụng cho database mới và đổi DB_NAME khi bảo trì. Giữ database cũ để quay lại nếu cần. Không phục hồi trực tiếp đè lên database đang chạy.
+Nếu thu hồi phiên hoặc đối chiếu thất bại, giữ nguyên cấu hình đang dùng và kiểm tra lại bản sao. So sánh số bảng, số hồ sơ, lịch sử và báo cáo mẫu với dữ liệu tại thời điểm sao lưu. Số phiên chưa thu hồi phải bằng 0. Kiểm tra đăng nhập trên môi trường thử. Chỉ sau nghiệm thu mới cấp quyền ứng dụng cho database mới và đổi DB_NAME khi bảo trì. Giữ database cũ để quay lại nếu cần. Không phục hồi trực tiếp đè lên database đang chạy.

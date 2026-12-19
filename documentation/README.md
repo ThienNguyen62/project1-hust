@@ -2,7 +2,7 @@
 
 [Cài đặt và chạy](start.md) · [Kiến trúc và Git](architecture.md) · [Dữ liệu](database.md) · [Phụ thuộc](dependencies.md)
 
-[Tiến độ](status.md) · [Việc còn lại](roadmap.md) · [Kiểm thử](testing/README.md) · [Hồi quy](testing/regression.md)
+[Tiến độ](status.md) · [Backlog sau V1.0](roadmap.md) · [Kiểm thử](testing/README.md) · [Hồi quy](testing/regression.md)
 
 ## Chọn chức năng
 
@@ -23,4 +23,4 @@
 
 ## Tư liệu lịch sử
 
-[Khảo sát phụ thuộc](overview.md) · [Tổng quan thiết kế](design/overview.md). Các đường dẫn bên trong báo cáo và tiến độ cũ có thể thuộc cấu trúc trước đây. Dùng bảng trên để tìm hồ sơ hiện hành.
+[Khảo sát phụ thuộc](overview.md) · [Tổng quan thiết kế](design/overview.md). Các nhận định lịch sử có thể đã thay đổi. Dùng [nghiệm thu V1.0](testing/test-matrix.md) và các hồ sơ ở trên để tra cứu hành vi hiện tại.

@@ -83,8 +83,9 @@ export class AcademicYearRepository {
         await this.validateEdit(db, before, code, startDate, endDate)
       }
       const overlaps = others.filter(y => y.startDate <= endDate && startDate <= y.endDate)
-      ensure(overlaps.every(y => confirmed.includes(y.code)),
-        'Cần xác nhận chồng lấn với ' + overlaps.map(y => y.code).join(', ') + '. Hãy tải lại danh sách.', 409)
+      const accepted = new Set(confirmed)
+      ensure(accepted.size === overlaps.length && overlaps.every(y => accepted.has(y.code)),
+        (overlaps.length ? 'Cần xác nhận chồng lấn với ' + overlaps.map(y => y.code).join(', ') : 'Danh sách năm giao nhau đã thay đổi') + '. Hãy tải lại danh sách.', 409)
       let copied = 0
       if (id) {
         await db.execute('UPDATE NAM_HOC SET MaNamHoc=?,TuNgay=?,DenNgay=?,GhiChu=? WHERE NamHocID=?',

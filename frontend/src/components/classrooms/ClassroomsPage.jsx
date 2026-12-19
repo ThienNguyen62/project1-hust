@@ -47,6 +47,7 @@ export default function ClassroomsPage() {
   const viewDate = date || defaultClassDate(year)
   const keyword = search.trim().toLocaleLowerCase('vi')
   const title = <h1 id="classrooms-heading"><Icon name="users" /> Quản lý lớp học</h1>
+  const teacherCode = teacher.startsWith('code:') ? teacher.slice(5) : ''
   const ended = year && year.endDate < today
 
   async function exportRows() {
@@ -54,7 +55,9 @@ export default function ClassroomsPage() {
     setExporting(true)
     try {
       const root = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/+$/, '')
-      const response = await fetch(root + `/api/academic-years/${yearId}/classes/excel?` + new URLSearchParams({date:viewDate,grade,teacher,search}), {credentials:'include'})
+      const response = await fetch(root + `/api/academic-years/${yearId}/classes/excel?` + new URLSearchParams({
+        date:viewDate, grade, search, ...(teacherCode ? {teacherCode} : {teacher}),
+      }), {credentials:'include'})
       if (!response.ok) throw new Error((await response.json()).message || 'Không thể xuất Excel.')
       const link = document.createElement('a')
       link.href = URL.createObjectURL(await response.blob())
@@ -88,7 +91,7 @@ export default function ClassroomsPage() {
             { name: 'teacher', label: 'GVCN', display: (value) => value || 'Chưa phân công' },
           ]}
           formContext={<label>Năm học <input value={year.code} readOnly /></label>}
-          filter={(row) => (!grade || row.grade === Number(grade)) && (!teacher || (teacher === 'none' ? !row.teacherCode : row.teacherCode === teacher)) &&
+          filter={(row) => (!grade || row.grade === Number(grade)) && (!teacher || (teacher === 'none' ? !row.teacherCode : row.teacherCode === teacherCode)) &&
             [row.code, row.name].some((value) => value.toLocaleLowerCase('vi').includes(keyword))}
           renderHeader={({ rows, addButton, loading, loadError }) => (
             <>
@@ -119,7 +122,7 @@ export default function ClassroomsPage() {
                 </select>
                 <select aria-label="GVCN" value={teacher} onChange={e => setTeacher(e.target.value)}>
                   <option value="">Tất cả GVCN</option><option value="none">Chưa có GVCN</option>
-                  {[...new Map(rows.filter(r => r.teacherCode).map(r => [r.teacherCode,r.teacher])).entries()].map(([code,name]) => <option key={code} value={code}>{code} · {name}</option>)}
+                  {[...new Map(rows.filter(r => r.teacherCode).map(r => [r.teacherCode,r.teacher])).entries()].map(([code,name]) => <option key={code} value={`code:${code}`}>{code} · {name}</option>)}
                 </select>
               <label className="classrooms-date">Ngày xem
                 <input type="date" value={viewDate} min={year.startDate} max={year.endDate}

@@ -1,5 +1,17 @@
 # Kiểm thử tự động Version 1.0
 
+## Hồi quy nghiệp vụ
+
+Từ thư mục gốc với Node 24, Chrome, MySQL Server 8.0 và các phụ thuộc đã cài, chạy từng nhóm sau.
+
+```powershell
+node --test --test-isolation=none tests/unit/*.test.js
+node --test --test-concurrency=1 tests/integration/*.test.js
+npm.cmd --prefix tests run e2e -- --reporter=dot --workers=2
+```
+
+Để chạy riêng [10 ca liên chức năng](integration/workflows.test.js), dùng `node --test tests/integration/workflows.test.js`. Mỗi bộ tích hợp dùng MySQL tạm qua [isolated](helpers/isolated-mysql.js). Giữ cách ly tiến trình giữa các file tích hợp. Các ca trong workflows chạy tuần tự trên cùng dữ liệu thử, không lọc riêng từng ca con. Chrome dùng API mô phỏng hoặc chặn mạng ở ca khởi động.
+
 ## Chạy lần đầu
 
 Dùng Node.js và npm của dự án (đã thử với Node 24), cùng Google Chrome. Từ thư mục gốc trong PowerShell, chạy lần lượt
@@ -51,3 +63,13 @@ Khi sửa lỗi, viết ca tái hiện trước. Khi thêm chức năng, xác đ
 Smoke test chỉ tải frontend, chặn API và yêu cầu HTTP ngoài nguồn. Với API mô phỏng, dùng Playwright route trả dữ liệu mẫu và chặn các API chưa khai báo. Không suy ra backend đã đúng từ kết quả này. Khi kiểm thử backend thật, chỉ chạy ca ghi sau khi xác nhận môi trường và database thử riêng có thể khôi phục. F2.1 tự tạo database thử dùng một lần.
 
 Dùng biến môi trường cho thông tin riêng. Nếu cần lưu phiên, đặt trong `tests/.auth/`. Không commit phiên đăng nhập, báo cáo, trace hay dữ liệu thật.
+
+## Nghiệm thu quyền báo cáo trên Chrome thật
+
+Từ gốc dự án, cài phụ thuộc theo lockfile (bao gồm `npm.cmd --prefix tests ci` nếu chưa cài). Dùng Node 24, Chrome và MySQL 8 trên Windows. Mở Vite của dự án trên `http://localhost:5173` với `VITE_API_URL=http://localhost:3000`. Trong terminal thứ hai chạy
+
+```powershell
+node --test tests/acceptance/report-access.test.js
+```
+
+[Ba ca nghiệp vụ](acceptance/report-access.test.js) dùng Chrome riêng chuyển kết nối localhost:3000 tới Express tạm, kiểm tra cổng thực trước khi gửi tài khoản thử. MySQL tạm chạy qua isolated. Không cần nạp seed. Xem [ma trận](../documentation/testing/test-matrix.md) để đối chiếu kết quả. Node còn đếm một ca cha bao ngoài ba ca con.

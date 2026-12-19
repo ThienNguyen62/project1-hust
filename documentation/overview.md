@@ -1,6 +1,6 @@
 # Báo cáo khảo sát sự phụ thuộc giữa các chức năng Project I
 
-**Thời điểm khảo sát:** 19/12/2026  
+**Khảo sát lịch sử ngày 19/12/2026.** Các lỗi và hạn chế bên dưới phản ánh thời điểm khảo sát. Xem [nghiệm thu V1.0](testing/test-matrix.md) và [backlog](roadmap.md) để biết trạng thái mới.
 **Phiên bản:** `c45f022` và mã nguồn hiện có trong workspace.  
 **Phạm vi:** Phân tích tĩnh, đối chiếu nghiệp vụ, cấu trúc dữ liệu, mã nguồn và bằng chứng kiểm thử hiện có.
 
@@ -153,12 +153,12 @@ Ngoài ra có `health` và `shared` phục vụ hạ tầng kỹ thuật, xử l
 
 | Module | Hồ sơ chức năng | Tình trạng bằng chứng kiểm thử |
 |---|---|---|
-| F2.1 Năm học | [Đã có](features/F2.1-school-years/) | Có Unit, Integration, Playwright và kết quả lịch sử |
-| F2.3 Lớp học | [Đã có](features/F2.3-classrooms/) | Có Unit, Integration, Playwright và kết quả lịch sử |
-| F3.1–F3.4 Học sinh | [Đã có](features/F3.1-students/) | Có một phần Integration và Playwright |
-| F4.1 Giáo viên | [Đã có](features/F4.1-teachers/) | Hồ sơ kiểm thử còn trống theo mốc hiện tại |
-| F4.2 Phân công | [Đã có](features/F4.2-homeroom/) | Hồ sơ kiểm thử còn trống theo mốc hiện tại |
-| F5.1 Điểm danh | [Đã có](features/F5.1-attendance/) | Hồ sơ kiểm thử còn trống theo mốc hiện tại |
+| F2.1 Năm học | [Đã có](features/F2.1-school-years.md) | Có Unit, Integration, Playwright và kết quả lịch sử |
+| F2.3 Lớp học | [Đã có](features/F2.3-classrooms.md) | Có Unit, Integration, Playwright và kết quả lịch sử |
+| F3.1–F3.4 Học sinh | [Đã có](features/F3-students.md) | Có một phần Integration và Playwright |
+| F4.1 Giáo viên | [Đã có](features/F4.1-teachers.md) | Hồ sơ kiểm thử còn trống theo mốc hiện tại |
+| F4.2 Phân công | [Đã có](features/F4.2-homeroom.md) | Hồ sơ kiểm thử còn trống theo mốc hiện tại |
+| F5.1 Điểm danh | [Đã có](features/F5-attendance.md) | Hồ sơ kiểm thử còn trống theo mốc hiện tại |
 | Các module còn lại | Chủ yếu ghi chú kỹ thuật | Cần bổ sung truy vết và kiểm thử liên chức năng |
 
 Theo [status.md:3–9](status.md#L3-L9), đợt cập nhật ngày 18/12 chủ yếu chuẩn hóa hồ sơ. Tám file kiểm thử mới vẫn để trống.
@@ -245,7 +245,7 @@ Vì vậy, khi sửa thuật toán chọn năm học hiện hành, cần kiểm 
 
 - [auth.controller.js:58](../backend/src/modules/auth/controllers/auth.controller.js#L58)
 - [current-year.service.js:17–53](../backend/src/modules/academics/services/current-year.service.js#L17-L53)
-- [Quy tắc SY-BR-012 và 013](features/F2.1-school-years/business-rules.md#L39-L40)
+- [Quy tắc SY-BR-012 và 013](features/F2.1-school-years.md)
 
 ### B. Trang chủ GVCN phụ thuộc báo cáo
 
@@ -413,7 +413,7 @@ graph TD
 
 **Bằng chứng**
 
-- [SY-BR-003 đến SY-BR-016](features/F2.1-school-years/business-rules.md#L30-L43)
+- [SY-BR-003 đến SY-BR-016](features/F2.1-school-years.md)
 - [AcademicYearsPage.jsx:165–173](../frontend/src/components/academic-years/AcademicYearsPage.jsx#L165-L173)
 - [academic-year.repository.js:69–121](../backend/src/modules/academics/repositories/academic-year.repository.js#L69-L121)
 - [school-years.spec.js:165–188](../tests/e2e/school-years.spec.js#L165-L188)
@@ -451,7 +451,7 @@ Việc đổi năm hiện hành phải giữ nguyên toàn bộ liên kết dữ
 
 - [current-year.service.js:17–42](../backend/src/modules/academics/services/current-year.service.js#L17-L42)
 - [schema.sql:74–88](../database/schema.sql#L74-L88)
-- [SY-BR-010 đến SY-BR-015](features/F2.1-school-years/business-rules.md#L37-L42)
+- [SY-BR-010 đến SY-BR-015](features/F2.1-school-years.md)
 
 ---
 
@@ -490,7 +490,7 @@ Một hồ sơ học sinh có thể tồn tại độc lập với lớp. Quan h
 - [EnrollmentDialog.jsx:21–73](../frontend/src/components/students/EnrollmentDialog.jsx#L21-L73)
 - [enrollment.service.js:16–53](../backend/src/modules/students/services/enrollment.service.js#L16-L53)
 - [student.repository.js:8–32](../backend/src/modules/students/repositories/student.repository.js#L8-L32)
-- [HS-BR-01 đến HS-BR-08](features/F3.1-students/business-rules.md#L5-L12)
+- [HS-BR-01 đến HS-BR-08](features/F3-students.md)
 
 ---
 
@@ -613,7 +613,7 @@ Ví dụ, một GVCN cũ có thể có quyền xem dữ liệu thời kỳ mình
 - [attendance.repository.js:7–36](../backend/src/modules/attendance/repositories/attendance.repository.js#L7-L36)
 - [attendance.service.js:40–44](../backend/src/modules/attendance/services/attendance.service.js#L40-L44)
 - [report.repository.js:34–38](../backend/src/modules/reports/repositories/report.repository.js#L34-L38)
-- [PC-BR-01 đến PC-BR-06](features/F4.2-homeroom/business-rules.md#L5-L10)
+- [PC-BR-01 đến PC-BR-06](features/F4.2-homeroom.md)
 
 Đây là nhóm ca hồi quy cần kiểm tra kỹ mỗi khi sửa phân công hoặc phân quyền.
 
@@ -654,7 +654,7 @@ Sơ đồ mô tả các trạng thái và hành vi được xử lý trong Servi
 - [school-records.js:25–38](../frontend/src/api/school-records.js#L25-L38)
 - [attendance.routes.js:7–14](../backend/src/modules/attendance/routes/attendance.routes.js#L7-L14)
 - [attendance.service.js:51–112](../backend/src/modules/attendance/services/attendance.service.js#L51-L112)
-- [DD-BR-01 đến DD-BR-08](features/F5.1-attendance/business-rules.md#L5-L12)
+- [DD-BR-01 đến DD-BR-08](features/F5-attendance.md)
 
 ### Ảnh hưởng khi trạng thái thay đổi
 
@@ -781,12 +781,12 @@ Bảng dưới đây tổng hợp các quy tắc có ảnh hưởng liên module
 
 ### Nguồn quy tắc chính thức
 
-- [F2.1 – Business Rules:28–49](features/F2.1-school-years/business-rules.md#L28-L49)
-- [F2.3 – Business Rules:7–21](features/F2.3-classrooms/business-rules.md#L7-L21)
-- [F3 – Business Rules:5–12](features/F3.1-students/business-rules.md#L5-L12)
-- [F4.1 – Business Rules:5–10](features/F4.1-teachers/business-rules.md#L5-L10)
-- [F4.2 – Business Rules:5–10](features/F4.2-homeroom/business-rules.md#L5-L10)
-- [F5.1 – Business Rules:5–12](features/F5.1-attendance/business-rules.md#L5-L12)
+- [F2.1 – Business Rules:28–49](features/F2.1-school-years.md)
+- [F2.3 – Business Rules:7–21](features/F2.3-classrooms.md)
+- [F3 – Business Rules:5–12](features/F3-students.md)
+- [F4.1 – Business Rules:5–10](features/F4.1-teachers.md)
+- [F4.2 – Business Rules:5–10](features/F4.2-homeroom.md)
+- [F5.1 – Business Rules:5–12](features/F5-attendance.md)
 
 ## 6.1. Quy tắc thời gian dùng chung
 
@@ -1035,7 +1035,7 @@ Khi danh sách giao thực tế bị thu hẹp, xác nhận cũ vẫn có thể 
 
 - [overview.md:73–79](https://github.com/ThienNguyen62/project1-hust/blob/3e31c7dcbc3aca79e48bf63223dc13d41c606df0/overview.md#L73-L79)
 - [academic-year.repository.js:75–87](../backend/src/modules/academics/repositories/academic-year.repository.js#L75-L87)
-- [SY-BR-005](features/F2.1-school-years/business-rules.md#L32)
+- [SY-BR-005](features/F2.1-school-years.md)
 
 **Giới hạn bằng chứng:** Đã kiểm tra bằng kết nối giả trong đợt đánh giá trước. Chưa có căn cứ kết luận hệ thống cho phép lưu một năm giao mới chưa được xác nhận.
 

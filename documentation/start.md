@@ -30,8 +30,8 @@ Set-Location ..
 Nếu chưa có file `.env`, sao chép các file mẫu từ thư mục gốc:
 
 ```powershell
-Copy-Item backend/.env.example backend/.env
-Copy-Item frontend/.env.example frontend/.env
+if (-not (Test-Path backend/.env)) { Copy-Item backend/.env.example backend/.env }
+if (-not (Test-Path frontend/.env)) { Copy-Item frontend/.env.example frontend/.env }
 ```
 
 | File | Biến | Giá trị mẫu | Mục đích |
@@ -54,6 +54,8 @@ Giữ `.env` ngoài Git. Các biến `VITE_*` có thể xuất hiện trong mã 
 3. Với database đã có, kiểm tra [toàn bộ migration 001–005](../database/migrations/README.md) trước khi cập nhật. Nếu database đã được tạo từ schema cũ và bảng `NAM_HOC` chưa có cột `GhiChu`, chạy một lần [migration 001](../database/migrations/001_academic_year_note.sql). Schema hiện tại đã bao gồm cột này khi tạo mới.
 
 [Dữ liệu mẫu Version 1.0](testing/seed.md). Trong backend, lệnh `npm.cmd run db:seed` chỉ nạp khi chưa có tài khoản và dữ liệu nghiệp vụ.
+
+Trên máy demo mới, nạp mẫu vào schema trống rồi lấy thông tin đăng nhập từ tệp cá nhân được in sau **Seed OK** theo [hướng dẫn dữ liệu thử](testing/seed.md). Với hệ thống đang dùng, đăng nhập bằng tài khoản đã cấp. Không reset để chuẩn bị demo.
 
 ## Khởi chạy
 
@@ -96,3 +98,17 @@ Get-NetTCPConnection -LocalPort 5173,3000 -State Listen
 ```
 
 Giữ frontend ở **5173** và backend ở **3000**. Kiểm tra tiến trình theo OwningProcess trước khi quyết định dừng. Nhấn Ctrl+C trong terminal chạy launcher để dừng các server do launcher tạo.
+
+## Vận hành và demo V1.0
+
+Trước buổi demo, kiểm tra kết nối và đăng nhập. Dùng hai hồ sơ trình duyệt riêng trên môi trường thử. Chọn năm bao gồm hôm nay và hôm qua, dùng mã chưa tồn tại.
+
+| Bước | Thao tác và dấu hiệu đạt |
+|---|---|
+| 1 · Admin | Tạo năm với hai học kỳ nếu chưa có, chuẩn bị hai lớp cùng khối, một học sinh và hai giáo viên. Cấp tài khoản GVCN. |
+| 2 · Admin | Xếp học sinh vào lớp A và phân công giáo viên thứ nhất từ trước hôm qua. Kiểm tra sĩ số. |
+| 3 · GVCN | Chọn buổi sáng hôm qua, đánh dấu C, nhập ghi chú, lưu rồi chốt. Lọc đúng lớp và ngày trong báo cáo. Với một học sinh và một buổi, tỷ lệ là 100%. |
+| 4 · Admin | Mở khóa, sửa thành P (vắng có phép), lưu và chốt lại. Kiểm tra lịch sử, báo cáo và Excel. Tỷ lệ của buổi giảm còn 0%. |
+| 5 · Admin và GVCN | Chuyển học sinh sang lớp B và thay GVCN lớp A từ hôm nay. Kiểm tra phạm vi từng tài khoản, dữ liệu hôm qua và nhật ký. |
+
+Khi dừng, dùng Ctrl+C tại launcher. Nếu còn tiến trình, xem trước bằng `.\stop.ps1 -WhatIf` và chỉ chạy [stop.ps1](../stop.ps1) sau khi xác nhận đúng tiến trình dự án. Trước khi bảo trì dữ liệu, làm theo [quy trình sao lưu, phục hồi và kiểm tra](features/F7-utilities.md).

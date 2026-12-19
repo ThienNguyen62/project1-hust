@@ -32,6 +32,8 @@ Admin có các quyền nghiệp vụ do lập trình viên triển khai. Giao di
 
 API yêu cầu Admin và kiểm tra Origin khi ghi. Thay đổi và nhật ký `ROLE_PERMISSIONS_UPDATE` / `ACCOUNT_ROLE_UPDATE` được lưu cùng giao dịch. Bộ quyền GVCN lưu tại `VAI_TRO_QUYEN`, vai trò tài khoản lưu tại `TAI_KHOAN.MaVaiTro`. Phiên đang mở lấy quyền và vai trò mới từ yêu cầu tiếp theo. Tải lại giao diện GVCN để cập nhật các nút theo quyền mới.
 
+Quyền xem danh sách học sinh và quyền xem, xuất báo cáo được kiểm tra độc lập theo [BC-BR-01](F6-reports.md).
+
 ### Cập nhật MySQL
 
 Với database đã có, chọn schema `school_management` bằng tài khoản quản trị MySQL và chạy [migration 005](../../database/migrations/005_role_permissions.sql). Tài khoản chạy ứng dụng dùng quyền đọc/ghi dữ liệu. Migration khởi tạo năm quyền GVCN theo hành vi trước đó, chạy lại giữ nguyên quyền đã tắt. Với database mới, dùng [schema.sql](../../database/schema.sql).

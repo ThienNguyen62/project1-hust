@@ -444,3 +444,33 @@ blob-report/
 .auth/
 storageState*.json
 *.storage-state.json
+
+# Project I: thông tin đăng nhập và bản sao MySQL ngoài thư mục cá nhân
+accounts-*.json
+school_management-*.sql
+school-????????-??????.sql
+*.sql.gz
+*.sql.bak
+*.pem
+*.key
+*.pfx
+*.p12
+.envrc
+.my.cnf
+.mylogin.cnf
+
+# Cache, nhật ký và tệp tạm cục bộ
+.vite/
+.cache/
+.npm/
+coverage/
+.nyc_output/
+logs/
+*.log.*
+*.pid
+*.temp
+*.swp
+*~
+tmp/
+temp/
+.DS_Store

@@ -19,7 +19,10 @@ export class TeacherService {
   }
 
   async save(input, id) {
-    const code = readText(input?.code, 'mã giáo viên', 20, true);
+    const code = typeof input?.code === 'string' ? input.code.trim() : '';
+    if (!/^GV[0-9]{3}$/.test(code)) {
+      throw recordError(400, 'Mã giáo viên phải gồm GV và đúng 3 chữ số, từ GV000 đến GV999.');
+    }
     const name = readText(input?.name, 'họ tên', 100, true);
     const email = readText(input?.email, 'email', 254);
     const phone = readText(input?.phone, 'số điện thoại', 20);

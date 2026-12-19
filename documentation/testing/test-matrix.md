@@ -1,6 +1,37 @@
 # Ma trận kiểm thử Version 1.0
 
+## Nghiệm thu V1.0 · 19/12/2026
+
+Windows, bản làm việc trước khi gắn phiên bản. Chrome dùng Vite 5173, Express thật qua chuyển cổng riêng của Chrome và MySQL 8 tạm độc lập. Không giả lập API trong các ca nghiệm thu. [Các bước demo](../start.md) · [Ca tự động FINAL-05](../../tests/acceptance/report-access.test.js)
+
+| Đợt | Kết quả | Bằng chứng quan sát |
+|---|---|---|
+| FINAL-03 · thiết lập và điểm danh | PASS | Admin tạo năm 2026–2027, hai học kỳ, 10A và 10B, học sinh, hai giáo viên và tài khoản. Xếp lớp, phân công, GVCN lưu ghi chú và chốt sáng 18/12. Dashboard, báo cáo và 5 trang Excel ghi nhận 1 lượt có mặt, 100%. |
+| FINAL-03 · điều chỉnh và lịch sử | PASS | Admin mở khóa, đổi sang vắng có phép rồi chốt. Báo cáo và tệp tải lại còn 0% có mặt, 1 lượt có phép. Từ 19/12 học sinh sang 10B, 10A thay GVCN. GVCN cũ thấy kết quả 18/12, không có lớp hôm nay. GVCN mới không thấy kết quả cũ. Lịch sử và nhật ký ghi đúng thao tác. |
+| BUG-02, BUG-03 | PASS | Bộ lọc và Excel trả 10A với mã cũ `none`, 10B với lớp chưa phân công. Hai phiên Admin thay đổi tập năm giao, yêu cầu cũ trả 409 và không tạo năm. |
+| FINAL-04 · phục hồi | PASS | mysqldump và mysql phục hồi vào schema thử mới. Checksum 14 bảng khớp trước thu hồi phiên. Kết quả E và ghi chú còn nguyên, 0 phiên hoạt động sau thu hồi. Đăng nhập và xuất tệp thành công trên bộ phục hồi riêng có mã cũ. |
+| FINAL-05 · CROSS-22 | PASS | Hai học sinh, một vào lớp hôm nay và một ngày mai. Danh sách ghi học sinh thứ hai chưa xếp lớp, Dashboard trả 1/2 đang thuộc lớp và 0 chưa từng xếp trong năm. |
+| FINAL-05 · BC-TC-01 | PASS | Admin có menu. GVCN thiếu quyền đọc điểm danh không có menu báo cáo. Đường dẫn trực tiếp báo thiếu quyền. API options, report, excel đều trả 403. |
+| FINAL-05 · BC-TC-02 | PASS | GVCN chỉ có quyền đọc điểm danh thấy báo cáo và xuất đúng một học sinh với mã, tên, số lượt và tỷ lệ. Nút hồ sơ ẩn, API danh sách lớp trả 403. |
+
+FINAL-05 chạy lại 24/24 unit và 31/31 ca Chrome dùng API mô phỏng hoặc chặn mạng. Lint và build frontend trong bộ nhớ đạt. Rà tĩnh 70 tệp Markdown, không phát hiện đích nội bộ hoặc neo bị hỏng. Chưa kiểm tra liên kết ngoài. FINAL-03 và FINAL-04 là kết quả đợt trước, không chạy lại toàn bộ trong FINAL-05. Chưa thử tải đồng thời hoặc cài mới trên máy sạch.
+
+## Hồi quy liên chức năng · 19/12/2026
+
+[Lệnh chạy](../../tests/README.md) · [HTTP và MySQL độc lập](../../tests/integration/workflows.test.js) · [Unit thống kê](../../tests/unit/statistics.test.js)
+
+| Nhóm | Kỳ vọng chính |
+|---|---|
+| F1 | Mất phiên sau đăng xuất, khóa hoặc đổi mật khẩu. Chặn vượt quyền, tự khóa, sửa vai trò lỗi thời và mất Admin cuối cùng. |
+| F3 | Tạo, sửa học sinh, chặn xếp trùng, chuyển lớp đúng ngày và giữ lịch sử khi xóa bị từ chối. |
+| F4 | CRUD giáo viên, chặn trùng mã, xóa khi đã liên kết và phân công chồng lấn. Thay chủ nhiệm nối tiếp đúng ngày. |
+| Dashboard | Kiểm tra sĩ số, lớp thiếu GVCN, hồ sơ theo phiên, năm trống, nhóm buổi và cửa sổ 7/30 ngày qua năm mới. |
+| F6 | Chỉ tính buổi đã chốt, lọc theo quyền và từ khóa, gộp theo mã sau chuyển lớp, kiểm tra số liệu Excel và loại buổi mở lại. |
+| F7 | Xem trước không ghi, một dòng trùng chặn cả tệp giáo viên, nhập hợp lệ có nhật ký. |
+
 [Các đợt kiểm tra khác](README.md) · [Hồi quy](regression.md). Mỗi ca chỉ tính theo quy tắc chính, dù có thể kiểm tra nhiều bước.
+
+Kết quả ngày 19/12/2026 trên bản làm việc Windows, Node và Chrome. Đạt 24/24 unit, 4 bộ tích hợp cũ và 10/10 ca của bộ HTTP mới sau khi chạy lại riêng. Đạt 31/31 ca Chrome với API mô phỏng hoặc chặn mạng. Đợt này diễn ra trước FINAL-03 và FINAL-04.
 
 ## F2.3 · Quản lý lớp học · 18/12/2026
 

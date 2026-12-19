@@ -89,7 +89,7 @@ graph TD
 | FLOW-06 | [BR-01](features/F5-attendance.md) chỉ cho ghi và chốt đến hôm nay. Lưu một phần → đủ kết quả → chốt → Admin mở khóa | Mở khóa đưa buổi ra khỏi báo cáo, có thể xuất hiện lại trong nhắc việc |
 | FLOW-07 | Lọc kỳ, lớp, ngày → buổi chốt → tổng hợp → web và Excel | Đối chiếu giai đoạn học và phân công tại ngày học |
 | FLOW-08 | Nhập Excel → kiểm tra hồ sơ → ghi cả tệp | Xuất theo quyền và toàn bộ kết quả lọc, kể cả trang khác |
-| FLOW-09 | Phiên → vai trò → quyền → phạm vi | students.read độc lập với attendance.read. Báo cáo GVCN dùng quyền thứ hai |
+| FLOW-09 | Phiên → vai trò → quyền → phạm vi | Menu, báo cáo, xuất Excel và hồ sơ theo [BC-BR-01](features/F6-reports.md) |
 | FLOW-10 | Dashboard → công việc, biểu đồ, nhắc việc | GVCN dùng Reports thu gọn. Admin tính chuyên cần đến hôm nay |
 
 ## Điểm kiểm soát trong mã

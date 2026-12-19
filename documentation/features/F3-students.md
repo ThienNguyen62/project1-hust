@@ -26,7 +26,7 @@ Chọn **Thêm học sinh**, nhập ví dụ HS-2026-0123, Nguyễn An, 12/03/20
 
 | Mã | Quy tắc |
 | --- | --- |
-| HS-BR-01 | Đang học khi hôm nay theo giờ Việt Nam nằm trong năm học và một giai đoạn xếp lớp bất kỳ. Tính cả ngày vào, loại ngày kết thúc. Nếu không có thì hiển thị Chưa xếp lớp. |
+| HS-BR-01 | Đang học khi hôm nay theo giờ Việt Nam nằm trong năm học và một giai đoạn xếp lớp bất kỳ. Tính cả ngày vào, loại ngày kết thúc. Nếu không có thì hiển thị Chưa xếp lớp, kể cả khi đã có lịch vào lớp trong tương lai (DEC-02). Dashboard tính riêng số học sinh chưa từng có bản ghi xếp lớp trong năm được chọn. Học sinh có lịch tương lai trong năm không thuộc số này. |
 | HS-BR-02 | Bảng và Excel áp dụng đồng thời từ khóa mã hoặc tên, năm, lớp và trạng thái. Năm và lớp xét lịch sử. Trạng thái vẫn tính hôm nay. Excel xuất mọi trang, không có thao tác. |
 | HS-BR-03 | Mã duy nhất, chuẩn hóa chữ hoa, dạng HS-YYYY-NNNN với bốn chữ số cuối từ 0001 đến 9999. Họ tên bắt buộc, tối đa 100 ký tự. |
 | HS-BR-04 | Ngày sinh hợp lệ, không sau hôm nay. Giới tính Nam, Nữ hoặc Khác. Địa chỉ tùy chọn tối đa 250 ký tự. |

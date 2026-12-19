@@ -4,9 +4,9 @@
 
 ## Bắt đầu một phiên làm việc
 
-1. Đọc [tiến độ](documentation/status.md) và [mục lục tài liệu](documentation/README.md). Phân biệt mốc lịch sử, hành vi đã triển khai và phần chưa nghiệm thu.
-2. Mở hồ sơ chức năng liên quan. Tra [phụ thuộc](documentation/dependencies.md) và [hồi quy](documentation/testing/regression.md) để xác định ảnh hưởng. Chỉ đọc phần cần thiết trong yêu cầu, mã nguồn, [thiết kế dữ liệu](documentation/database.md), schema, migration và kiểm thử.
-3. Khi chạy dự án, xem [README](README.md) và [hướng dẫn khởi chạy](documentation/start.md). Giữ cổng frontend 5173 và backend 3000. Tìm nguyên nhân khi cổng bận.
+1. Đọc [tiến độ](../documentation/status.md) và [mục lục tài liệu](../documentation/README.md). Phân biệt mốc lịch sử, hành vi đã triển khai và phần chưa nghiệm thu.
+2. Mở hồ sơ chức năng liên quan. Tra [phụ thuộc](../documentation/dependencies.md) và [hồi quy](../documentation/testing/regression.md) để xác định ảnh hưởng. Chỉ đọc phần cần thiết trong yêu cầu, mã nguồn, [thiết kế dữ liệu](../documentation/database.md), schema, migration và kiểm thử.
+3. Khi chạy dự án, xem [README](../README.md) và [hướng dẫn khởi chạy](../documentation/start.md). Giữ cổng frontend 5173 và backend 3000. Tìm nguyên nhân khi cổng bận.
 
 ## Phạm vi và cách hướng dẫn
 
@@ -50,11 +50,11 @@ Duy trì một nguồn chính thống cho mỗi nội dung (Single Source of Tru
 
 ### Hồ sơ theo chức năng
 
-Mỗi chức năng hoặc nhóm gắn chặt dùng một file trong `documentation/features/` theo [mẫu năm học](documentation/features/F2.1-school-years.md). Trình bày gọn mục đích, quyền, thao tác và ví dụ, mã quy tắc, luồng và ngoại lệ, API, giao dịch, ràng buộc dữ liệu, mã nguồn và phụ thuộc. Gộp mục khi phù hợp. Không tạo file trống.
+Mỗi chức năng hoặc nhóm gắn chặt dùng một file trong `documentation/features/` theo [mẫu năm học](../documentation/features/F2.1-school-years.md). Trình bày gọn mục đích, quyền, thao tác và ví dụ, mã quy tắc, luồng và ngoại lệ, API, giao dịch, ràng buộc dữ liệu, mã nguồn và phụ thuộc. Gộp mục khi phù hợp. Không tạo file trống.
 
-- [Mục lục](documentation/README.md) dẫn đến nguồn chính thức. Kiến trúc chung và bản đồ phụ thuộc chỉ tóm tắt quan hệ.
-- [Kiểm thử](documentation/testing/README.md) tập trung ca và kết quả theo chức năng. Giữ ID, mã quy tắc, tiền đề, dữ liệu, bước, kỳ vọng, ưu tiên và trạng thái. Bằng chứng ghi thời điểm, phiên bản, môi trường, lệnh, kết quả thực tế, lỗi và giới hạn. Liên kết ma trận độ phủ và hồi quy.
-- [Roadmap](documentation/roadmap.md) theo dõi việc còn lại và quyết định mở. Giữ lịch sử tiến độ riêng. Bản đánh giá lịch sử không thay thế hồ sơ hiện hành.
+- [Mục lục](../documentation/README.md) dẫn đến nguồn chính thức. Kiến trúc chung và bản đồ phụ thuộc chỉ tóm tắt quan hệ.
+- [Kiểm thử](../documentation/testing/README.md) tập trung ca và kết quả theo chức năng. Giữ ID, mã quy tắc, tiền đề, dữ liệu, bước, kỳ vọng, ưu tiên và trạng thái. Bằng chứng ghi thời điểm, phiên bản, môi trường, lệnh, kết quả thực tế, lỗi và giới hạn. Liên kết ma trận độ phủ và hồi quy.
+- [Roadmap](../documentation/roadmap.md) theo dõi việc còn lại và quyết định mở. Giữ lịch sử tiến độ riêng. Bản đánh giá lịch sử không thay thế hồ sơ hiện hành.
 
 ### Trình bày và bảo trì
 
@@ -62,7 +62,7 @@ Mỗi chức năng hoặc nhóm gắn chặt dùng một file trong `documentati
 - Dùng liên kết tương đối giữa tài liệu và mã nguồn. Kiểm tra cả liên kết đến, liên kết đi, neo tiêu đề và sơ đồ sau thay đổi. Tránh đường dẫn phụ thuộc máy cá nhân và sao chép toàn bộ mã nguồn.
 - Không lưu prompt, hội thoại, kế hoạch lỗi thời, mật khẩu, token hoặc dữ liệu nhạy cảm trong tài liệu chính thức. Dùng dữ liệu giả lập trong ví dụ và bằng chứng kiểm thử.
 - Phân biệt yêu cầu, phần đã triển khai, phần đã kiểm chứng và đề xuất. Không mô tả chức năng chưa triển khai như đã hoàn thành.
-- Sau mỗi mốc phát triển có thay đổi, thêm mục có ngày ở đầu [status.md](documentation/status.md), giữ lịch sử. Ghi phần đã làm, kết quả, giới hạn và bước tiếp theo. Nếu nhiệm vụ giới hạn file, tôn trọng giới hạn và báo các cập nhật còn thiếu.
+- Sau mỗi mốc phát triển có thay đổi, thêm mục có ngày ở đầu [status.md](../documentation/status.md), giữ lịch sử. Ghi phần đã làm, kết quả, giới hạn và bước tiếp theo. Nếu nhiệm vụ giới hạn file, tôn trọng giới hạn và báo các cập nhật còn thiếu.
 
 ## Kiến trúc
 
@@ -96,7 +96,7 @@ Chỉ đánh dấu chức năng hoàn thành khi đáp ứng tất cả điều 
 - [ ] Ghi trung thực kết quả, lỗi, hạn chế và phạm vi nghiệm thu.
 - [ ] Hồ sơ chức năng đồng bộ với mã nguồn và phục vụ đủ ba đối tượng.
 - [ ] Tài liệu cũ đã được hợp nhất hoặc loại bỏ khi hết giá trị.
-- [ ] Đã cập nhật README gốc, mục lục tài liệu, bản đồ phụ thuộc, [ma trận kiểm thử](documentation/testing/test-matrix.md) và tiến độ khi bị ảnh hưởng.
+- [ ] Đã cập nhật README gốc, mục lục tài liệu, bản đồ phụ thuộc, [ma trận kiểm thử](../documentation/testing/test-matrix.md) và tiến độ khi bị ảnh hưởng.
 - [ ] Không phát sinh liên kết hỏng do thay đổi. Markdown và sơ đồ đã được kiểm tra.
 
 Nếu còn thiếu điều kiện, báo chính xác mốc đã đạt và phần còn thiếu, chẳng hạn đã triển khai nhưng đang chờ nghiệm thu.

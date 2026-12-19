@@ -241,6 +241,7 @@ test('F2.1 HTTP + isolated MySQL', {timeout:120000}, t => isolated(async db => {
     const longer={...wider,endDate:make(y+1).startDate,confirmed:[other.code]}
     assert.match(await put(bare.id,longer,409),/Trùng lịch xếp lớp/)
     const dayBefore={...wider,endDate:(y+1)+'-08-31'}
+    assert.match(await put(bare.id,{...dayBefore,confirmed:[other.code]},409),/tải lại/i)
     assert.equal((await put(bare.id,dayBefore)).endDate,dayBefore.endDate)
     await q('UPDATE XEP_LOP SET DenNgay=? WHERE LopHocID=?',[make(y+1).startDate,cls])
     assert.match(await put(bare.id,wider,409),/xếp lớp/)
