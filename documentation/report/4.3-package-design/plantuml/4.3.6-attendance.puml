@@ -1,0 +1,51 @@
+@startuml
+top to bottom direction
+skinparam backgroundColor White
+skinparam shadowing false
+skinparam packageStyle folder
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor Black
+skinparam stereotypeFontSize 12
+skinparam ArrowColor Black
+skinparam ArrowThickness 1
+skinparam RectangleBorderColor Black
+skinparam RectangleBackgroundColor #F6F6F6
+skinparam PackageBorderColor Black
+skinparam PackageBackgroundColor White
+skinparam nodesep 24
+skinparam ranksep 27
+skinparam dpi 300
+package "frontend/src" as P1 {
+  rectangle "AttendancePage.jsx" as Na <<component>>
+  rectangle "AttendancePanel.jsx" as Nb <<component>>
+  rectangle "school-records.js" as Nx <<module>>
+ }
+package "backend/src" as P2 {
+  rectangle "attendance.routes.js" as Nr <<module>>
+  rectangle "auth.controller.js" as Nh <<middleware>>
+  rectangle "attendance.controller.js" as Nc <<controller>>
+  rectangle "input.validator.js" as Nv <<module>>
+  rectangle "attendance.service.js" as Ns <<service>>
+  rectangle "date.validator.js\nrecord-error.js" as Nd <<module>>
+  rectangle "attendance.repository.js" as Np <<repository>>
+  rectangle "database.js\nmysql2/promise" as Ndb <<module>>
+ }
+package "MySQL" as P3 {
+  rectangle "BUOI_DIEM_DANH\nCHI_TIET_DIEM_DANH\nNHAT_KY_THAO_TAC" as Nm <<table>>
+  rectangle "LOP_HOC\nHOC_SINH\nXEP_LOP\nPHAN_CONG_CHU_NHIEM" as Nn <<table>>
+}
+Na ..> Nb
+Na ..> Nx
+Nb ..> Nx
+Nx ..> Nr
+Nr ..> Nh
+Nr ..> Nc
+Nc ..> Nv
+Nc ..> Ns
+Ns ..> Nd
+Ns ..> Np
+Np ..> Ndb
+Ndb ..> Nm
+Ndb ..> Nn
+@enduml

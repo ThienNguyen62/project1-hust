@@ -1,0 +1,61 @@
+@startuml
+top to bottom direction
+skinparam backgroundColor White
+skinparam shadowing false
+skinparam packageStyle folder
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor Black
+skinparam stereotypeFontSize 12
+skinparam ArrowColor Black
+skinparam ArrowThickness 1
+skinparam RectangleBorderColor Black
+skinparam RectangleBackgroundColor #F6F6F6
+skinparam PackageBorderColor Black
+skinparam PackageBackgroundColor White
+skinparam nodesep 24
+skinparam ranksep 27
+skinparam dpi 300
+package "frontend/src" as P1 {
+  rectangle "TeachersPage.jsx\nSchoolRecords.jsx" as Na <<component>>
+  rectangle "HomeroomPage.jsx\nHomeroomDialog.jsx" as Nb <<component>>
+  rectangle "ClassSelection.jsx" as Nc <<component>>
+  rectangle "school-records.js" as Nx <<module>>
+  rectangle "management.js" as Ny <<module>>
+ }
+package "backend/src" as P2 {
+  rectangle "teacher.routes.js" as Nr <<module>>
+  rectangle "record.routes.js" as Nh <<module>>
+  rectangle "homeroom.routes.js" as Ns <<module>>
+  rectangle "teacher.service.js" as Nt <<service>>
+  rectangle "homeroom.service.js" as Nu <<service>>
+  rectangle "management.routes.js\nexport.service.js" as Nk <<module>>
+  rectangle "teacher.repository.js" as Np <<repository>>
+  rectangle "homeroom.repository.js" as Nq <<repository>>
+  rectangle "classroom.repository.js" as Nw <<repository>>
+  rectangle "database.js\nmysql2/promise" as Ndb <<module>>
+ }
+package "MySQL" as P3 {
+  rectangle "GIAO_VIEN\nTAI_KHOAN" as Nm <<table>>
+  rectangle "PHAN_CONG_CHU_NHIEM\nNAM_HOC\nLOP_HOC\nNHAT_KY_THAO_TAC" as Nn <<table>>
+}
+Na ..> Nx
+Nb ..> Nx
+Nb ..> Nc
+Nc ..> Nx
+Nc ..> Ny
+Nx ..> Nr
+Ny ..> Nk
+Nr ..> Nh
+Nr ..> Ns
+Nh ..> Nt
+Ns ..> Nu
+Nt ..> Np
+Nu ..> Nq
+Nk ..> Nw
+Np ..> Ndb
+Nq ..> Ndb
+Nw ..> Ndb
+Ndb ..> Nm
+Ndb ..> Nn
+@enduml

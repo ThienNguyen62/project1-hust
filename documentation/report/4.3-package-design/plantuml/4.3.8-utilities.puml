@@ -1,0 +1,54 @@
+@startuml
+top to bottom direction
+skinparam backgroundColor White
+skinparam shadowing false
+skinparam packageStyle folder
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor Black
+skinparam stereotypeFontSize 12
+skinparam ArrowColor Black
+skinparam ArrowThickness 1
+skinparam RectangleBorderColor Black
+skinparam RectangleBackgroundColor #F6F6F6
+skinparam PackageBorderColor Black
+skinparam PackageBackgroundColor White
+skinparam nodesep 24
+skinparam ranksep 27
+skinparam dpi 300
+package "frontend/src" as P1 {
+  rectangle "Utilities.jsx" as Na <<component>>
+  rectangle "Common.jsx" as Nb <<component>>
+  rectangle "management.js" as Nx <<module>>
+ }
+package "backend/src" as P2 {
+  rectangle "management.routes.js" as Nm <<module>>
+  rectangle "auth.controller.js" as Nh <<middleware>>
+  rectangle "audit-log.routes.js" as Nr <<module>>
+  rectangle "import.routes.js" as Nt <<module>>
+  rectangle "import.service.js" as Ns <<service>>
+  rectangle "student.service.js\nteacher.service.js" as Nv <<service>>
+  rectangle "permission.repository.js" as Nq <<repository>>
+  rectangle "audit-log.repository.js" as Np <<repository>>
+  rectangle "database.js\nmysql2/promise" as Ndb <<module>>
+ }
+package "MySQL" as P3 {
+  rectangle "NHAT_KY_THAO_TAC\nTAI_KHOAN" as Nn <<table>>
+  rectangle "HOC_SINH\nGIAO_VIEN" as Nj <<table>>
+}
+Na ..> Nb
+Na ..> Nx
+Nb ..> Nx
+Nx ..> Nm
+Nm ..> Nh
+Nm ..> Nr
+Nm ..> Nt
+Nr ..> Np
+Nt ..> Ns
+Ns ..> Nv
+Ns ..> Nq
+Np ..> Ndb
+Nq ..> Ndb
+Ndb ..> Nn
+Ndb ..> Nj
+@enduml

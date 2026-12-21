@@ -1,0 +1,58 @@
+@startuml
+top to bottom direction
+skinparam backgroundColor White
+skinparam shadowing false
+skinparam packageStyle folder
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor Black
+skinparam stereotypeFontSize 12
+skinparam ArrowColor Black
+skinparam ArrowThickness 1
+skinparam RectangleBorderColor Black
+skinparam RectangleBackgroundColor #F6F6F6
+skinparam PackageBorderColor Black
+skinparam PackageBackgroundColor White
+skinparam nodesep 24
+skinparam ranksep 27
+skinparam dpi 300
+package "frontend/src" as P1 {
+  rectangle "StudentsPage.jsx\nSchoolRecords.jsx" as Na <<component>>
+  rectangle "HomeroomPage.jsx" as Nb <<component>>
+  rectangle "EnrollmentDialog.jsx" as Nc <<component>>
+  rectangle "school-records.js" as Nx <<module>>
+ }
+package "backend/src" as P2 {
+  rectangle "student.routes.js" as Ns <<module>>
+  rectangle "enrollment.routes.js" as Ne <<module>>
+  rectangle "record.routes.js" as Nh <<module>>
+  rectangle "student.service.js" as Np <<service>>
+  rectangle "enrollment.service.js" as Nq <<service>>
+  rectangle "date.validator.js" as Nv <<module>>
+  rectangle "student.repository.js" as Nr <<repository>>
+  rectangle "enrollment.repository.js" as Nt <<repository>>
+  rectangle "database.js\nmysql2/promise" as Ndb <<module>>
+ }
+package "MySQL" as P3 {
+  rectangle "HOC_SINH\nXEP_LOP\nLOP_HOC\nNAM_HOC" as Nm <<table>>
+  rectangle "PHAN_CONG_CHU_NHIEM\nBUOI_DIEM_DANH\nCHI_TIET_DIEM_DANH\nNHAT_KY_THAO_TAC" as Nn <<table>>
+}
+Na ..> Nx
+Na ..> Nc
+Nb ..> Nx
+Nc ..> Nx
+Nx ..> Ns
+Nx ..> Ne
+Ns ..> Nh
+Ns ..> Np
+Ne ..> Nh
+Ne ..> Nq
+Np ..> Nr
+Np ..> Nv
+Nq ..> Nt
+Nq ..> Nv
+Nr ..> Ndb
+Nt ..> Ndb
+Ndb ..> Nm
+Ndb ..> Nn
+@enduml

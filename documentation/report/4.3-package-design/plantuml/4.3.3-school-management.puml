@@ -1,0 +1,62 @@
+@startuml
+top to bottom direction
+skinparam backgroundColor White
+skinparam shadowing false
+skinparam packageStyle folder
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor Black
+skinparam stereotypeFontSize 12
+skinparam ArrowColor Black
+skinparam ArrowThickness 1
+skinparam RectangleBorderColor Black
+skinparam RectangleBackgroundColor #F6F6F6
+skinparam PackageBorderColor Black
+skinparam PackageBackgroundColor White
+skinparam nodesep 24
+skinparam ranksep 27
+skinparam dpi 300
+package "frontend/src" as P1 {
+  rectangle "AcademicYearsPage.jsx" as Na <<component>>
+  rectangle "Semesters.jsx\nClassroomsPage.jsx" as Nb <<component>>
+  rectangle "academic-years.js" as Nx <<module>>
+  rectangle "management.js" as Ny <<module>>
+  rectangle "school-records.js" as Nz <<module>>
+ }
+package "backend/src" as P2 {
+  rectangle "academics.routes.js" as Nm <<module>>
+  rectangle "academic-year.routes.js\nacademic-year.controller.js" as Nr <<module>>
+  rectangle "record.routes.js" as Nh <<module>>
+  rectangle "current-year.routes.js" as Nk <<module>>
+  rectangle "academic-year.service.js" as Ns <<service>>
+  rectangle "semester.service.js\nclassroom.service.js" as Nt <<service>>
+  rectangle "current-year.service.js" as Nu <<service>>
+  rectangle "academic-year.repository.js" as Nv <<repository>>
+  rectangle "semester.repository.js\nclassroom.repository.js" as Nw <<repository>>
+  rectangle "permission.repository.js" as Np <<repository>>
+  rectangle "database.js\nmysql2/promise" as Ndb <<module>>
+ }
+package "MySQL" as P3 {
+  rectangle "NAM_HOC\nHOC_KY\nLOP_HOC\nNHAT_KY_THAO_TAC" as Nsql <<table>>
+}
+Na ..> Nx
+Na ..> Ny
+Nb ..> Nx
+Nb ..> Nz
+Nx ..> Nm
+Nz ..> Nm
+Ny ..> Nk
+Nm ..> Nr
+Nm ..> Nh
+Nr ..> Ns
+Nh ..> Nt
+Nk ..> Nu
+Ns ..> Nv
+Nt ..> Nw
+Nu ..> Np
+Nv ..> Np
+Nv ..> Ndb
+Nw ..> Ndb
+Np ..> Ndb
+Ndb ..> Nsql
+@enduml

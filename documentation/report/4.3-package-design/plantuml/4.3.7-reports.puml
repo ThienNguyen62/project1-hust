@@ -1,0 +1,60 @@
+@startuml
+top to bottom direction
+skinparam backgroundColor White
+skinparam shadowing false
+skinparam packageStyle folder
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor Black
+skinparam stereotypeFontSize 12
+skinparam ArrowColor Black
+skinparam ArrowThickness 1
+skinparam RectangleBorderColor Black
+skinparam RectangleBackgroundColor #F6F6F6
+skinparam PackageBorderColor Black
+skinparam PackageBackgroundColor White
+skinparam nodesep 24
+skinparam ranksep 27
+skinparam dpi 300
+package "frontend/src" as P1 {
+  rectangle "AdminOverview.jsx\nOverviewCharts.jsx" as Na <<component>>
+  rectangle "HeaderActions.jsx" as Nb <<component>>
+  rectangle "Reports.jsx\nCommon.jsx" as Nc <<component>>
+  rectangle "school-records.js" as Nx <<module>>
+  rectangle "management.js" as Ny <<module>>
+ }
+package "backend/src" as P2 {
+  rectangle "dashboard.routes.js" as Nr <<module>>
+  rectangle "report.routes.js" as Nt <<module>>
+  rectangle "dashboard.service.js" as Ns <<service>>
+  rectangle "notification.service.js" as Nu <<service>>
+  rectangle "report.service.js" as Nv <<service>>
+  rectangle "export.service.js" as Ne <<module>>
+  rectangle "dashboard.repository.js" as Np <<repository>>
+  rectangle "notification.repository.js" as Nq <<repository>>
+  rectangle "report.repository.js" as Nw <<repository>>
+  rectangle "database.js\nmysql2/promise" as Ndb <<module>>
+ }
+package "MySQL" as P3 {
+  rectangle "LOP_HOC\nHOC_SINH\nXEP_LOP\nNAM_HOC\nHOC_KY" as Nm <<table>>
+  rectangle "BUOI_DIEM_DANH\nCHI_TIET_DIEM_DANH\nPHAN_CONG_CHU_NHIEM" as Nn <<table>>
+}
+Nc ..> Ny
+Na ..> Nx
+Nb ..> Nx
+Nx ..> Nr
+Ny ..> Nt
+Nr ..> Ns
+Nr ..> Nu
+Nt ..> Nv
+Nt ..> Ne
+Nu ..> Ns
+Nu ..> Nq
+Ns ..> Np
+Nv ..> Nw
+Np ..> Ndb
+Nq ..> Ndb
+Nw ..> Ndb
+Ndb ..> Nm
+Ndb ..> Nn
+@enduml

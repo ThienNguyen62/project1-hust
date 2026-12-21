@@ -1,0 +1,49 @@
+@startuml
+top to bottom direction
+skinparam backgroundColor White
+skinparam shadowing false
+skinparam packageStyle folder
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor Black
+skinparam stereotypeFontSize 12
+skinparam ArrowColor Black
+skinparam ArrowThickness 1
+skinparam RectangleBorderColor Black
+skinparam RectangleBackgroundColor #F6F6F6
+skinparam PackageBorderColor Black
+skinparam PackageBackgroundColor White
+skinparam nodesep 24
+skinparam ranksep 27
+skinparam dpi 300
+package "frontend/src" as P1 {
+  rectangle "App.jsx\nDashboard.jsx\nnavigation.js" as Nui <<module>>
+  rectangle "components" as Nvw <<module>>
+  rectangle "useNavigationGuard.js" as Nhk <<hook>>
+  rectangle "api" as Napi <<module>>
+ }
+package "backend/src" as P2 {
+  rectangle "app.js" as Napp <<module>>
+  rectangle "modules/auth\nmodules/accounts" as Nau <<module>>
+  rectangle "modules/academics\nmodules/students\nmodules/teachers\nmodules/attendance" as Nmo <<module>>
+  rectangle "modules/dashboard\nmodules/notifications\nmodules/reports\nmodules/excel\nmodules/audit-logs" as Nrp <<module>>
+  rectangle "shared/http\nshared/validators\nshared/errors" as Nsh <<module>>
+  rectangle "config/database.js\nmysql2/promise" as Ndb <<module>>
+ }
+package "MySQL" as P3 {
+  rectangle "schema.sql" as Nsql <<schema>>
+}
+Nui ..> Nvw
+Nui ..> Nhk
+Nvw ..> Napi
+Napi ..> Napp
+Napp ..> Nau
+Napp ..> Nmo
+Napp ..> Nrp
+Nmo ..> Nsh
+Nmo ..> Ndb
+Nrp ..> Ndb
+Nrp ..> Nsh
+Nau ..> Ndb
+Ndb ..> Nsql
+@enduml

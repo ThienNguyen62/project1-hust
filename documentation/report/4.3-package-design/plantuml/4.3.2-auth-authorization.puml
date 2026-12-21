@@ -1,0 +1,61 @@
+@startuml
+top to bottom direction
+skinparam backgroundColor White
+skinparam shadowing false
+skinparam packageStyle folder
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor Black
+skinparam stereotypeFontSize 12
+skinparam ArrowColor Black
+skinparam ArrowThickness 1
+skinparam RectangleBorderColor Black
+skinparam RectangleBackgroundColor #F6F6F6
+skinparam PackageBorderColor Black
+skinparam PackageBackgroundColor White
+skinparam nodesep 24
+skinparam ranksep 27
+skinparam dpi 300
+package "frontend/src" as P1 {
+  rectangle "LoginPage.jsx\nProtectedDashboard.jsx" as Na <<component>>
+  rectangle "Accounts.jsx" as Nb <<component>>
+  rectangle "UserPermissionsPage.jsx" as Nc <<component>>
+  rectangle "auth.js" as Nx <<module>>
+  rectangle "management.js" as Ny <<module>>
+  rectangle "school-records.js" as Nz <<module>>
+ }
+package "backend/src" as P2 {
+  rectangle "auth.routes.js" as Nar <<module>>
+  rectangle "account.routes.js" as Nbr <<module>>
+  rectangle "permission.routes.js" as Ncr <<module>>
+  rectangle "auth.controller.js" as Nac <<middleware>>
+  rectangle "account.service.js" as Nbs <<service>>
+  rectangle "permission.service.js" as Ncs <<service>>
+  rectangle "auth.service.js\nsession.service.js" as Nas <<service>>
+  rectangle "account.repository.js" as Nr <<repository>>
+  rectangle "permission.repository.js" as Np <<repository>>
+  rectangle "database.js\nmysql2/promise" as Ndb <<module>>
+ }
+package "MySQL" as P3 {
+  rectangle "TAI_KHOAN\nPHIEN_DANG_NHAP\nVAI_TRO\nVAI_TRO_QUYEN\nGIAO_VIEN" as Nsql <<table>>
+}
+Na ..> Nx
+Nb ..> Ny
+Nc ..> Nz
+Nx ..> Nar
+Ny ..> Nbr
+Nz ..> Ncr
+Nar ..> Nac
+Nbr ..> Nbs
+Ncr ..> Ncs
+Nac ..> Nas
+Nac ..> Np
+Nbs ..> Nas
+Nbs ..> Np
+Ncs ..> Np
+Nas ..> Nr
+Nas ..> Ndb
+Nr ..> Ndb
+Np ..> Ndb
+Ndb ..> Nsql
+@enduml
