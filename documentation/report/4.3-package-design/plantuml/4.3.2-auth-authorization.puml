@@ -1,5 +1,7 @@
 @startuml
 top to bottom direction
+hide circle
+hide empty members
 skinparam backgroundColor White
 skinparam shadowing false
 skinparam packageStyle folder
@@ -7,55 +9,108 @@ skinparam defaultFontName Arial
 skinparam defaultFontSize 15
 skinparam defaultFontColor Black
 skinparam stereotypeFontSize 12
-skinparam ArrowColor Black
-skinparam ArrowThickness 1
-skinparam RectangleBorderColor Black
-skinparam RectangleBackgroundColor #F6F6F6
-skinparam PackageBorderColor Black
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #F5F5F5
+skinparam ClassBorderColor #222222
+skinparam ClassFontStyle plain
+skinparam PackageBorderColor #222222
 skinparam PackageBackgroundColor White
-skinparam nodesep 24
-skinparam ranksep 27
-skinparam dpi 300
-package "frontend/src" as P1 {
-  rectangle "LoginPage.jsx\nProtectedDashboard.jsx" as Na <<component>>
-  rectangle "Accounts.jsx" as Nb <<component>>
-  rectangle "UserPermissionsPage.jsx" as Nc <<component>>
-  rectangle "auth.js" as Nx <<module>>
-  rectangle "management.js" as Ny <<module>>
-  rectangle "school-records.js" as Nz <<module>>
- }
-package "backend/src" as P2 {
-  rectangle "auth.routes.js" as Nar <<module>>
-  rectangle "account.routes.js" as Nbr <<module>>
-  rectangle "permission.routes.js" as Ncr <<module>>
-  rectangle "auth.controller.js" as Nac <<middleware>>
-  rectangle "account.service.js" as Nbs <<service>>
-  rectangle "permission.service.js" as Ncs <<service>>
-  rectangle "auth.service.js\nsession.service.js" as Nas <<service>>
-  rectangle "account.repository.js" as Nr <<repository>>
-  rectangle "permission.repository.js" as Np <<repository>>
-  rectangle "database.js\nmysql2/promise" as Ndb <<module>>
- }
-package "MySQL" as P3 {
-  rectangle "TAI_KHOAN\nPHIEN_DANG_NHAP\nVAI_TRO\nVAI_TRO_QUYEN\nGIAO_VIEN" as Nsql <<table>>
+skinparam PackageFontStyle bold
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.1
+skinparam nodesep 22
+skinparam ranksep 18
+skinparam dpi 210
+skinparam packageTitleAlignment left
+
+package "Frontend · components" as P0 {
+  class "LoginPage" as A0 <<page>>
+  class "ProtectedDashboard" as A1 <<component>>
+  class "HeaderActions" as A2 <<component>>
+  class "PasswordPage" as A3 <<page>>
+  class "Accounts" as A4 <<page>>
+  class "UserPermissionsPage" as A5 <<page>>
+  class "RoleSettings" as A6 <<component>>
+  class "Form" as A7 <<component>>
 }
-Na ..> Nx
-Nb ..> Ny
-Nc ..> Nz
-Nx ..> Nar
-Ny ..> Nbr
-Nz ..> Ncr
-Nar ..> Nac
-Nbr ..> Nbs
-Ncr ..> Ncs
-Nac ..> Nas
-Nac ..> Np
-Nbs ..> Nas
-Nbs ..> Np
-Ncs ..> Np
-Nas ..> Nr
-Nas ..> Ndb
-Nr ..> Ndb
-Np ..> Ndb
-Ndb ..> Nsql
+
+package "api" as P1 {
+  class "auth.js" as A8 <<api>>
+  class "school-records.js" as A9 <<api>>
+  class "management.js" as A10 <<api>>
+}
+
+package "Backend · modules/auth" as P2 {
+  class "createAuthRouter" as A11 <<router>>
+  class "createAuthController" as A12 <<controller>>
+  class "requireSession" as A13 <<middleware>>
+  class "requireAdmin" as A14 <<middleware>>
+  class "AuthService" as A15 <<service>>
+  class "session.service.js" as A16 <<module>>
+}
+
+package "modules/dashboard" as P3 {
+  class "dashboardRouter" as A17 <<router>>
+}
+
+package "modules/accounts" as P4 {
+  class "accountRouter" as A18 <<router>>
+  class "permissionRouter" as A19 <<router>>
+  class "AccountService" as A20 <<service>>
+  class "PermissionService" as A21 <<service>>
+  class "AccountRepository" as A22 <<repository>>
+  class "PermissionRepository" as A23 <<repository>>
+}
+
+package "config" as P5 {
+  class "getPool" as A24 <<module>>
+  class "mysql2/promise" as A25 <<driver>>
+}
+
+package "MySQL" as P6 {
+  class "PHIEN_DANG_NHAP" as A26 <<table>>
+  class "TAI_KHOAN" as A27 <<table>>
+  class "VAI_TRO" as A28 <<table>>
+  class "VAI_TRO_QUYEN" as A29 <<table>>
+  class "GIAO_VIEN" as A30 <<table>>
+}
+A0 ..> A8
+A1 ..> A8
+A2 ..> A9
+A3 ..> A7
+A4 ..> A7
+A4 ..> A10
+A7 ..> A10
+A5 ..> A6
+A5 ..> A9
+A8 ..> A11
+A9 ..> A19
+A9 ..> A17
+A10 ..> A18
+A11 ..> A12
+A11 ..> A13
+A13 ..> A23
+A13 ..> A16
+A12 ..> A15
+A12 ..> A16
+A15 ..> A22
+A19 ..> A21
+A18 ..> A20
+A20 ..> A15
+A20 ..> A23
+A21 ..> A23
+A22 ..> A24
+A23 ..> A24
+A16 ..> A24
+A24 ..> A25
+A25 ..> A27
+A27 -- A28
+A27 -- A26
+A27 -- A30
+A28 -- A29
+P0 -[hidden]-> P1
+P1 -[hidden]-> P2
+P1 -[hidden]-> P4
+A13 ..> A22
+A18 ..> A14
 @enduml

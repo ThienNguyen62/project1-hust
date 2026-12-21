@@ -1,5 +1,7 @@
 @startuml
 top to bottom direction
+hide circle
+hide empty members
 skinparam backgroundColor White
 skinparam shadowing false
 skinparam packageStyle folder
@@ -7,56 +9,111 @@ skinparam defaultFontName Arial
 skinparam defaultFontSize 15
 skinparam defaultFontColor Black
 skinparam stereotypeFontSize 12
-skinparam ArrowColor Black
-skinparam ArrowThickness 1
-skinparam RectangleBorderColor Black
-skinparam RectangleBackgroundColor #F6F6F6
-skinparam PackageBorderColor Black
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #F5F5F5
+skinparam ClassBorderColor #222222
+skinparam ClassFontStyle plain
+skinparam PackageBorderColor #222222
 skinparam PackageBackgroundColor White
-skinparam nodesep 24
-skinparam ranksep 27
-skinparam dpi 300
-package "frontend/src" as P1 {
-  rectangle "AcademicYearsPage.jsx" as Na <<component>>
-  rectangle "Semesters.jsx\nClassroomsPage.jsx" as Nb <<component>>
-  rectangle "academic-years.js" as Nx <<module>>
-  rectangle "management.js" as Ny <<module>>
-  rectangle "school-records.js" as Nz <<module>>
- }
-package "backend/src" as P2 {
-  rectangle "academics.routes.js" as Nm <<module>>
-  rectangle "academic-year.routes.js\nacademic-year.controller.js" as Nr <<module>>
-  rectangle "record.routes.js" as Nh <<module>>
-  rectangle "current-year.routes.js" as Nk <<module>>
-  rectangle "academic-year.service.js" as Ns <<service>>
-  rectangle "semester.service.js\nclassroom.service.js" as Nt <<service>>
-  rectangle "current-year.service.js" as Nu <<service>>
-  rectangle "academic-year.repository.js" as Nv <<repository>>
-  rectangle "semester.repository.js\nclassroom.repository.js" as Nw <<repository>>
-  rectangle "permission.repository.js" as Np <<repository>>
-  rectangle "database.js\nmysql2/promise" as Ndb <<module>>
- }
-package "MySQL" as P3 {
-  rectangle "NAM_HOC\nHOC_KY\nLOP_HOC\nNHAT_KY_THAO_TAC" as Nsql <<table>>
+skinparam PackageFontStyle bold
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.1
+skinparam nodesep 22
+skinparam ranksep 18
+skinparam dpi 210
+skinparam packageTitleAlignment left
+
+package "Frontend · components" as P0 {
+  class "AcademicYearsPage" as A0 <<page>>
+  class "Semesters" as A1 <<component>>
+  class "SchoolRecords" as A2 <<component>>
+  class "ClassroomsPage" as A3 <<page>>
 }
-Na ..> Nx
-Na ..> Ny
-Nb ..> Nx
-Nb ..> Nz
-Nx ..> Nm
-Nz ..> Nm
-Ny ..> Nk
-Nm ..> Nr
-Nm ..> Nh
-Nr ..> Ns
-Nh ..> Nt
-Nk ..> Nu
-Ns ..> Nv
-Nt ..> Nw
-Nu ..> Np
-Nv ..> Np
-Nv ..> Ndb
-Nw ..> Ndb
-Np ..> Ndb
-Ndb ..> Nsql
+
+package "api" as P1 {
+  class "academic-years.js" as A4 <<api>>
+  class "management.js" as A5 <<api>>
+  class "school-records.js" as A6 <<api>>
+}
+
+package "Backend · academics" as P2 {
+  class "academicsRouter" as A7 <<router>>
+  class "academic-year.routes.js" as A8 <<router>>
+  class "createAcademicYearController" as A9 <<controller>>
+  class "currentYearRouter" as A10 <<router>>
+  class "AcademicYearService" as A11 <<service>> {
+    save()
+  }
+  class "CurrentYearService" as A12 <<service>> {
+    sync()
+  }
+  class "SemesterService" as A13 <<service>>
+  class "ClassroomService" as A14 <<service>>
+  class "AcademicYearRepository" as A15 <<repository>> {
+    save()
+  }
+  class "SemesterRepository" as A16 <<repository>>
+  class "ClassroomRepository" as A17 <<repository>> {
+    list()
+    detail()
+  }
+}
+
+package "shared/http" as P3 {
+  class "recordRouter" as A18 <<router>>
+}
+
+package "excel" as P4 {
+  class "exportClasses" as A19 <<utility>>
+}
+
+package "modules/accounts" as P5 {
+  class "PermissionRepository" as A20 <<repository>>
+}
+
+package "config" as P6 {
+  class "getPool" as A21 <<module>>
+}
+
+package "MySQL" as P7 {
+  class "NAM_HOC" as A22 <<table>>
+  class "HOC_KY" as A23 <<table>>
+  class "LOP_HOC" as A24 <<table>>
+  class "XEP_LOP" as A25 <<table>>
+  class "PHAN_CONG_CHU_NHIEM" as A26 <<table>>
+}
+A0 ..> A1
+A0 ..> A4
+A0 ..> A5
+A1 ..> A2
+A2 ..> A6
+A3 ..> A6
+A3 ..> A4
+A4 ..> A7
+A6 ..> A7
+A5 ..> A10
+A7 ..> A8
+A7 ..> A18
+A8 ..> A9
+A9 ..> A11
+A11 ..> A15
+A10 ..> A12
+A15 ..> A12
+A15 ..> A20
+A12 ..> A20
+A20 ..> A21
+A7 ..> A13
+A7 ..> A14
+A13 ..> A16
+A14 ..> A17
+A17 ..> A21
+A16 ..> A21
+A21 ..> A22
+A21 ..> A24
+A23 -- A22
+A24 -- A22
+A24 -- A25
+A24 -- A26
+A7 ..> A19
+A19 ..> A14
 @enduml

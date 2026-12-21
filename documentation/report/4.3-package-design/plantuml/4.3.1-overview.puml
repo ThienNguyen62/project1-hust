@@ -1,49 +1,200 @@
 @startuml
 top to bottom direction
+hide circle
+hide empty members
 skinparam backgroundColor White
 skinparam shadowing false
 skinparam packageStyle folder
-skinparam defaultFontName Arial
+skinparam defaultFontName Arial Narrow
 skinparam defaultFontSize 15
 skinparam defaultFontColor Black
 skinparam stereotypeFontSize 12
-skinparam ArrowColor Black
-skinparam ArrowThickness 1
-skinparam RectangleBorderColor Black
-skinparam RectangleBackgroundColor #F6F6F6
-skinparam PackageBorderColor Black
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #F5F5F5
+skinparam ClassBorderColor #222222
+skinparam ClassFontStyle plain
+skinparam PackageBorderColor #222222
 skinparam PackageBackgroundColor White
-skinparam nodesep 24
-skinparam ranksep 27
-skinparam dpi 300
-package "frontend/src" as P1 {
-  rectangle "App.jsx\nDashboard.jsx\nnavigation.js" as Nui <<module>>
-  rectangle "components" as Nvw <<module>>
-  rectangle "useNavigationGuard.js" as Nhk <<hook>>
-  rectangle "api" as Napi <<module>>
- }
-package "backend/src" as P2 {
-  rectangle "app.js" as Napp <<module>>
-  rectangle "modules/auth\nmodules/accounts" as Nau <<module>>
-  rectangle "modules/academics\nmodules/students\nmodules/teachers\nmodules/attendance" as Nmo <<module>>
-  rectangle "modules/dashboard\nmodules/notifications\nmodules/reports\nmodules/excel\nmodules/audit-logs" as Nrp <<module>>
-  rectangle "shared/http\nshared/validators\nshared/errors" as Nsh <<module>>
-  rectangle "config/database.js\nmysql2/promise" as Ndb <<module>>
- }
-package "MySQL" as P3 {
-  rectangle "schema.sql" as Nsql <<schema>>
+skinparam PackageFontStyle bold
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.1
+skinparam nodesep 12
+skinparam ranksep 15
+skinparam dpi 218
+skinparam packageTitleAlignment left
+
+package "frontend/src" as P0 {
+  class "App" as A0 <<module>>
+  class "ProtectedDashboard" as A1 <<component>>
+  class "Dashboard.jsx" as A2 <<module>>
+  class "navigation.js" as A3 <<module>>
+  class "useNavigationGuard" as A4 <<hook>>
 }
-Nui ..> Nvw
-Nui ..> Nhk
-Nvw ..> Napi
-Napi ..> Napp
-Napp ..> Nau
-Napp ..> Nmo
-Napp ..> Nrp
-Nmo ..> Nsh
-Nmo ..> Ndb
-Nrp ..> Ndb
-Nrp ..> Nsh
-Nau ..> Ndb
-Ndb ..> Nsql
+
+package "components" as P1 {
+  class "LoginPage" as A5 <<page>>
+  class "Accounts" as A6 <<page>>
+  class "AcademicYearsPage" as A7 <<page>>
+  class "StudentsPage" as A8 <<page>>
+  class "TeachersPage" as A9 <<page>>
+  class "AttendancePage" as A10 <<page>>
+  class "Reports" as A11 <<page>>
+  class "ImportPage" as A12 <<page>>
+  class "Logs" as A13 <<page>>
+}
+
+package "api" as P2 {
+  class "auth.js" as A14 <<api>>
+  class "management.js" as A15 <<api>>
+  class "school-records.js" as A16 <<api>>
+  class "academic-years.js" as A17 <<api>>
+}
+
+package "backend/src" as P3 {
+  class "app.js" as A18 <<module>>
+  class "managementRouter" as A19 <<router>>
+}
+
+package "modules/auth" as P4 {
+  class "createAuthController" as A20 <<controller>>
+  class "requireSession" as A21 <<middleware>>
+  class "AuthService" as A22 <<service>>
+}
+
+package "modules/accounts" as P5 {
+  class "PermissionService" as A23 <<service>>
+  class "PermissionRepository" as A24 <<repository>>
+}
+
+package "modules/academics" as P6 {
+  class "AcademicYearService" as A25 <<service>>
+  class "ClassroomRepository" as A26 <<repository>>
+}
+
+package "modules/students" as P7 {
+  class "StudentService" as A27 <<service>>
+  class "EnrollmentService" as A28 <<service>>
+}
+
+package "modules/teachers" as P8 {
+  class "teacherRouter" as A29 <<router>>
+  class "TeacherService" as A30 <<service>>
+  class "HomeroomService" as A31 <<service>>
+}
+
+package "modules/attendance" as P9 {
+  class "attendanceRouter" as A32 <<router>>
+  class "AttendanceService" as A33 <<service>>
+  class "AttendanceRepository" as A34 <<repository>>
+}
+
+package "modules/dashboard" as P10 {
+  class "DashboardService" as A35 <<service>>
+  class "DashboardRepository" as A36 <<repository>>
+}
+
+package "modules/notifications" as P11 {
+  class "NotificationService" as A37 <<service>>
+}
+
+package "modules/reports" as P12 {
+  class "reportRouter" as A38 <<router>>
+  class "ReportService" as A39 <<service>>
+  class "ReportRepository" as A40 <<repository>>
+}
+
+package "modules/excel" as P13 {
+  class "importWorkbook" as A41 <<module>>
+  class "exportReport" as A42 <<utility>>
+}
+
+package "modules/audit-logs" as P14 {
+  class "AuditLogRepository" as A43 <<repository>>
+}
+
+package "shared" as P15 {
+  class "recordRouter" as A44 <<router>>
+  class "isValidDate" as A45 <<validator>>
+  class "handle" as A46 <<utility>>
+}
+
+package "config" as P16 {
+  class "getPool" as A47 <<module>>
+  class "mysql2/promise" as A48 <<driver>>
+}
+
+package "MySQL" as P17 {
+  class "schema.sql" as A49 <<schema>>
+}
+A0 ..> A1
+A1 ..> A2
+A2 ..> A3
+A2 ..> A4
+A2 ..> A8
+A2 ..> A7
+A2 ..> A10
+A2 ..> A9
+A0 ..> A5
+A5 ..> A14
+A6 ..> A15
+A7 ..> A17
+A10 ..> A16
+A9 ..> A16
+A8 ..> A16
+A11 ..> A15
+A13 ..> A15
+A12 ..> A15
+A14 ..> A18
+A15 ..> A18
+A16 ..> A18
+A17 ..> A18
+A18 ..> A29
+A18 ..> A19
+A18 ..> A20
+A18 ..> A32
+A18 ..> A37
+A19 ..> A43
+A19 ..> A41
+A19 ..> A38
+A19 ..> A21
+A38 ..> A39
+A38 ..> A42
+A38 ..> A46
+A37 ..> A35
+A35 ..> A36
+A36 ..> A26
+A20 ..> A22
+A20 ..> A24
+A23 ..> A24
+A32 ..> A33
+A33 ..> A34
+A39 ..> A40
+A41 ..> A27
+A41 ..> A30
+A41 ..> A24
+A27 ..> A45
+A29 ..> A30
+A29 ..> A31
+A29 ..> A44
+A27 -[hidden]-> A28
+A28 ..> A45
+A31 ..> A45
+A26 ..> A47
+A43 ..> A47
+A24 ..> A47
+A34 ..> A47
+A40 ..> A47
+A47 ..> A48
+A48 ..> A49
+A8 -[hidden]-> A12
+A7 -[hidden]-> A11
+A9 -[hidden]-> A13
+A10 -[hidden]-> A6
+A22 -[hidden]-> A23
+A24 -[hidden]-> A29
+A31 -[hidden]-> A35
+A37 -[hidden]-> A38
+A34 -[hidden]-> A37
+A25 -[hidden]-> A33
+A25 ..> A45
 @enduml

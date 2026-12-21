@@ -1,5 +1,7 @@
 @startuml
 top to bottom direction
+hide circle
+hide empty members
 skinparam backgroundColor White
 skinparam shadowing false
 skinparam packageStyle folder
@@ -7,45 +9,124 @@ skinparam defaultFontName Arial
 skinparam defaultFontSize 15
 skinparam defaultFontColor Black
 skinparam stereotypeFontSize 12
-skinparam ArrowColor Black
-skinparam ArrowThickness 1
-skinparam RectangleBorderColor Black
-skinparam RectangleBackgroundColor #F6F6F6
-skinparam PackageBorderColor Black
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #F5F5F5
+skinparam ClassBorderColor #222222
+skinparam ClassFontStyle plain
+skinparam PackageBorderColor #222222
 skinparam PackageBackgroundColor White
-skinparam nodesep 24
-skinparam ranksep 27
-skinparam dpi 300
-package "frontend/src" as P1 {
-  rectangle "AttendancePage.jsx" as Na <<component>>
-  rectangle "AttendancePanel.jsx" as Nb <<component>>
-  rectangle "school-records.js" as Nx <<module>>
- }
-package "backend/src" as P2 {
-  rectangle "attendance.routes.js" as Nr <<module>>
-  rectangle "auth.controller.js" as Nh <<middleware>>
-  rectangle "attendance.controller.js" as Nc <<controller>>
-  rectangle "input.validator.js" as Nv <<module>>
-  rectangle "attendance.service.js" as Ns <<service>>
-  rectangle "date.validator.js\nrecord-error.js" as Nd <<module>>
-  rectangle "attendance.repository.js" as Np <<repository>>
-  rectangle "database.js\nmysql2/promise" as Ndb <<module>>
- }
-package "MySQL" as P3 {
-  rectangle "BUOI_DIEM_DANH\nCHI_TIET_DIEM_DANH\nNHAT_KY_THAO_TAC" as Nm <<table>>
-  rectangle "LOP_HOC\nHOC_SINH\nXEP_LOP\nPHAN_CONG_CHU_NHIEM" as Nn <<table>>
+skinparam PackageFontStyle bold
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.1
+skinparam nodesep 22
+skinparam ranksep 18
+skinparam dpi 210
+skinparam packageTitleAlignment left
+
+package "Frontend · src" as P0 {
+  class "Dashboard.jsx" as A0 <<module>>
+  class "useNavigationGuard" as A1 <<hook>>
 }
-Na ..> Nb
-Na ..> Nx
-Nb ..> Nx
-Nx ..> Nr
-Nr ..> Nh
-Nr ..> Nc
-Nc ..> Nv
-Nc ..> Ns
-Ns ..> Nd
-Ns ..> Np
-Np ..> Ndb
-Ndb ..> Nm
-Ndb ..> Nn
+
+package "teachers" as P1 {
+  class "AttendancePage" as A2 <<page>>
+  class "useRows" as A3 <<hook>>
+  class "assigned" as A4 <<utility>>
+  class "AttendancePanel" as A5 <<component>> {
+    allowChange()
+    submit()
+  }
+  class "History" as A6 <<component>>
+  class "fillPresent" as A7 <<utility>>
+}
+
+package "api/school-records.js" as P2 {
+  class "getAttendanceScope" as A8 <<api>>
+  class "getAttendanceHistory" as A9 <<api>>
+  class "updateAttendance" as A10 <<api>>
+  class "requestSchoolRecords" as A11 <<api>>
+}
+
+package "Backend · modules/attendance" as P3 {
+  class "attendanceRouter" as A12 <<router>>
+  class "createAttendanceController" as A13 <<controller>>
+  class "AttendanceService" as A14 <<service>> {
+    findScope()
+    save()
+    lock()
+    unlock()
+    listHistory()
+  }
+  class "AttendanceRepository" as A15 <<repository>> {
+    withScope()
+    writeResult()
+    log()
+  }
+}
+
+package "auth" as P4 {
+  class "requireSession" as A16 <<middleware>>
+  class "requirePermission" as A17 <<middleware>>
+  class "requireAdmin" as A18 <<middleware>>
+}
+
+package "shared" as P5 {
+  class "readId" as A19 <<validator>>
+  class "isValidDate" as A20 <<validator>>
+  class "recordError" as A21 <<utility>>
+}
+
+package "config" as P6 {
+  class "getPool" as A22 <<module>>
+  class "mysql2/promise" as A23 <<driver>>
+}
+
+package "MySQL" as P7 {
+  class "BUOI_DIEM_DANH" as A24 <<table>>
+  class "CHI_TIET_DIEM_DANH" as A25 <<table>>
+  class "XEP_LOP" as A26 <<table>>
+  class "HOC_SINH" as A27 <<table>>
+  class "LOP_HOC" as A28 <<table>>
+  class "PHAN_CONG_CHU_NHIEM" as A29 <<table>>
+  class "NHAT_KY_THAO_TAC" as A30 <<table>>
+  class "TAI_KHOAN" as A31 <<table>>
+}
+A0 ..> A1
+A0 ..> A2
+A1 ..> A5
+A2 ..> A3
+A2 ..> A4
+A2 ..> A5
+A5 ..> A7
+A5 ..> A6
+A5 ..> A8
+A5 ..> A10
+A6 ..> A9
+A9 ..> A11
+A8 ..> A11
+A10 ..> A11
+A3 ..> A11
+A11 ..> A12
+A12 ..> A16
+A12 ..> A17
+A12 ..> A18
+A12 ..> A13
+A13 ..> A19
+A13 ..> A14
+A14 ..> A20
+A14 ..> A21
+A14 ..> A15
+A15 ..> A22
+A22 ..> A23
+A23 ..> A24
+A23 ..> A26
+A23 ..> A30
+A23 ..> A29
+A24 -- A28
+A24 -- A25
+A26 -- A25
+A26 -- A28
+A26 -- A27
+A29 -- A28
+A30 -- A31
 @enduml

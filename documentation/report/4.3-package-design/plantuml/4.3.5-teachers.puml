@@ -1,5 +1,7 @@
 @startuml
 top to bottom direction
+hide circle
+hide empty members
 skinparam backgroundColor White
 skinparam shadowing false
 skinparam packageStyle folder
@@ -7,55 +9,104 @@ skinparam defaultFontName Arial
 skinparam defaultFontSize 15
 skinparam defaultFontColor Black
 skinparam stereotypeFontSize 12
-skinparam ArrowColor Black
-skinparam ArrowThickness 1
-skinparam RectangleBorderColor Black
-skinparam RectangleBackgroundColor #F6F6F6
-skinparam PackageBorderColor Black
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #F5F5F5
+skinparam ClassBorderColor #222222
+skinparam ClassFontStyle plain
+skinparam PackageBorderColor #222222
 skinparam PackageBackgroundColor White
-skinparam nodesep 24
-skinparam ranksep 27
-skinparam dpi 300
-package "frontend/src" as P1 {
-  rectangle "TeachersPage.jsx\nSchoolRecords.jsx" as Na <<component>>
-  rectangle "HomeroomPage.jsx\nHomeroomDialog.jsx" as Nb <<component>>
-  rectangle "ClassSelection.jsx" as Nc <<component>>
-  rectangle "school-records.js" as Nx <<module>>
-  rectangle "management.js" as Ny <<module>>
- }
-package "backend/src" as P2 {
-  rectangle "teacher.routes.js" as Nr <<module>>
-  rectangle "record.routes.js" as Nh <<module>>
-  rectangle "homeroom.routes.js" as Ns <<module>>
-  rectangle "teacher.service.js" as Nt <<service>>
-  rectangle "homeroom.service.js" as Nu <<service>>
-  rectangle "management.routes.js\nexport.service.js" as Nk <<module>>
-  rectangle "teacher.repository.js" as Np <<repository>>
-  rectangle "homeroom.repository.js" as Nq <<repository>>
-  rectangle "classroom.repository.js" as Nw <<repository>>
-  rectangle "database.js\nmysql2/promise" as Ndb <<module>>
- }
-package "MySQL" as P3 {
-  rectangle "GIAO_VIEN\nTAI_KHOAN" as Nm <<table>>
-  rectangle "PHAN_CONG_CHU_NHIEM\nNAM_HOC\nLOP_HOC\nNHAT_KY_THAO_TAC" as Nn <<table>>
+skinparam PackageFontStyle bold
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.1
+skinparam nodesep 22
+skinparam ranksep 18
+skinparam dpi 210
+skinparam packageTitleAlignment left
+
+package "Frontend · components" as P0 {
+  class "TeachersPage" as A0 <<page>>
+  class "SchoolRecords" as A1 <<component>>
+  class "HomeroomPage" as A2 <<page>>
+  class "ClassSelection" as A3 <<component>>
+  class "HomeroomDialog" as A4 <<component>>
+  class "History" as A5 <<component>>
 }
-Na ..> Nx
-Nb ..> Nx
-Nb ..> Nc
-Nc ..> Nx
-Nc ..> Ny
-Nx ..> Nr
-Ny ..> Nk
-Nr ..> Nh
-Nr ..> Ns
-Nh ..> Nt
-Ns ..> Nu
-Nt ..> Np
-Nu ..> Nq
-Nk ..> Nw
-Np ..> Ndb
-Nq ..> Ndb
-Nw ..> Ndb
-Ndb ..> Nm
-Ndb ..> Nn
+
+package "api" as P1 {
+  class "school-records.js" as A6 <<api>>
+  class "management.js" as A7 <<api>>
+}
+
+package "Backend · modules/teachers" as P2 {
+  class "teacherRouter" as A8 <<router>>
+  class "homeroomRouter" as A9 <<router>>
+  class "TeacherService" as A10 <<service>>
+  class "HomeroomService" as A11 <<service>> {
+    list()
+    save()
+  }
+  class "TeacherRepository" as A12 <<repository>>
+  class "HomeroomRepository" as A13 <<repository>> {
+    listPeriods()
+    withClassroom()
+    save()
+  }
+}
+
+package "shared/http" as P3 {
+  class "recordRouter" as A14 <<router>>
+}
+
+package "modules" as P4 {
+  class "managementRouter" as A15 <<router>>
+}
+
+package "excel" as P5 {
+  class "exportHomeroom" as A16 <<utility>>
+}
+
+package "academics" as P6 {
+  class "ClassroomRepository" as A17 <<repository>> {
+    list()
+  }
+}
+
+package "config" as P7 {
+  class "getPool" as A18 <<module>>
+}
+
+package "MySQL" as P8 {
+  class "GIAO_VIEN" as A19 <<table>>
+  class "TAI_KHOAN" as A20 <<table>>
+  class "PHAN_CONG_CHU_NHIEM" as A21 <<table>>
+  class "LOP_HOC" as A22 <<table>>
+  class "NAM_HOC" as A23 <<table>>
+}
+A0 ..> A1
+A1 ..> A6
+A2 ..> A3
+A2 ..> A5
+A2 ..> A4
+A4 ..> A6
+A3 ..> A7
+A3 ..> A6
+A6 ..> A8
+A7 ..> A15
+A8 ..> A14
+A8 ..> A9
+A8 ..> A10
+A9 ..> A11
+A10 ..> A12
+A11 ..> A13
+A15 ..> A16
+A16 ..> A17
+A17 ..> A18
+A12 ..> A18
+A13 ..> A18
+A18 ..> A19
+A18 ..> A21
+A19 -- A20
+A19 -- A21
+A21 -- A22
+A23 -- A22
 @enduml

@@ -1,5 +1,7 @@
 @startuml
 top to bottom direction
+hide circle
+hide empty members
 skinparam backgroundColor White
 skinparam shadowing false
 skinparam packageStyle folder
@@ -7,54 +9,123 @@ skinparam defaultFontName Arial
 skinparam defaultFontSize 15
 skinparam defaultFontColor Black
 skinparam stereotypeFontSize 12
-skinparam ArrowColor Black
-skinparam ArrowThickness 1
-skinparam RectangleBorderColor Black
-skinparam RectangleBackgroundColor #F6F6F6
-skinparam PackageBorderColor Black
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #F5F5F5
+skinparam ClassBorderColor #222222
+skinparam ClassFontStyle plain
+skinparam PackageBorderColor #222222
 skinparam PackageBackgroundColor White
-skinparam nodesep 24
-skinparam ranksep 27
-skinparam dpi 300
-package "frontend/src" as P1 {
-  rectangle "AdminOverview.jsx\nOverviewCharts.jsx" as Na <<component>>
-  rectangle "HeaderActions.jsx" as Nb <<component>>
-  rectangle "Reports.jsx\nCommon.jsx" as Nc <<component>>
-  rectangle "school-records.js" as Nx <<module>>
-  rectangle "management.js" as Ny <<module>>
- }
-package "backend/src" as P2 {
-  rectangle "dashboard.routes.js" as Nr <<module>>
-  rectangle "report.routes.js" as Nt <<module>>
-  rectangle "dashboard.service.js" as Ns <<service>>
-  rectangle "notification.service.js" as Nu <<service>>
-  rectangle "report.service.js" as Nv <<service>>
-  rectangle "export.service.js" as Ne <<module>>
-  rectangle "dashboard.repository.js" as Np <<repository>>
-  rectangle "notification.repository.js" as Nq <<repository>>
-  rectangle "report.repository.js" as Nw <<repository>>
-  rectangle "database.js\nmysql2/promise" as Ndb <<module>>
- }
-package "MySQL" as P3 {
-  rectangle "LOP_HOC\nHOC_SINH\nXEP_LOP\nNAM_HOC\nHOC_KY" as Nm <<table>>
-  rectangle "BUOI_DIEM_DANH\nCHI_TIET_DIEM_DANH\nPHAN_CONG_CHU_NHIEM" as Nn <<table>>
+skinparam PackageFontStyle bold
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.1
+skinparam nodesep 22
+skinparam ranksep 18
+skinparam dpi 210
+skinparam packageTitleAlignment left
+
+package "Frontend · components" as P0 {
+  class "AdminOverview" as A0 <<component>>
+  class "OverviewCharts" as A1 <<component>>
+  class "HeaderActions" as A2 <<component>>
+  class "Reports" as A3 <<page>>
+  class "Filters" as A4 <<component>>
+  class "Results" as A5 <<component>>
+  class "Load" as A6 <<component>>
+  class "Download" as A7 <<component>>
 }
-Nc ..> Ny
-Na ..> Nx
-Nb ..> Nx
-Nx ..> Nr
-Ny ..> Nt
-Nr ..> Ns
-Nr ..> Nu
-Nt ..> Nv
-Nt ..> Ne
-Nu ..> Ns
-Nu ..> Nq
-Ns ..> Np
-Nv ..> Nw
-Np ..> Ndb
-Nq ..> Ndb
-Nw ..> Ndb
-Ndb ..> Nm
-Ndb ..> Nn
+
+package "api" as P1 {
+  class "school-records.js" as A8 <<api>>
+  class "management.js" as A9 <<api>>
+}
+
+package "Backend · dashboard" as P2 {
+  class "dashboardRouter" as A10 <<router>>
+  class "DashboardService" as A11 <<service>> {
+    overview()
+  }
+  class "DashboardRepository" as A12 <<repository>> {
+    findOverview()
+  }
+}
+
+package "notifications" as P3 {
+  class "NotificationService" as A13 <<service>> {
+    header()
+  }
+  class "NotificationRepository" as A14 <<repository>> {
+    profile()
+    reminders()
+  }
+}
+
+package "reports" as P4 {
+  class "reportRouter" as A15 <<router>>
+  class "ReportService" as A16 <<service>> {
+    options()
+    report()
+  }
+  class "ReportRepository" as A17 <<repository>> {
+    options()
+    records()
+  }
+}
+
+package "excel" as P5 {
+  class "exportReport" as A18 <<utility>>
+}
+
+package "academics" as P6 {
+  class "ClassroomRepository" as A19 <<repository>> {
+    list()
+  }
+}
+
+package "config" as P7 {
+  class "getPool" as A20 <<module>>
+}
+
+package "MySQL" as P8 {
+  class "NAM_HOC" as A21 <<table>>
+  class "HOC_KY" as A22 <<table>>
+  class "LOP_HOC" as A23 <<table>>
+  class "XEP_LOP" as A24 <<table>>
+  class "BUOI_DIEM_DANH" as A25 <<table>>
+  class "CHI_TIET_DIEM_DANH" as A26 <<table>>
+  class "PHAN_CONG_CHU_NHIEM" as A27 <<table>>
+}
+A0 ..> A1
+A0 ..> A8
+A2 ..> A8
+A3 ..> A4
+A3 ..> A6
+A4 ..> A5
+A4 ..> A6
+A5 ..> A7
+A7 ..> A9
+A6 ..> A9
+A8 ..> A10
+A9 ..> A15
+A10 ..> A13
+A10 ..> A11
+A13 ..> A11
+A13 ..> A14
+A11 ..> A12
+A12 ..> A19
+A12 ..> A20
+A15 ..> A16
+A15 ..> A18
+A16 ..> A17
+A19 ..> A20
+A17 ..> A20
+A14 ..> A20
+A20 ..> A23
+A20 ..> A26
+A23 -- A21
+A23 -- A27
+A23 -- A24
+A23 -- A25
+A22 -- A21
+A26 -- A25
+A26 -- A24
 @enduml

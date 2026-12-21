@@ -2,118 +2,122 @@
 
 ### 4.3.1 Tổng quan kiến trúc hệ thống
 
-Hệ thống gồm giao diện React chạy với Vite, máy chủ Express trên Node.js và cơ sở dữ liệu MySQL. Sơ đồ tổng hợp các phụ thuộc chính của 11 Use Case, từ nơi người dùng thao tác đến nơi lưu dữ liệu.
+Website sử dụng React và Vite cho giao diện, Express trên Node.js cho máy chủ và MySQL cho dữ liệu. Hình 4.3.1 thể hiện các phụ thuộc chính của 11 Use Case. Các hình tiếp theo tách riêng từng nhóm nghiệp vụ để làm rõ quan hệ giữa các thành phần.
 
 ![Kiến trúc các gói của website quản lý trường THPT](documentation/report/4.3-package-design/svg/4.3.1-overview.svg)
 
 *Hình 4.3.1. Kiến trúc các gói của website quản lý trường THPT*
 
-**Gói giao diện.** `App.jsx` và `Dashboard.jsx` chọn màn hình theo trạng thái đăng nhập và mục điều hướng. `navigation.js` khai báo các nhóm chức năng. Các thành phần trong `components` sử dụng các hàm gọi HTTP của `api`. Hook `useNavigationGuard.js` hỗ trợ kiểm soát việc rời màn hình khi còn thay đổi chưa lưu.
+**Giao diện và điều hướng.** `App` chọn trang đăng nhập hoặc vùng làm việc có kiểm tra phiên. Sau khi `ProtectedDashboard` xác nhận phiên, `Dashboard.jsx` chọn màn hình theo đường dẫn và quyền hiện tại. Các trang dùng chung nhóm hàm gọi HTTP cho xác thực, quản lý năm học, hồ sơ trường học và tác vụ quản trị. Hook `useNavigationGuard` kết nối điều hướng với trạng thái chưa lưu của màn hình điểm danh.
 
-**Gói máy chủ.** `app.js` khởi tạo dịch vụ, cung cấp các đối tượng truy cập dữ liệu và đăng ký router dưới `/api`. Các module `auth` và `accounts` cung cấp thông tin phiên, vai trò và quyền cho các nhóm nghiệp vụ. Các gói `shared/http`, `shared/validators` và `shared/errors` chuẩn hóa xử lý yêu cầu, kiểm tra đầu vào và biểu diễn lỗi.
+**Tổ chức máy chủ.** `app.js` khởi tạo các đối tượng dùng chung, truyền chúng vào dịch vụ và đăng ký router. Các module hồ sơ, lớp học và điểm danh tập trung quy tắc theo nghiệp vụ. Các module tổng quan, báo cáo và nhập liệu sử dụng lại dữ liệu hoặc dịch vụ của các nhóm này. Chẳng hạn, phần tổng quan đọc danh sách lớp qua `ClassroomRepository`, còn nhập hồ sơ dùng lại bộ kiểm tra của dịch vụ học sinh và giáo viên.
 
-**Gói dữ liệu.** `config/database.js` cung cấp `getPool()` qua `mysql2/promise`. Các thành phần truy cập dữ liệu sử dụng kết nối từ pool để thực thi SQL trên các bảng định nghĩa trong `database/schema.sql`. Mã nguồn hiện tại không sử dụng Prisma.
+**Truy cập dữ liệu.** Các module dùng `getPool()` để lấy nhóm kết nối MySQL do `mysql2/promise` quản lý. Một số dịch vụ nhận kết nối từ hàm điều phối giao dịch và thực thi SQL ngay trên kết nối đó. Lược đồ trong `schema.sql` quy định các bảng và khóa ngoại. Phiên bản hiện tại không sử dụng Prisma.
 
-Trong các hình, mũi tên nét đứt hướng từ thành phần sử dụng đến thành phần được sử dụng. Qua ranh giới giao diện và máy chủ, quan hệ này biểu thị lời gọi HTTP. Các tên trong cùng một ô được nhóm theo trách nhiệm. Các bảng dưới MySQL là dữ liệu chính của từng nghiệp vụ.
+Trong các hình, mũi tên nét đứt hướng từ thành phần sử dụng đến thành phần được sử dụng. Các phụ thuộc qua biên giao diện và máy chủ biểu thị yêu cầu HTTP. Đường liền giữa hai bảng thể hiện khóa ngoại. Mỗi hình chỉ trình bày các bảng và phụ thuộc chính của phạm vi đang xét.
 
 ### 4.3.2 Xác thực, tài khoản và phân quyền
 
-UC01 và UC02 dùng chung thông tin tài khoản nhưng có ba nhóm yêu cầu riêng cho phiên đăng nhập, quản trị tài khoản và cấu hình quyền.
+UC01 và UC02 tách việc xác định người đang đăng nhập khỏi việc cấp quyền cho tài khoản. Hai nghiệp vụ cùng sử dụng thông tin tài khoản và phiên để kiểm tra yêu cầu tại máy chủ.
 
 ![Các gói xác thực và quản lý quyền truy cập](documentation/report/4.3-package-design/svg/4.3.2-auth-authorization.svg)
 
 *Hình 4.3.2. Các gói xác thực và quản lý quyền truy cập*
 
-**Giao diện.** `LoginPage.jsx` và `ProtectedDashboard.jsx` dùng `auth.js` để đăng nhập, kiểm tra phiên và đăng xuất. `Accounts.jsx` chứa `PasswordPage` và `Accounts`, sử dụng `management.js`. `UserPermissionsPage.jsx` gửi yêu cầu qua `school-records.js` đến `/api/permissions`.
+**Giao diện tài khoản.** `LoginPage` và `ProtectedDashboard` dùng chung API xác thực. `HeaderActions` lấy thông tin hồ sơ qua API phần đầu trang. `PasswordPage` và `Accounts` sử dụng cùng thành phần `Form` với hai ngữ cảnh khác nhau. `UserPermissionsPage` dùng `RoleSettings` để hiển thị quyền theo vai trò.
 
-**Xác thực.** `auth.routes.js` chuyển yêu cầu đến các hàm do `createAuthController` cung cấp. `AuthService` đối chiếu thông tin tài khoản qua `AccountRepository`. Các hàm trong `session.service.js` truy cập trực tiếp pool để tạo, đọc hoặc thu hồi phiên. Khi kiểm tra phiên, middleware lấy quyền GVCN từ `PermissionRepository`.
+**Xác thực và phiên.** `createAuthController` cung cấp các hàm đăng nhập, đăng xuất và middleware. `AuthService` nhận `AccountRepository` để đối chiếu tài khoản. Module quản lý phiên truy cập pool trực tiếp. Khi xử lý yêu cầu tiếp theo, `requireSession` đọc lại tài khoản và quyền đang có hiệu lực. Nhờ đó thay đổi quyền có thể được áp dụng cho cả phiên đang mở.
 
-**Tài khoản và quyền.** `account.routes.js` được gắn dưới `/api/management`, còn `permission.routes.js` được gắn dưới `/api`. `AccountService` dùng lại các hàm xác thực và quản lý phiên. `PermissionService` quản lý quyền theo vai trò và việc gán vai trò. Hai dịch vụ sử dụng `PermissionRepository` để kiểm tra quyền quản trị và ghi nhận thay đổi.
+**Phân quyền.** `accountRouter` đặt thao tác đổi mật khẩu cá nhân trước phạm vi yêu cầu Admin đối với quản trị tài khoản. `permissionRouter` bảo vệ riêng các thao tác phân quyền. `PermissionService` dùng `PermissionRepository` để kiểm tra và cập nhật quyền trong giao dịch. Trong MySQL, phiên liên kết với tài khoản, tài khoản tham chiếu vai trò và từng quyền cấu hình được lưu theo vai trò.
 
 ### 4.3.3 Quản lý năm học, học kỳ và lớp học
 
-UC03 tập trung các chức năng tổ chức năm học trong module `academics`. Ba nhánh xử lý chính gồm quản lý năm, quản lý các danh mục thuộc năm và chỉ định năm hiện hành.
+UC03 tổ chức năm học thành phạm vi dùng chung của học kỳ và lớp. Việc chỉ định năm hiện hành sử dụng một đường dẫn quản trị riêng nhưng vẫn áp dụng các quy tắc thời gian của module học vụ.
 
-![Các gói tổ chức năm học, học kỳ và lớp học](documentation/report/4.3-package-design/svg/4.3.3-school-management.svg)
+![Các gói quản lý năm học, học kỳ và lớp học](documentation/report/4.3-package-design/svg/4.3.3-school-management.svg)
 
-*Hình 4.3.3. Các gói tổ chức năm học, học kỳ và lớp học*
+*Hình 4.3.3. Các gói quản lý năm học, học kỳ và lớp học*
 
-**Giao diện.** `AcademicYearsPage.jsx` dùng `academic-years.js` để quản lý năm và `management.js` khi chỉ định năm hiện hành. `Semesters.jsx` dùng biểu mẫu chung `SchoolRecords.jsx`. `ClassroomsPage.jsx` lấy danh sách năm và lọc lớp theo năm đã chọn.
+**Giao diện và định tuyến.** Trang năm học sử dụng `Semesters` để quản lý học kỳ của năm đang chọn. `ClassroomsPage` dùng danh sách năm làm đầu vào cho bộ lọc lớp. Router học vụ chuyển thao tác năm học qua `createAcademicYearController`, đồng thời dùng `recordRouter` cho các thao tác danh mục của học kỳ và lớp.
 
-**Xử lý nghiệp vụ.** `academics.routes.js` gắn router năm học với `academic-year.controller.js` và `AcademicYearService`. Với học kỳ và lớp, hàm `recordRouter` trong `record.routes.js` tiếp nhận các thao tác dùng chung và chuyển cho `SemesterService` hoặc `ClassroomService`. Thao tác chỉ định năm đi qua `current-year.routes.js` và `CurrentYearService`.
+**Tạo năm và dữ liệu đi kèm.** `AcademicYearService` kiểm tra khoảng ngày và tính hai khoảng học kỳ khi có yêu cầu. `AcademicYearRepository.save` ghi năm, học kỳ và sao chép danh mục lớp bằng SQL trong cùng giao dịch. Vì vậy, thao tác tạo học kỳ tự động không cần gọi lại API quản lý từng học kỳ. `CurrentYearService` đồng bộ năm hiện hành trong quá trình cập nhật và tiếp nhận yêu cầu chỉ định năm từ `currentYearRouter`.
 
-**Dữ liệu.** Các Repository của năm, học kỳ và lớp thao tác trên cùng khóa năm học. `AcademicYearRepository` phối hợp tạo năm, học kỳ và lớp sao chép trong cùng giao dịch. `CurrentYearService` sử dụng `PermissionRepository` để thực hiện cập nhật có kiểm soát và ghi nhật ký.
+**Tra cứu lớp.** `ClassroomRepository.list` tổng hợp sĩ số và giáo viên chủ nhiệm theo ngày xem từ các giai đoạn xếp lớp và phân công. `exportClasses` nhận dịch vụ lớp để lấy dữ liệu theo cùng phạm vi. Quan hệ giữa năm, lớp và học kỳ được ràng buộc bằng khóa ngoại đến `NAM_HOC`.
 
 ### 4.3.4 Quản lý học sinh và xếp lớp
 
-UC04 và UC05 cùng sử dụng hồ sơ học sinh. Module `students` tách dữ liệu cá nhân khỏi các giai đoạn học tại từng lớp để tra cứu danh sách theo ngày.
+UC04 và UC05 phân biệt thông tin cá nhân với lịch sử học sinh thuộc từng lớp. Dữ liệu điểm danh tham chiếu lần xếp lớp cụ thể, nên một thay đổi về thời gian theo học có thể ảnh hưởng đến kết quả đã ghi.
 
 ![Các gói hồ sơ học sinh và lịch sử xếp lớp](documentation/report/4.3-package-design/svg/4.3.4-students.svg)
 
 *Hình 4.3.4. Các gói hồ sơ học sinh và lịch sử xếp lớp*
 
-**Giao diện.** `StudentsPage.jsx` dùng `SchoolRecords.jsx` cho danh sách và biểu mẫu, đồng thời mở `EnrollmentDialog.jsx` cho xếp lớp và chuyển lớp. GVCN xem danh sách từ `HomeroomPage.jsx` qua `listHomeroomStudents`. Các yêu cầu này cùng sử dụng `school-records.js`.
+**Hai phạm vi tra cứu.** Admin quản lý hồ sơ qua `StudentsPage` và biểu mẫu dùng chung `SchoolRecords`. GVCN truy cập từ `HomeroomPage` qua `listHomeroomStudents`. Máy chủ kiểm tra quyền xem học sinh trước khi `StudentService.listForHomeroom` chuyển thông tin tài khoản, lớp và ngày cho `StudentRepository` để giới hạn kết quả.
 
-**Định tuyến và dịch vụ.** `student.routes.js` phân biệt truy cập hồ sơ của Admin với `/api/homeroom/students` của GVCN. `enrollment.routes.js` sử dụng `recordRouter` cho các thao tác trên lịch sử xếp lớp và khai báo riêng đường dẫn `/transfer`. `StudentService` và `EnrollmentService` dùng chung kiểm tra ngày trong `date.validator.js`.
+**Xếp lớp và chuyển lớp.** `EnrollmentDialog` dùng chung API cho lịch sử và yêu cầu cập nhật. `enrollmentRouter` khai báo riêng thao tác chuyển lớp. `EnrollmentService` thực hiện các kiểm tra trong phạm vi giao dịch do `EnrollmentRepository.withEnrollmentContext` cung cấp. Các truy vấn kiểm tra chồng thời gian và ảnh hưởng đến buổi đã chốt được thực hiện trước khi thay đổi giai đoạn học.
 
-**Dữ liệu.** `StudentRepository` truy vấn hồ sơ và danh sách theo phạm vi. `EnrollmentService` sử dụng `EnrollmentRepository.withEnrollmentContext` để kiểm tra lớp, thời gian và dữ liệu điểm danh trong cùng giao dịch. Khi chuyển lớp, bản ghi cũ được kết thúc trước khi tạo giai đoạn tiếp theo.
+**Liên kết dữ liệu.** `XEP_LOP` tham chiếu học sinh và lớp. Khóa ngoại ghép từ `CHI_TIET_DIEM_DANH` đến `XEP_LOP` ràng buộc lần xếp, học sinh và lớp. Một khóa ghép khác đối chiếu buổi với lớp, tránh gắn kết quả vào buổi của lớp khác.
 
 ### 4.3.5 Quản lý giáo viên và phân công chủ nhiệm
 
-UC06 và UC07 được triển khai trong module `teachers`. Hồ sơ giáo viên và phân công theo lớp có các dịch vụ riêng, trong khi danh sách phân công xuất Excel dùng lại truy vấn lớp học.
+UC06 quản lý hồ sơ giáo viên, còn UC07 quản lý từng khoảng thời gian giáo viên phụ trách lớp. Hai nhóm cùng thuộc module giáo viên và sử dụng các đối tượng truy cập dữ liệu riêng.
 
-![Các gói quản lý giáo viên và phân công chủ nhiệm](documentation/report/4.3-package-design/svg/4.3.5-teachers.svg)
+![Các gói giáo viên và phân công chủ nhiệm](documentation/report/4.3-package-design/svg/4.3.5-teachers.svg)
 
-*Hình 4.3.5. Các gói quản lý giáo viên và phân công chủ nhiệm*
+*Hình 4.3.5. Các gói giáo viên và phân công chủ nhiệm*
 
-**Giao diện.** `TeachersPage.jsx` sử dụng `SchoolRecords.jsx` để quản lý hồ sơ. `HomeroomPage.jsx` kết hợp `ClassSelection.jsx` để chọn lớp và `HomeroomDialog.jsx` để nhập thời gian phân công. `school-records.js` phục vụ truy vấn và cập nhật, còn `management.js` tải tệp phân công.
+**Giao diện.** Trang hồ sơ dùng `SchoolRecords` cho các thao tác danh mục. Trong màn hình chủ nhiệm, `ClassSelection` xác định phạm vi lớp, `History` trình bày các giai đoạn và `HomeroomDialog` tiếp nhận thông tin phân công hoặc thay người. Các thành phần này dùng chung API hồ sơ trường học.
 
-**Dịch vụ và dữ liệu.** `teacher.routes.js` đăng ký `recordRouter` với `TeacherService` và gắn `homeroomRouter` với `HomeroomService`. `TeacherRepository` truy cập hồ sơ và tài khoản liên kết. `HomeroomService` dùng `HomeroomRepository.withClassroom` để kiểm tra lịch của lớp, kết thúc phân công cũ và ghi phân công thay thế trong cùng giao dịch.
+**Xử lý phân công.** `teacherRouter` đăng ký router dùng chung cho hồ sơ và gắn `homeroomRouter` cho phân công. `TeacherRepository` tra cứu liên kết với tài khoản. `HomeroomService` dùng `withClassroom` và `listPeriods` của `HomeroomRepository` để kiểm tra lịch hiệu lực trong phạm vi lớp. Khi thay người, ngày kết thúc cũ được chuyển sang giai đoạn mới và hai thay đổi được ghi trong cùng giao dịch.
 
-**Xuất dữ liệu.** `management.routes.js` chuyển yêu cầu `/api/management/homeroom/excel` cho `exportHomeroom` trong `export.service.js`. Hàm này nhận `ClassroomRepository` do `app.js` cung cấp và lấy danh sách theo điều kiện lọc.
+**Xuất danh sách.** Yêu cầu xuất đi qua `managementRouter`. Hàm `exportHomeroom` nhận `ClassroomRepository` và gọi `list` với năm học, ngày xem trước khi lọc và tạo tệp. Nhánh này sử dụng dữ liệu tổng hợp của lớp thay vì tự xác định lại giáo viên phụ trách.
 
 ### 4.3.6 Quản lý điểm danh
 
-UC08 tập trung vào hai đối tượng dữ liệu gồm buổi điểm danh và kết quả từng học sinh. Các thao tác tra cứu, lưu, chốt và mở khóa dùng chung module `attendance`.
+UC08 kết hợp dữ liệu tạm trên giao diện với dữ liệu đã lưu theo lớp, ngày và buổi. Hai phạm vi cần kiểm soát riêng là thay đổi chưa lưu trong trình duyệt và xung đột khi nhiều phiên cùng cập nhật kết quả.
 
-![Các gói ghi nhận và quản lý buổi điểm danh](documentation/report/4.3-package-design/svg/4.3.6-attendance.svg)
+![Các gói quản lý điểm danh học sinh](documentation/report/4.3-package-design/svg/4.3.6-attendance.svg)
 
-*Hình 4.3.6. Các gói ghi nhận và quản lý buổi điểm danh*
+*Hình 4.3.6. Các gói quản lý điểm danh học sinh*
 
-**Giao diện.** `AttendancePage.jsx` quản lý phạm vi lớp, ngày và buổi. `AttendancePanel.jsx` giữ thay đổi chưa lưu và gọi `getAttendanceScope`, `getAttendanceHistory` hoặc `updateAttendance` trong `school-records.js`.
+**Chọn lớp và giữ bản nháp.** `AttendancePage` dùng hook cục bộ `useRows` để lấy năm, lớp hoặc danh sách phân công. Hàm `assigned` kiểm tra thời gian phụ trách. `AttendancePanel` giữ các dòng đang sửa và cung cấp `allowChange` qua tham chiếu do `Dashboard.jsx` quản lý. `useNavigationGuard` kiểm tra tham chiếu này khi chuyển trang. Hàm `fillPresent` chỉ điền các dòng trống trên giao diện, chưa tạo yêu cầu lưu.
 
-**Bảo vệ và điều phối yêu cầu.** `attendance.routes.js` dùng middleware từ `auth.controller.js` để kiểm tra phiên và quyền theo từng đường dẫn. `createAttendanceController` tạo hàm xử lý, chuẩn hóa mã định danh qua `input.validator.js` và gọi phương thức tương ứng của `AttendanceService`.
+**Truy vấn và phân quyền.** `getAttendanceScope` tải danh sách theo buổi. Thành phần `History` dùng `getAttendanceHistory` để lấy các thay đổi đã ghi. `updateAttendance` gửi yêu cầu lưu, chốt hoặc mở khóa. `attendanceRouter` kiểm tra phiên, áp dụng quyền tương ứng và giới hạn thao tác mở khóa cho Admin. Hàm do `createAttendanceController` tạo ra chuẩn hóa mã lớp và gọi phương thức của `AttendanceService`.
 
-**Dữ liệu.** `AttendanceService` kiểm tra ngày, quyền theo phân công, học sinh thuộc lớp và trạng thái buổi. `AttendanceRepository` cung cấp dữ liệu hiện tại để phát hiện xung đột, sau đó ghi kết quả và lịch sử trong giao dịch. Phương thức `unlock` cập nhật trạng thái buổi và ghi nhật ký, giữ nguyên chi tiết từng học sinh.
+**Giao dịch và nhật ký.** Khi ghi, dịch vụ đối chiếu lần xếp lớp, kết quả trước đó và trạng thái buổi trong phạm vi `AttendanceRepository.withScope`. Repository mở giao dịch, khóa dữ liệu liên quan, ghi thay đổi và gọi `log` trên cùng kết nối. Nếu phát hiện xung đột, giao dịch được hoàn tác. Chốt hoặc mở khóa tác động đến trạng thái của `BUOI_DIEM_DANH`, trong khi kết quả từng học sinh nằm ở `CHI_TIET_DIEM_DANH`.
+
+**Liên kết với dữ liệu trường học.** Danh sách học sinh được xác định từ `XEP_LOP` theo ngày học. `PHAN_CONG_CHU_NHIEM` giới hạn phạm vi lớp của GVCN. Lịch sử thao tác được tra cứu từ nhật ký theo đối tượng và mã buổi, kèm thông tin tài khoản thực hiện.
 
 ### 4.3.7 Theo dõi tổng quan, thống kê và báo cáo
 
-UC09 sử dụng ba module `dashboard`, `notifications` và `reports`. Mỗi module tổng hợp dữ liệu theo phạm vi riêng của màn hình và quyền người dùng.
+UC09 kết hợp ba nguồn dữ liệu phục vụ trang tổng quan, thông báo và báo cáo. Các thành phần cùng sử dụng dữ liệu trường học nhưng tổng hợp theo ngày xem, thời gian phân công hoặc khoảng báo cáo.
 
 ![Các gói tổng quan, thông báo và báo cáo chuyên cần](documentation/report/4.3-package-design/svg/4.3.7-reports.svg)
 
 *Hình 4.3.7. Các gói tổng quan, thông báo và báo cáo chuyên cần*
 
-**Tổng quan và thông báo.** `AdminOverview.jsx` tải số liệu từ `/api/dashboard/overview` để trình bày qua `OverviewCharts.jsx`. `HeaderActions.jsx` lấy hồ sơ và thông báo qua `/api/dashboard/header`. Cả hai đường dẫn được khai báo trong `dashboard.routes.js`.
+**Tổng quan và thông báo.** `AdminOverview` chuyển chỉ số tổng hợp cho `OverviewCharts`. `HeaderActions` lấy hồ sơ và thông báo qua đường dẫn riêng. Hai yêu cầu do `dashboardRouter` tiếp nhận. `NotificationService.header` đọc hồ sơ và buổi cần xử lý từ `NotificationRepository`, sau đó sử dụng thêm `DashboardService.overview` cho phần công việc quản trị.
 
-**Phối hợp dữ liệu.** `DashboardService` sử dụng `DashboardRepository` để tổng hợp chỉ số của trường. `NotificationService` lấy hồ sơ và các buổi cần xử lý từ `NotificationRepository`. Với Admin, dịch vụ này gọi thêm `DashboardService.overview` để lấy các công việc liên quan đến lớp và học sinh.
+**Phụ thuộc giữa các gói.** `DashboardRepository` nhận `ClassroomRepository` khi ứng dụng khởi tạo. Phương thức `findOverview` truyền năm, ngày và kết nối đang dùng cho `ClassroomRepository.list`. Do đó, số liệu lớp và giáo viên chủ nhiệm trên trang tổng quan được xác định theo cùng mốc thời gian.
 
-**Báo cáo.** `Reports.jsx` dùng các thành phần trong `Common.jsx` để tải dữ liệu và xuất tệp qua `management.js`. `report.routes.js` dùng `ReportService` và `ReportRepository` cho cả bảng trên màn hình lẫn tệp tải xuống. `exportReport` nhận kết quả đã tổng hợp, nhờ đó hai đầu ra dùng chung phạm vi phân công và quy tắc chỉ tính buổi đã chốt.
+**Báo cáo và Excel.** Trong `Reports`, bộ lọc và bảng kết quả dùng `Load` và `Download` để gửi yêu cầu. `ReportRepository` truy vấn các buổi đã chốt trong phạm vi phân công. `ReportService` tổng hợp theo học sinh, lớp và khối. Cả đường dẫn trả JSON và đường dẫn xuất Excel dùng `ReportService.report`. Hàm `exportReport` nhận dữ liệu đã tổng hợp để tạo tệp.
 
 ### 4.3.8 Nhật ký thao tác và nhập dữ liệu
 
-UC10 và UC11 dùng chung `Utilities.jsx` và router quản trị. Hai nhánh có cách truy cập dữ liệu khác nhau do tra cứu chỉ đọc bản ghi, còn nhập hồ sơ cần kiểm tra và ghi nhiều dòng trong một giao dịch.
+UC10 và UC11 có cùng điểm kiểm tra quyền quản trị nhưng sử dụng hai cách truy cập dữ liệu. Tra cứu nhật ký đọc dữ liệu có sẵn, còn nhập hồ sơ kết hợp kiểm tra trong bộ nhớ và ghi hàng loạt trong một giao dịch.
 
-![Các gói tra cứu nhật ký và nhập hồ sơ từ Excel](documentation/report/4.3-package-design/svg/4.3.8-utilities.svg)
+![Các gói nhật ký thao tác và nhập hồ sơ Excel](documentation/report/4.3-package-design/svg/4.3.8-utilities.svg)
 
-*Hình 4.3.8. Các gói tra cứu nhật ký và nhập hồ sơ từ Excel*
+*Hình 4.3.8. Các gói nhật ký thao tác và nhập hồ sơ Excel*
 
-**Giao diện và phân quyền.** `Logs` và `ImportPage` sử dụng `Common.jsx` và `management.js`. Trong `management.routes.js`, kiểm tra phiên được áp dụng trước khi xử lý yêu cầu. Kiểm tra Admin được đặt trước hai router nhật ký và nhập tệp.
+**Giao diện và quyền truy cập.** `Logs` và `ImportPage` là hai thành phần độc lập trong cùng module. `Logs` dùng `Load` để phân trang. `ImportPage` dùng `Download` để lấy mẫu và gửi tệp qua API quản trị. Máy chủ gắn cả hai router sau các bước kiểm tra phiên và quyền Admin.
 
-**Nhật ký.** `audit-log.routes.js` gọi trực tiếp `AuditLogRepository.logs` để lọc, phân trang và nối `NHAT_KY_THAO_TAC` với `TAI_KHOAN`. Kết quả chứa thông tin người thực hiện cùng dữ liệu trước và sau thay đổi.
+**Tra cứu nhật ký.** `auditRouter` gọi trực tiếp `AuditLogRepository.logs`. Truy vấn kết hợp nhật ký với tài khoản, lọc theo từ khóa và trả về trạng thái trước và sau thay đổi. Mã đối tượng trong nhật ký phục vụ truy vết nhiều loại dữ liệu và không phải khóa ngoại đến từng bảng nghiệp vụ.
 
-**Nhập Excel.** `import.routes.js` chuyển nội dung tệp đến `importWorkbook` trong `import.service.js`. Hàm chọn `StudentService` hoặc `TeacherService` để kiểm tra dòng theo loại hồ sơ. `PermissionRepository.runAsAdmin` cung cấp kết nối cho giao dịch. Mã SQL chèn hồ sơ nằm trong `import.service.js`, còn `PermissionRepository.log` ghi nhật ký trong cùng giao dịch.
+**Nhập hồ sơ.** `importRouter` gọi `template` để tạo mẫu hoặc `importWorkbook` để xử lý tệp. `readRows` đọc dữ liệu bằng ExcelJS và sử dụng `StudentService.save` hoặc `TeacherService.save` với đối tượng chỉ trả về dòng đã kiểm tra. Nhờ đó, bước kiểm tra không ghi từng hồ sơ vào MySQL.
+
+**Ghi dữ liệu.** `PermissionRepository.runAsAdmin` cung cấp kết nối giao dịch. `importWorkbook` thực thi SQL trực tiếp để đối chiếu mã và chèn hồ sơ theo loại tệp. Nhật ký được ghi bằng `PermissionRepository.log` trên cùng kết nối. Hai mũi tên đến bảng học sinh và giáo viên biểu thị hai nhánh lựa chọn theo loại hồ sơ.
 
 ---
 
-[Tệp nguồn và hướng dẫn render](documentation/report/4.3-package-design/README.md) · [Đối chiếu với mã nguồn](documentation/report/4.3-package-design/source-mapping.md) · [Ảnh PNG](documentation/report/4.3-package-design/png/)
+[Bản xem trước A4](documentation/report/4.3-package-design/preview.pdf) · [Hướng dẫn và tệp PlantUML](documentation/report/4.3-package-design/README.md) · [Bảng đối chiếu](documentation/report/4.3-package-design/source-mapping.md) · [Bản trước](documentation/report/4.3-package-design/previous.zip)
