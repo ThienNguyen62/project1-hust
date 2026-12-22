@@ -1,6 +1,6 @@
 # Nhật ký thao tác
 
-[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/features/F7-utilities.md)
+[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/features/F8-utilities.md)
 
 ## Luồng xử lý
 

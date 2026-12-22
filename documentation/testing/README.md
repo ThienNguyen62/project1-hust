@@ -1,23 +1,12 @@
-# Kiểm thử và bằng chứng
+# Đặc tả và bằng chứng kiểm thử V1.0
 
-## Tra cứu ca kiểm thử theo chức năng
+Tra cứu [ca kiểm thử theo chức năng F1–F8](../README.md). Mỗi ca mô tả điều kiện, thao tác và kết quả mong đợi. Đối chiếu mã ca với bằng chứng từng đợt để xác định kết quả thực tế.
 
-- [F1 · Xác thực, tài khoản và phân quyền](F1-accounts.md)
-- [F2.1 · Năm học](F2.1-school-years.md) · [F2.2 · Học kỳ](F2.2-semesters.md) · [F2.3 · Lớp học](F2.3-classrooms.md)
-- [F3 · Học sinh](F3-students.md)
-- [F4.1 · Giáo viên](F4.1-teachers.md) · [F4.2–F4.4 · Phân công chủ nhiệm](F4.2-homeroom.md)
-- [F5 · Điểm danh](F5-attendance.md) · [F6 · Báo cáo chuyên cần](F6-reports.md)
-- [F7 · Nhật ký, nhập Excel và sao lưu](F7-utilities.md) · [Trang chủ và thông báo](dashboard.md)
+[Ma trận nghiệm thu](test-matrix.md) · [Hồi quy](regression.md) · [Dữ liệu thử](seed.md) · [Hướng dẫn chạy mã kiểm thử](../../tests/README.md)
 
-Các tệp theo chức năng mô tả điều kiện, thao tác và kết quả mong đợi. Đối chiếu mã ca với bằng chứng từng đợt trước khi kết luận đạt hay chưa đạt.
+## Kết quả theo từng đợt
 
-[Ma trận](test-matrix.md) · [Hồi quy](regression.md) · [Dữ liệu thử](seed.md) · [Lệnh chạy](../../tests/README.md)
-
-Chỉ ghi dữ liệu trên MySQL thử độc lập đã xác minh. Phân biệt Unit, HTTP với MySQL, Playwright giả lập API và web nối backend thật. Ghi ngày, phiên bản, môi trường, lệnh, kỳ vọng, kết quả, lỗi và giới hạn. Bộ [HTTP cũ](../../backend/test/README.md) có thao tác ghi và phụ thuộc mã mẫu cũ.
-
-## Nghiệm thu V1.0
-
-Xem [FINAL-03 đến FINAL-05](test-matrix.md) và [cách chạy lại](../../tests/README.md). Các mục dưới đây lưu kết quả theo từng đợt, kể cả phần chưa chạy ở thời điểm đó. Mã dữ liệu mẫu cũ có thể khác [bộ mẫu hiện hành](seed.md).
+Các giới hạn và mã dữ liệu mẫu dưới đây thuộc thời điểm kiểm tra tương ứng. Kết quả bàn giao được tổng hợp trong các đợt FINAL-03 đến FINAL-05.
 
 ## T1 · 17/12/2026
 
@@ -72,7 +61,7 @@ Lớp `10-XL-MAU-1` của năm `2029-2030` dùng thử chọn phạm vi và xem 
 
 Đã kiểm tra HTTP trên MySQL cho chọn phạm vi, ghi từng phần, chỉnh sửa, chốt thiếu/đủ, chặn ghi khi khóa, mở khóa Admin, giữ chi tiết, lịch sử, ghi đồng thời, gửi lại, dữ liệu sai và phân quyền. Đã kiểm tra đăng nhập bằng tài khoản mẫu và đọc lớp thực hành trên cổng 3000. Frontend qua lint và build. Còn nghiệm thu thao tác lưu/chốt/mở khóa trên trình duyệt.
 
-## Dashboard và thông báo
+## F7 · Theo dõi tổng quan
 
 - Kiểm thử với gvcn-phancong-demo trả về GV-PC-MAU-01. API thiếu phiên trả 401. Kiểm tra service với mốc 07/12/2026 cho thấy Admin nhận nhắc việc ở 11-DB-MAU, 12-DB-MAU, GVCN mẫu không thấy lớp ngoài phân công. Không có quyền đọc thì không nhận nhắc điểm danh. Để thử trên web dùng lớp 10-DD-MAU, lưu buổi hôm nay rồi mở chuông, chốt xong mở lại để kiểm tra mục biến mất. Thử thêm trạng thái trống, lỗi mạng, điều hướng bàn phím và màn hình nhỏ. Đã kiểm tra kết xuất React tĩnh, chưa nghiệm thu tương tác trình duyệt.
 
@@ -80,7 +69,7 @@ Lớp `10-XL-MAU-1` của năm `2029-2030` dùng thử chọn phạm vi và xem 
 
 Đã xác minh API trên MySQL, seed chạy lại, các nhóm công việc, tương tác biểu đồ, bố cục máy tính và điện thoại, cùng quyền Admin/GVCN trên Chrome headless. Frontend qua lint và build.
 
-## Quản trị, báo cáo và Excel · 13/12/2026
+## F6 và F8 · Báo cáo, quản trị và Excel · 13/12/2026
 
 Admin chọn ngày 17/12/2026, năm 2026-2027. Đối chiếu [Dữ liệu mẫu Version 1.0](../testing/seed.md).
 
@@ -88,9 +77,11 @@ Lint và build frontend đạt. [Bộ kiểm thử HTTP](../../backend/test/mvp.
 
 Bộ HTTP cũ phụ thuộc mã mẫu cũ và môi trường thử riêng. Không chạy trên database phát triển. Xem [Dữ liệu mẫu Version 1.0](../testing/seed.md).
 
-Chưa nghiệm thu trình duyệt. Cần kiểm tra modal, chuyển trang, danh sách trống, lỗi mạng, thao tác tải lên và tải xuống thực tế, hiển thị khi thu nhỏ màn hình.
+Tại thời điểm 13/12/2026, phạm vi chưa nghiệm thu trên trình duyệt gồm modal, chuyển trang, danh sách trống, lỗi mạng, thao tác tải lên và tải xuống thực tế, hiển thị khi thu nhỏ màn hình.
 
 ## Đánh giá 19/12/2026 · kết quả lịch sử
+
+Bảng này ghi nhận các lỗi trước khi sửa. Xem [kết quả kiểm tra lại](test-matrix.md) và [hồi quy liên chức năng](regression.md).
 
 | Kiểm thử | Kết quả lịch sử |
 |---|---|
@@ -105,8 +96,8 @@ Chưa nghiệm thu trình duyệt. Cần kiểm tra modal, chuyển trang, danh 
 | Web nối Express và MySQL thật toàn luồng | NOT RUN |
 | Kiểm thử tải đồng thời | NOT RUN |
 
-[Chi tiết môi trường và giới hạn](../overview.md#L1205-L1228). Không cộng các bài tự động vào tổng số ca nghiệp vụ.
+[Chi tiết môi trường và giới hạn](../archive/overview.md#L1203-L1228). Không cộng các bài tự động vào tổng số ca nghiệp vụ.
 
-## Phiên · ca cần kiểm tra
+## F1 · Tiêu chí kiểm tra phiên
 
 Kiểm tra truy cập Dashboard khi chưa đăng nhập, phục hồi phiên sau tải lại, sử dụng tài khoản bị khóa, hết phiên và đăng xuất. Kiểm tra cả quyền API khi menu bị ẩn. Các tiêu chí này không phải kết quả nghiệm thu.

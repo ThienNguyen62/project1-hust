@@ -1,4 +1,4 @@
-# F5.1–F5.5 · Quản lý điểm danh
+# F5 · Quản lý điểm danh
 
 Điểm danh theo lớp, ngày và buổi. Admin quản lý các lớp trong trường. GVCN làm việc trong phạm vi phân công và quyền tài khoản. Báo cáo tổng hợp thuộc [F6](F6-reports.md).
 

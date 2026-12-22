@@ -1,8 +1,8 @@
-# F6 · Báo cáo chuyên cần
+# F6 · Thống kê và báo cáo
 
 [Quy tắc nghiệp vụ](../features/F6-reports.md) · [Mục lục kiểm thử](README.md) · [Kết quả đã ghi nhận](test-matrix.md)
 
-Các ca dưới đây là đặc tả chưa chạy lại trong lần bổ sung này. Dùng dữ liệu thử độc lập và khôi phục điều kiện ban đầu trước mỗi ca.
+Các ca dưới đây chưa được chạy lại tại thời điểm lập đặc tả. Dùng dữ liệu thử độc lập và khôi phục điều kiện ban đầu trước mỗi ca.
 
 Xem thêm [BC-TC-01 và BC-TC-02 về quyền xem và xuất báo cáo](regression.md). Hai ca này có [mã kiểm thử nghiệm thu](../../tests/acceptance/report-access.test.js).
 

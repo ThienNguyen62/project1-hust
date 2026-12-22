@@ -1,4 +1,4 @@
-# F3.1–F3.4 · Quản lý học sinh
+# F3 · Quản lý học sinh
 
 Admin quản lý một hồ sơ cho mỗi học sinh. Lịch sử lớp được lưu riêng để tra lại danh sách tại từng ngày. GVCN xem học sinh qua lớp phụ trách.
 

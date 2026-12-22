@@ -1,4 +1,27 @@
-# Kiểm thử tự động Version 1.0
+# Kiểm thử tự động V1.0
+
+[Đặc tả ca kiểm thử](../documentation/testing/README.md) · [Kết quả nghiệm thu](../documentation/testing/test-matrix.md)
+
+## Chạy lần đầu
+
+Dùng Node.js và npm của dự án (đã thử với Node 24), cùng Google Chrome. Từ thư mục gốc trong PowerShell, chạy lần lượt
+
+```powershell
+npm.cmd --prefix backend ci
+npm.cmd --prefix frontend ci
+Set-Location tests
+npm.cmd ci
+npm.cmd run e2e:list
+npm.cmd run e2e
+```
+
+Có thể bỏ qua bước cài đặt của từng module đã có đủ phụ thuộc theo lockfile. Playwright tự chạy Vite tại `http://localhost:5173` và dùng lại máy chủ cục bộ đang chạy ngoài CI. Kiểm tra đúng dự án nếu cổng này đang bận. Không cần chạy backend cho smoke test.
+
+- `npm.cmd run e2e:headed` mở cửa sổ trình duyệt.
+- `npm.cmd run report` mở báo cáo HTML lần chạy gần nhất. Nhấn Ctrl+C để dừng.
+- `npm.cmd run e2e -- e2e/smoke.spec.js` chạy riêng một file.
+- Nếu máy thiếu Chrome, chạy `npx.cmd playwright install chromium` rồi đặt `$env:E2E_CHANNEL='chromium'` trong phiên PowerShell.
+- Để dùng frontend thử nghiệm đã chạy riêng, đặt `$env:E2E_BASE_URL='http://localhost:5173'`. Khi biến này có giá trị, Playwright bỏ qua bước khởi động Vite. Xóa biến bằng `Remove-Item Env:E2E_BASE_URL` để trở về mặc định.
 
 ## Hồi quy nghiệp vụ
 
@@ -12,33 +35,14 @@ npm.cmd --prefix tests run e2e -- --reporter=dot --workers=2
 
 Để chạy riêng [10 ca liên chức năng](integration/workflows.test.js), dùng `node --test tests/integration/workflows.test.js`. Mỗi bộ tích hợp dùng MySQL tạm qua [isolated](helpers/isolated-mysql.js). Giữ cách ly tiến trình giữa các file tích hợp. Các ca trong workflows chạy tuần tự trên cùng dữ liệu thử, không lọc riêng từng ca con. Chrome dùng API mô phỏng hoặc chặn mạng ở ca khởi động.
 
-## Chạy lần đầu
-
-Dùng Node.js và npm của dự án (đã thử với Node 24), cùng Google Chrome. Từ thư mục gốc trong PowerShell, chạy lần lượt
-
-```powershell
-npm.cmd --prefix frontend ci
-cd tests
-npm.cmd ci
-npm.cmd run e2e:list
-npm.cmd run e2e
-```
-
-Nếu frontend đã cài đủ theo lockfile, bỏ qua dòng đầu. Playwright tự chạy Vite tại `http://localhost:5173` và dùng lại máy chủ cục bộ đang chạy ngoài CI. Kiểm tra đúng dự án nếu cổng này đang bận. Không cần chạy backend cho smoke test.
-
-- `npm.cmd run e2e:headed` mở cửa sổ trình duyệt.
-- `npm.cmd run report` mở báo cáo HTML lần chạy gần nhất. Nhấn Ctrl+C để dừng.
-- `npm.cmd run e2e -- e2e/smoke.spec.js` chạy riêng một file.
-- Nếu máy thiếu Chrome, chạy `npx.cmd playwright install chromium` rồi đặt `$env:E2E_CHANNEL='chromium'` trong phiên PowerShell.
-- Để dùng frontend thử nghiệm đã chạy riêng, đặt `$env:E2E_BASE_URL='http://localhost:5173'`. Khi biến này có giá trị, Playwright bỏ qua bước khởi động Vite. Xóa biến bằng `Remove-Item Env:E2E_BASE_URL` để trở về mặc định.
-
-## Bổ sung kiểm thử
+## Cấu trúc bộ kiểm thử
 
 | Thư mục | Phạm vi và tên file |
 | --- | --- |
-| unit/ | Hàm hoặc quy tắc độc lập, `<module>.unit.test.js` |
-| integration/ | Tương tác giữa các tầng, `<module>.integration.test.js` |
+| unit/ | Hàm hoặc quy tắc độc lập, `*.test.js` |
+| integration/ | Tương tác giữa các tầng, `*.test.js` |
 | e2e/ | Luồng trên trình duyệt, `<feature>.spec.js` |
+| acceptance/ | Chrome kết nối Express và MySQL thử nghiệm |
 | fixtures/ | Dữ liệu mẫu đã loại thông tin cá nhân |
 | helpers/ | Hàm dùng chung cho nhiều bài thử |
 

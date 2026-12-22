@@ -1,8 +1,8 @@
-# F5 · Điểm danh
+# F5 · Quản lý điểm danh
 
 [Quy tắc nghiệp vụ](../features/F5-attendance.md) · [Mục lục kiểm thử](README.md) · [Kết quả đã ghi nhận](test-matrix.md)
 
-Các ca dưới đây là đặc tả chưa chạy lại trong lần bổ sung này. Dùng dữ liệu thử độc lập và khôi phục điều kiện ban đầu trước mỗi ca.
+Các ca dưới đây chưa được chạy lại tại thời điểm lập đặc tả. Dùng dữ liệu thử độc lập và khôi phục điều kiện ban đầu trước mỗi ca.
 
 Xem thêm [BR01-TC và FIX01-TC về ngày tương lai và bảo vệ bản nháp](regression.md).
 

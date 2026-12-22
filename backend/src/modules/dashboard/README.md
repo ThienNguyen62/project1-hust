@@ -1,6 +1,6 @@
 # Tổng quan trường
 
-[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/features/dashboard.md)
+[Danh sách module](../README.md) · [Ghi chú nghiệp vụ](../../../../documentation/features/F7-dashboard.md)
 
 ## Luồng xử lý
 

@@ -1,4 +1,4 @@
-# F7 · Nhật ký, Excel và sao lưu
+# F8 · Tiện ích và quản trị dữ liệu
 
 ## Tiện ích Admin · /api/management
 
@@ -8,7 +8,7 @@
 
 [Nhập tệp](../../backend/src/modules/excel/services/import.service.js) dùng lại kiểm tra hồ sơ F3 và F4.1. Bộ lọc xuất thuộc từng màn hình [lớp](F2.3-classrooms.md), [học sinh](F3-students.md), [phân công](F4.2-homeroom.md) và [chuyên cần](F6-reports.md).
 
-## F7.3–F7.4 · Sao lưu và phục hồi MySQL 8
+## F8.3–F8.4 · Sao lưu và phục hồi MySQL 8
 
 Admin cơ sở dữ liệu thực hiện từ PowerShell. Chọn thư mục riêng có quyền truy cập giới hạn, ngoài Git. Dùng tài khoản MySQL có quyền đọc khi sao lưu và quyền tạo schema khi phục hồi. Nhập mật khẩu ở lời nhắc. Tránh sửa cấu trúc bảng trong lúc sao lưu.
 

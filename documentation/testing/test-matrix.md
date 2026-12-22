@@ -2,7 +2,7 @@
 
 ## Nghiệm thu V1.0 · 19/12/2026
 
-Windows, bản làm việc trước khi gắn phiên bản. Chrome dùng Vite 5173, Express thật qua chuyển cổng riêng của Chrome và MySQL 8 tạm độc lập. Không giả lập API trong các ca nghiệm thu. [Các bước demo](../start.md) · [Ca tự động FINAL-05](../../tests/acceptance/report-access.test.js)
+Windows, bản làm việc trước khi gắn phiên bản. Chrome dùng Vite 5173, Express thật qua chuyển cổng riêng của Chrome và MySQL 8 tạm độc lập. Các ca trên hệ thống thật dùng API của Express. Nhóm Chrome mô phỏng API được thống kê riêng. [Các bước demo](../start.md) · [Ca tự động FINAL-05](../../tests/acceptance/report-access.test.js)
 
 | Đợt | Kết quả | Bằng chứng quan sát |
 |---|---|---|
@@ -25,9 +25,9 @@ FINAL-05 chạy lại 24/24 unit và 31/31 ca Chrome dùng API mô phỏng hoặ
 | F1 | Mất phiên sau đăng xuất, khóa hoặc đổi mật khẩu. Chặn vượt quyền, tự khóa, sửa vai trò lỗi thời và mất Admin cuối cùng. |
 | F3 | Tạo, sửa học sinh, chặn xếp trùng, chuyển lớp đúng ngày và giữ lịch sử khi xóa bị từ chối. |
 | F4 | CRUD giáo viên, chặn trùng mã, xóa khi đã liên kết và phân công chồng lấn. Thay chủ nhiệm nối tiếp đúng ngày. |
-| Dashboard | Kiểm tra sĩ số, lớp thiếu GVCN, hồ sơ theo phiên, năm trống, nhóm buổi và cửa sổ 7/30 ngày qua năm mới. |
 | F6 | Chỉ tính buổi đã chốt, lọc theo quyền và từ khóa, gộp theo mã sau chuyển lớp, kiểm tra số liệu Excel và loại buổi mở lại. |
-| F7 | Xem trước không ghi, một dòng trùng chặn cả tệp giáo viên, nhập hợp lệ có nhật ký. |
+| F7 | Kiểm tra sĩ số, lớp thiếu GVCN, hồ sơ theo phiên, năm trống, nhóm buổi và cửa sổ 7/30 ngày qua năm mới. |
+| F8 | Xem trước không ghi, một dòng trùng chặn cả tệp giáo viên, nhập hợp lệ có nhật ký. |
 
 [Các đợt kiểm tra khác](README.md) · [Hồi quy](regression.md). Mỗi ca chỉ tính theo quy tắc chính, dù có thể kiểm tra nhiều bước.
 

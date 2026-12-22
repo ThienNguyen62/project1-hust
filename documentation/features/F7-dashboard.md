@@ -1,4 +1,4 @@
-# Trang chủ và thông báo
+# F7 · Theo dõi tổng quan
 
 ## Điều hướng và hồ sơ
 

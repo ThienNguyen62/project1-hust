@@ -1,26 +1,31 @@
-# Project I · Tra cứu tài liệu
+# Tài liệu quản lý trường THPT · V1.0
 
-[Cài đặt và chạy](start.md) · [Kiến trúc và Git](architecture.md) · [Dữ liệu](database.md) · [Phụ thuộc](dependencies.md)
+[Giới thiệu dự án](../README.md) · [Cài đặt và vận hành](start.md) · [Trạng thái bàn giao](status.md) · [Định hướng](roadmap.md)
 
-[Tiến độ](status.md) · [Backlog sau V1.0](roadmap.md) · [Kiểm thử](testing/README.md) · [Hồi quy](testing/regression.md)
+## Chức năng và kiểm thử
 
-## Chọn chức năng
+| Mã và chức năng | Quy tắc và thao tác | Đặc tả kiểm thử |
+|---|---|---|
+| F1 · Quản lý tài khoản và phân quyền | [Nghiệp vụ](features/F1-accounts.md) | [Ca kiểm thử](testing/F1-accounts.md) |
+| F2 · Quản lý năm học và lớp học | [F2.1 Năm học và học kỳ](features/F2.1-school-years.md) · [F2.3 Lớp học](features/F2.3-classrooms.md) | [F2.1 Năm học](testing/F2.1-school-years.md) · [F2.2 Học kỳ](testing/F2.2-semesters.md) · [F2.3 Lớp học](testing/F2.3-classrooms.md) |
+| F3 · Quản lý học sinh | [Nghiệp vụ](features/F3-students.md) | [Ca kiểm thử](testing/F3-students.md) |
+| F4 · Quản lý giáo viên | [F4.1 Hồ sơ](features/F4.1-teachers.md) · [F4.2–F4.4 Chủ nhiệm](features/F4.2-homeroom.md) | [F4.1 Hồ sơ](testing/F4.1-teachers.md) · [F4.2–F4.4 Chủ nhiệm](testing/F4.2-homeroom.md) |
+| F5 · Quản lý điểm danh | [Nghiệp vụ](features/F5-attendance.md) | [Ca kiểm thử](testing/F5-attendance.md) |
+| F6 · Thống kê và báo cáo | [Nghiệp vụ](features/F6-reports.md) | [Ca kiểm thử](testing/F6-reports.md) |
+| F7 · Theo dõi tổng quan | [Nghiệp vụ](features/F7-dashboard.md) | [Ca kiểm thử](testing/F7-dashboard.md) |
+| F8 · Tiện ích và quản trị dữ liệu | [Nghiệp vụ](features/F8-utilities.md) | [Ca kiểm thử](testing/F8-utilities.md) |
 
-| Hồ sơ | Tra cứu |
-|---|---|
-| [F1 · Xác thực, tài khoản và phân quyền](features/F1-accounts.md) | Phiên, vai trò, đổi mật khẩu |
-| [F2.1 · Quản lý năm học](features/F2.1-school-years.md) | Niên khóa, năm hiện hành, F2.2 học kỳ |
-| [F2.3 · Quản lý lớp học](features/F2.3-classrooms.md) | Sĩ số, GVCN, chi tiết và Excel |
-| [F3.1–F3.4 · Quản lý học sinh](features/F3-students.md) | Hồ sơ, tra cứu, xếp và chuyển lớp |
-| [F4.1 · Quản lý giáo viên](features/F4.1-teachers.md) | Danh bạ và liên kết tài khoản |
-| [F4.2–F4.4 · Phân công chủ nhiệm](features/F4.2-homeroom.md) | Thay GVCN và lịch sử |
-| [F5.1–F5.5 · Quản lý điểm danh](features/F5-attendance.md) | Ghi, chốt, mở khóa và lịch sử |
-| [F6 · Báo cáo chuyên cần](features/F6-reports.md) | Phạm vi, tỷ lệ, xuất Excel |
-| [F7 · Nhật ký, Excel và sao lưu](features/F7-utilities.md) | Nhập tệp, nhật ký, sao lưu và phục hồi |
-| [Trang chủ và thông báo](features/dashboard.md) | Số liệu, chuông và menu |
+- [Bằng chứng kiểm thử](testing/README.md) · [Ma trận nghiệm thu](testing/test-matrix.md) · [Hồi quy](testing/regression.md)
+- [Dữ liệu thử](testing/seed.md) · [Hướng dẫn chạy mã kiểm thử](../tests/README.md)
 
-Đọc quy tắc và API trong hồ sơ, sau đó tra ảnh hưởng trong [bản đồ phụ thuộc](dependencies.md). [Ma trận](testing/test-matrix.md) dẫn đến ca thử và kết quả.
+## Thiết kế và báo cáo
 
-## Tư liệu lịch sử
+[Kiến trúc](architecture.md) · [Dữ liệu MySQL](database.md) · [Phụ thuộc nghiệp vụ](dependencies.md)
 
-[Khảo sát phụ thuộc](overview.md) · [Tổng quan thiết kế](design/overview.md). Các nhận định lịch sử có thể đã thay đổi. Dùng [nghiệm thu V1.0](testing/test-matrix.md) và các hồ sơ ở trên để tra cứu hành vi hiện tại.
+- [Luồng xử lý](report/architecture-flow.md) · [4.3 Thiết kế gói](report/4.3-package-design/report.md) · [4.4 Thiết kế lớp](report/4.4-class-design/report.md) · [4.5 Sơ đồ lớp](report/4.5-class-diagram/report.md)
+- [5.1 Công nghệ](report/5.1-technologies.md) · [Chương 6 – Kiểm thử](report/6-testing.md)
+- Tạo lại sơ đồ [mục 4.3](report/4.3-package-design/README.md) và [mục 4.4–4.5](report/4.4-class-design/README.md).
+
+## Lưu trữ
+
+[Khảo sát lịch sử](archive/overview.md) · [Bản in thử](archive/preview.pdf) · [Bản thiết kế gói trước đây](archive/previous.zip)

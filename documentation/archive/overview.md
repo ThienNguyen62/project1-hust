@@ -1,10 +1,10 @@
 # Báo cáo khảo sát sự phụ thuộc giữa các chức năng Project I
 
-**Khảo sát lịch sử ngày 19/12/2026.** Các lỗi và hạn chế bên dưới phản ánh thời điểm khảo sát. Xem [nghiệm thu V1.0](testing/test-matrix.md) và [backlog](roadmap.md) để biết trạng thái mới.
+**Khảo sát lịch sử ngày 19/12/2026.** Các lỗi và hạn chế bên dưới phản ánh thời điểm khảo sát. Xem [nghiệm thu V1.0](../testing/test-matrix.md) và [backlog](../roadmap.md) để biết trạng thái mới.
 **Phiên bản:** `c45f022` và mã nguồn hiện có trong workspace.  
 **Phạm vi:** Phân tích tĩnh, đối chiếu nghiệp vụ, cấu trúc dữ liệu, mã nguồn và bằng chứng kiểm thử hiện có.
 
-Mình đã khảo sát các nhóm tài liệu và mã nguồn được yêu cầu. Không chỉnh sửa file, không chạy migration, không ghi dữ liệu MySQL và không chạy lại các bộ kiểm thử trong đợt khảo sát này.
+Khảo sát chỉ dựa trên tài liệu, mã nguồn và kết quả kiểm thử có sẵn.
 
 ---
 
@@ -28,9 +28,9 @@ Ví dụ, `ReportService` không cần gọi `AttendanceService` nhưng vẫn ph
 
 **Bằng chứng**
 
-- [report.repository.js:21–40](../backend/src/modules/reports/repositories/report.repository.js#L21-L40)
-- [attendance.repository.js:7–36](../backend/src/modules/attendance/repositories/attendance.repository.js#L7-L36)
-- [schema.sql:138–204](../database/schema.sql#L138-L204)
+- [report.repository.js:21–40](../../backend/src/modules/reports/repositories/report.repository.js#L21-L40)
+- [attendance.repository.js:7–36](../../backend/src/modules/attendance/repositories/attendance.repository.js#L7-L36)
+- [schema.sql:138–204](../../database/schema.sql#L138-L204)
 
 ## 1.2. Sơ đồ phụ thuộc tổng thể
 
@@ -123,45 +123,45 @@ Dự án có thể chia thành 16 module logic. Một số module logic hiện �
 
 | STT | Module | Chức năng chính | Backend |
 |---|---|---|---|
-| 1 | Xác thực | Đăng nhập, đăng xuất, phiên | [auth](../backend/src/modules/auth/) |
-| 2 | Tài khoản | Quản lý tài khoản, mật khẩu | [accounts](../backend/src/modules/accounts/) |
-| 3 | Phân quyền | Quyền theo vai trò | [accounts](../backend/src/modules/accounts/) |
-| 4 | F2.1 Năm học | CRUD, năm hiện hành, sao chép lớp | [academics](../backend/src/modules/academics/) |
-| 5 | F2.2 Học kỳ | Quản lý khoảng thời gian học kỳ | [academics](../backend/src/modules/academics/) |
-| 6 | F2.3 Lớp học | CRUD, sĩ số, GVCN, chi tiết lớp | [academics](../backend/src/modules/academics/) |
-| 7 | F3.1 Học sinh | Hồ sơ, trạng thái, tìm kiếm | [students](../backend/src/modules/students/) |
-| 8 | Xếp lớp | Ghi nhận giai đoạn học | [students](../backend/src/modules/students/) |
-| 9 | Chuyển lớp | Kết thúc và tạo giai đoạn học | [students](../backend/src/modules/students/) |
-| 10 | F4.1 Giáo viên | Quản lý hồ sơ giáo viên | [teachers](../backend/src/modules/teachers/) |
-| 11 | F4.2 Phân công chủ nhiệm | Phân công, thay GVCN, lịch sử | [teachers](../backend/src/modules/teachers/) |
-| 12 | F5.1 Điểm danh | Lưu, chốt, mở khóa, lịch sử | [attendance](../backend/src/modules/attendance/) |
-| 13 | Báo cáo | Tổng hợp chuyên cần | [reports](../backend/src/modules/reports/) |
-| 14 | Excel | Nhập hồ sơ, xuất danh sách và báo cáo | [excel](../backend/src/modules/excel/) |
-| 15 | Dashboard và thông báo | Tổng quan, công việc, nhắc việc | [dashboard](../backend/src/modules/dashboard/), [notifications](../backend/src/modules/notifications/) |
-| 16 | Nhật ký | Truy vết thao tác | [audit-logs](../backend/src/modules/audit-logs/) |
+| 1 | Xác thực | Đăng nhập, đăng xuất, phiên | [auth](../../backend/src/modules/auth/) |
+| 2 | Tài khoản | Quản lý tài khoản, mật khẩu | [accounts](../../backend/src/modules/accounts/) |
+| 3 | Phân quyền | Quyền theo vai trò | [accounts](../../backend/src/modules/accounts/) |
+| 4 | F2.1 Năm học | CRUD, năm hiện hành, sao chép lớp | [academics](../../backend/src/modules/academics/) |
+| 5 | F2.2 Học kỳ | Quản lý khoảng thời gian học kỳ | [academics](../../backend/src/modules/academics/) |
+| 6 | F2.3 Lớp học | CRUD, sĩ số, GVCN, chi tiết lớp | [academics](../../backend/src/modules/academics/) |
+| 7 | F3.1 Học sinh | Hồ sơ, trạng thái, tìm kiếm | [students](../../backend/src/modules/students/) |
+| 8 | Xếp lớp | Ghi nhận giai đoạn học | [students](../../backend/src/modules/students/) |
+| 9 | Chuyển lớp | Kết thúc và tạo giai đoạn học | [students](../../backend/src/modules/students/) |
+| 10 | F4.1 Giáo viên | Quản lý hồ sơ giáo viên | [teachers](../../backend/src/modules/teachers/) |
+| 11 | F4.2 Phân công chủ nhiệm | Phân công, thay GVCN, lịch sử | [teachers](../../backend/src/modules/teachers/) |
+| 12 | F5.1 Điểm danh | Lưu, chốt, mở khóa, lịch sử | [attendance](../../backend/src/modules/attendance/) |
+| 13 | Báo cáo | Tổng hợp chuyên cần | [reports](../../backend/src/modules/reports/) |
+| 14 | Excel | Nhập hồ sơ, xuất danh sách và báo cáo | [excel](../../backend/src/modules/excel/) |
+| 15 | Dashboard và thông báo | Tổng quan, công việc, nhắc việc | [dashboard](../../backend/src/modules/dashboard/), [notifications](../../backend/src/modules/notifications/) |
+| 16 | Nhật ký | Truy vết thao tác | [audit-logs](../../backend/src/modules/audit-logs/) |
 
 Ngoài ra có `health` và `shared` phục vụ hạ tầng kỹ thuật, xử lý HTTP, validation và lỗi dùng chung.
 
 **Bằng chứng đăng ký module**
 
-- [app.js:43–68](../backend/src/app.js#L43-L68)
-- [management.routes.js:13–21](../backend/src/modules/management.routes.js#L13-L21)
-- [academics.routes.js:15–27](../backend/src/modules/academics/routes/academics.routes.js#L15-L27)
-- [Dashboard.jsx:68–89](../frontend/src/Dashboard.jsx#L68-L89)
+- [app.js:43–68](../../backend/src/app.js#L43-L68)
+- [management.routes.js:13–21](../../backend/src/modules/management.routes.js#L13-L21)
+- [academics.routes.js:15–27](../../backend/src/modules/academics/routes/academics.routes.js#L15-L27)
+- [Dashboard.jsx:68–89](../../frontend/src/Dashboard.jsx#L68-L89)
 
 ## 2.2. Mức độ hoàn thiện tài liệu
 
 | Module | Hồ sơ chức năng | Tình trạng bằng chứng kiểm thử |
 |---|---|---|
-| F2.1 Năm học | [Đã có](features/F2.1-school-years.md) | Có Unit, Integration, Playwright và kết quả lịch sử |
-| F2.3 Lớp học | [Đã có](features/F2.3-classrooms.md) | Có Unit, Integration, Playwright và kết quả lịch sử |
-| F3.1–F3.4 Học sinh | [Đã có](features/F3-students.md) | Có một phần Integration và Playwright |
-| F4.1 Giáo viên | [Đã có](features/F4.1-teachers.md) | Hồ sơ kiểm thử còn trống theo mốc hiện tại |
-| F4.2 Phân công | [Đã có](features/F4.2-homeroom.md) | Hồ sơ kiểm thử còn trống theo mốc hiện tại |
-| F5.1 Điểm danh | [Đã có](features/F5-attendance.md) | Hồ sơ kiểm thử còn trống theo mốc hiện tại |
+| F2.1 Năm học | [Đã có](../features/F2.1-school-years.md) | Có Unit, Integration, Playwright và kết quả lịch sử |
+| F2.3 Lớp học | [Đã có](../features/F2.3-classrooms.md) | Có Unit, Integration, Playwright và kết quả lịch sử |
+| F3.1–F3.4 Học sinh | [Đã có](../features/F3-students.md) | Có một phần Integration và Playwright |
+| F4.1 Giáo viên | [Đã có](../features/F4.1-teachers.md) | Hồ sơ kiểm thử còn trống theo mốc hiện tại |
+| F4.2 Phân công | [Đã có](../features/F4.2-homeroom.md) | Hồ sơ kiểm thử còn trống theo mốc hiện tại |
+| F5.1 Điểm danh | [Đã có](../features/F5-attendance.md) | Hồ sơ kiểm thử còn trống theo mốc hiện tại |
 | Các module còn lại | Chủ yếu ghi chú kỹ thuật | Cần bổ sung truy vết và kiểm thử liên chức năng |
 
-Theo [status.md:3–9](status.md#L3-L9), đợt cập nhật ngày 18/12 chủ yếu chuẩn hóa hồ sơ. Tám file kiểm thử mới vẫn để trống.
+Theo [status.md:3–9](../status.md#L3-L9), đợt cập nhật ngày 18/12 chủ yếu chuẩn hóa hồ sơ. Tám file kiểm thử mới vẫn để trống.
 
 Điều này có nghĩa là mức độ hoàn thiện tài liệu và mức độ nghiệm thu chức năng đang khác nhau.
 
@@ -199,10 +199,10 @@ Các khác biệt này cần được ghi nhận khi xây dựng tài liệu ph�
 
 **Bằng chứng**
 
-- [enrollment.routes.js:6–18](../backend/src/modules/students/routes/enrollment.routes.js#L6-L18)
-- [account.service.js:23–43](../backend/src/modules/accounts/services/account.service.js#L23-L43)
-- [academic-year.repository.js:40–53](../backend/src/modules/academics/repositories/academic-year.repository.js#L40-L53)
-- [import.service.js:38–72](../backend/src/modules/excel/services/import.service.js#L38-L72)
+- [enrollment.routes.js:6–18](../../backend/src/modules/students/routes/enrollment.routes.js#L6-L18)
+- [account.service.js:23–43](../../backend/src/modules/accounts/services/account.service.js#L23-L43)
+- [academic-year.repository.js:40–53](../../backend/src/modules/academics/repositories/academic-year.repository.js#L40-L53)
+- [import.service.js:38–72](../../backend/src/modules/excel/services/import.service.js#L38-L72)
 
 ## 3.2. Bảng truy vết API – Service – Repository – Component
 
@@ -210,18 +210,18 @@ Các API dưới đây được ghi theo đường dẫn sau khi ghép tiền t�
 
 | Chức năng | Frontend | API chính | Backend xử lý |
 |---|---|---|---|
-| Năm học | [AcademicYearsPage.jsx:165–173](../frontend/src/components/academic-years/AcademicYearsPage.jsx#L165-L173) | `/api/academic-years` | [Route:13–16](../backend/src/modules/academics/routes/academic-year.routes.js#L13-L16) → [Service](../backend/src/modules/academics/services/academic-year.service.js) → [Repository:13–121](../backend/src/modules/academics/repositories/academic-year.repository.js#L13-L121) |
-| Năm hiện hành | [AcademicYearsPage.jsx:343](../frontend/src/components/academic-years/AcademicYearsPage.jsx#L343) | `/api/management/current/:id` | [Route:8](../backend/src/modules/academics/routes/current-year.routes.js#L8) → [CurrentYearService:17–53](../backend/src/modules/academics/services/current-year.service.js#L17-L53) |
-| Học kỳ | Màn hình quản lý năm học | `/api/academic-years/:yearId/semesters` | [Route:24](../backend/src/modules/academics/routes/academics.routes.js#L24) → [SemesterService:16–43](../backend/src/modules/academics/services/semester.service.js#L16-L43) |
-| Lớp học | [ClassroomsPage.jsx:91–122](../frontend/src/components/classrooms/ClassroomsPage.jsx#L91-L122) | `/api/academic-years/:yearId/classes` | [Route:18–26](../backend/src/modules/academics/routes/academics.routes.js#L18-L26) → [ClassroomRepository:54–80](../backend/src/modules/academics/repositories/classroom.repository.js#L54-L80) |
-| Học sinh | [StudentsPage.jsx:87–143](../frontend/src/components/students/StudentsPage.jsx#L87-L143) | `/api/students` | [Route:16–28](../backend/src/modules/students/routes/student.routes.js#L16-L28) → [StudentRepository:8–82](../backend/src/modules/students/repositories/student.repository.js#L8-L82) |
-| Xếp lớp | [EnrollmentDialog.jsx:6–64](../frontend/src/components/students/EnrollmentDialog.jsx#L6-L64) | `/api/students/:studentId/enrollments` | [Route:6–18](../backend/src/modules/students/routes/enrollment.routes.js#L6-L18) → [EnrollmentService:16–53](../backend/src/modules/students/services/enrollment.service.js#L16-L53) |
-| Chuyển lớp | [EnrollmentDialog.jsx:61–73](../frontend/src/components/students/EnrollmentDialog.jsx#L61-L73) | `/api/students/:studentId/enrollments/transfer` | [EnrollmentService:32–53](../backend/src/modules/students/services/enrollment.service.js#L32-L53) → [Repository:45–95](../backend/src/modules/students/repositories/enrollment.repository.js#L45-L95) |
-| Giáo viên | [TeachersPage.jsx](../frontend/src/components/teachers/TeachersPage.jsx) | `/api/teachers` | [Route:13–15](../backend/src/modules/teachers/routes/teacher.routes.js#L13-L15) → [TeacherRepository:18–42](../backend/src/modules/teachers/repositories/teacher.repository.js#L18-L42) |
-| Phân công | [HomeroomPage.jsx](../frontend/src/components/teachers/HomeroomPage.jsx) | `/api/homeroom-assignments` | [Route:6–17](../backend/src/modules/teachers/routes/homeroom.routes.js#L6-L17) → [HomeroomService:13–49](../backend/src/modules/teachers/services/homeroom.service.js#L13-L49) |
-| Điểm danh | [AttendancePage.jsx:33–93](../frontend/src/components/teachers/AttendancePage.jsx#L33-L93) | `/api/attendance/*` | [Route:7–14](../backend/src/modules/attendance/routes/attendance.routes.js#L7-L14) → [AttendanceService:15–112](../backend/src/modules/attendance/services/attendance.service.js#L15-L112) |
-| Báo cáo | [Reports.jsx:56–64](../frontend/src/components/management/Reports.jsx#L56-L64) | `/api/management/report` | [Route:8–10](../backend/src/modules/reports/routes/report.routes.js#L8-L10) → [ReportService:28–58](../backend/src/modules/reports/services/report.service.js#L28-L58) |
-| Excel báo cáo | Reports | `/api/management/excel` | [Route:10](../backend/src/modules/reports/routes/report.routes.js#L10) → [ExportService:19–30](../backend/src/modules/excel/services/export.service.js#L19-L30) |
+| Năm học | [AcademicYearsPage.jsx:165–173](../../frontend/src/components/academic-years/AcademicYearsPage.jsx#L165-L173) | `/api/academic-years` | [Route:13–16](../../backend/src/modules/academics/routes/academic-year.routes.js#L13-L16) → [Service](../../backend/src/modules/academics/services/academic-year.service.js) → [Repository:13–121](../../backend/src/modules/academics/repositories/academic-year.repository.js#L13-L121) |
+| Năm hiện hành | [AcademicYearsPage.jsx:343](../../frontend/src/components/academic-years/AcademicYearsPage.jsx#L343) | `/api/management/current/:id` | [Route:8](../../backend/src/modules/academics/routes/current-year.routes.js#L8) → [CurrentYearService:17–53](../../backend/src/modules/academics/services/current-year.service.js#L17-L53) |
+| Học kỳ | Màn hình quản lý năm học | `/api/academic-years/:yearId/semesters` | [Route:24](../../backend/src/modules/academics/routes/academics.routes.js#L24) → [SemesterService:16–43](../../backend/src/modules/academics/services/semester.service.js#L16-L43) |
+| Lớp học | [ClassroomsPage.jsx:91–122](../../frontend/src/components/classrooms/ClassroomsPage.jsx#L91-L122) | `/api/academic-years/:yearId/classes` | [Route:18–26](../../backend/src/modules/academics/routes/academics.routes.js#L18-L26) → [ClassroomRepository:54–80](../../backend/src/modules/academics/repositories/classroom.repository.js#L54-L80) |
+| Học sinh | [StudentsPage.jsx:87–143](../../frontend/src/components/students/StudentsPage.jsx#L87-L143) | `/api/students` | [Route:16–28](../../backend/src/modules/students/routes/student.routes.js#L16-L28) → [StudentRepository:8–82](../../backend/src/modules/students/repositories/student.repository.js#L8-L82) |
+| Xếp lớp | [EnrollmentDialog.jsx:6–64](../../frontend/src/components/students/EnrollmentDialog.jsx#L6-L64) | `/api/students/:studentId/enrollments` | [Route:6–18](../../backend/src/modules/students/routes/enrollment.routes.js#L6-L18) → [EnrollmentService:16–53](../../backend/src/modules/students/services/enrollment.service.js#L16-L53) |
+| Chuyển lớp | [EnrollmentDialog.jsx:61–73](../../frontend/src/components/students/EnrollmentDialog.jsx#L61-L73) | `/api/students/:studentId/enrollments/transfer` | [EnrollmentService:32–53](../../backend/src/modules/students/services/enrollment.service.js#L32-L53) → [Repository:45–95](../../backend/src/modules/students/repositories/enrollment.repository.js#L45-L95) |
+| Giáo viên | [TeachersPage.jsx](../../frontend/src/components/teachers/TeachersPage.jsx) | `/api/teachers` | [Route:13–15](../../backend/src/modules/teachers/routes/teacher.routes.js#L13-L15) → [TeacherRepository:18–42](../../backend/src/modules/teachers/repositories/teacher.repository.js#L18-L42) |
+| Phân công | [HomeroomPage.jsx](../../frontend/src/components/teachers/HomeroomPage.jsx) | `/api/homeroom-assignments` | [Route:6–17](../../backend/src/modules/teachers/routes/homeroom.routes.js#L6-L17) → [HomeroomService:13–49](../../backend/src/modules/teachers/services/homeroom.service.js#L13-L49) |
+| Điểm danh | [AttendancePage.jsx:33–93](../../frontend/src/components/teachers/AttendancePage.jsx#L33-L93) | `/api/attendance/*` | [Route:7–14](../../backend/src/modules/attendance/routes/attendance.routes.js#L7-L14) → [AttendanceService:15–112](../../backend/src/modules/attendance/services/attendance.service.js#L15-L112) |
+| Báo cáo | [Reports.jsx:56–64](../../frontend/src/components/management/Reports.jsx#L56-L64) | `/api/management/report` | [Route:8–10](../../backend/src/modules/reports/routes/report.routes.js#L8-L10) → [ReportService:28–58](../../backend/src/modules/reports/services/report.service.js#L28-L58) |
+| Excel báo cáo | Reports | `/api/management/excel` | [Route:10](../../backend/src/modules/reports/routes/report.routes.js#L10) → [ExportService:19–30](../../backend/src/modules/excel/services/export.service.js#L19-L30) |
 
 ## 3.3. Những phụ thuộc dễ bị bỏ sót
 
@@ -243,9 +243,9 @@ Vì vậy, khi sửa thuật toán chọn năm học hiện hành, cần kiểm 
 
 **Bằng chứng**
 
-- [auth.controller.js:58](../backend/src/modules/auth/controllers/auth.controller.js#L58)
-- [current-year.service.js:17–53](../backend/src/modules/academics/services/current-year.service.js#L17-L53)
-- [Quy tắc SY-BR-012 và 013](features/F2.1-school-years.md)
+- [auth.controller.js:58](../../backend/src/modules/auth/controllers/auth.controller.js#L58)
+- [current-year.service.js:17–53](../../backend/src/modules/academics/services/current-year.service.js#L17-L53)
+- [Quy tắc SY-BR-012 và 013](../features/F2.1-school-years.md)
 
 ### B. Trang chủ GVCN phụ thuộc báo cáo
 
@@ -256,7 +256,7 @@ Vì vậy, khi sửa thuật toán chọn năm học hiện hành, cần kiểm 
 
 Do đó, sửa component báo cáo có thể làm hỏng Trang chủ GVCN ngay cả khi người dùng không mở mục Báo cáo.
 
-**Bằng chứng:** [Dashboard.jsx:69–72](../frontend/src/Dashboard.jsx#L69-L72).
+**Bằng chứng:** [Dashboard.jsx:69–72](../../frontend/src/Dashboard.jsx#L69-L72).
 
 ### C. Nhập Excel phụ thuộc chức năng thêm hồ sơ
 
@@ -264,7 +264,7 @@ Do đó, sửa component báo cáo có thể làm hỏng Trang chủ GVCN ngay c
 
 Nếu sửa quy tắc mã học sinh, số điện thoại, email hoặc ngày sinh thì nhập Excel cũng có thể thay đổi hành vi.
 
-**Bằng chứng:** [import.service.js:2–6, 38–92](../backend/src/modules/excel/services/import.service.js#L2-L92).
+**Bằng chứng:** [import.service.js:2–6, 38–92](../../backend/src/modules/excel/services/import.service.js#L2-L92).
 
 ### D. Báo cáo phụ thuộc quyền điểm danh
 
@@ -279,9 +279,9 @@ Thay đổi quyền điểm danh có thể ảnh hưởng đồng thời đến:
 
 **Bằng chứng**
 
-- [report.service.js:28–44](../backend/src/modules/reports/services/report.service.js#L28-L44)
-- [report.repository.js:21–40](../backend/src/modules/reports/repositories/report.repository.js#L21-L40)
-- [Dashboard.jsx:69–72](../frontend/src/Dashboard.jsx#L69-L72)
+- [report.service.js:28–44](../../backend/src/modules/reports/services/report.service.js#L28-L44)
+- [report.repository.js:21–40](../../backend/src/modules/reports/repositories/report.repository.js#L21-L40)
+- [Dashboard.jsx:69–72](../../frontend/src/Dashboard.jsx#L69-L72)
 
 ### E. Điểm danh phụ thuộc ngược trở lại chuyển lớp
 
@@ -303,9 +303,9 @@ graph LR
 
 **Bằng chứng**
 
-- [enrollment.service.js:32–49](../backend/src/modules/students/services/enrollment.service.js#L32-L49)
-- [enrollment.repository.js:72–92](../backend/src/modules/students/repositories/enrollment.repository.js#L72-L92)
-- [attendance.repository.js:19–27](../backend/src/modules/attendance/repositories/attendance.repository.js#L19-L27)
+- [enrollment.service.js:32–49](../../backend/src/modules/students/services/enrollment.service.js#L32-L49)
+- [enrollment.repository.js:72–92](../../backend/src/modules/students/repositories/enrollment.repository.js#L72-L92)
+- [attendance.repository.js:19–27](../../backend/src/modules/attendance/repositories/attendance.repository.js#L19-L27)
 
 ---
 
@@ -332,7 +332,7 @@ graph LR
 | `CHI_TIET_DIEM_DANH` | Điểm danh | Chuyển lớp, chuyên cần, báo cáo, Excel |
 | `NHAT_KY_THAO_TAC` | Nhật ký | Truy vết thay đổi nghiệp vụ |
 
-**Nguồn:** [database/schema.sql:9–207](../database/schema.sql#L9-L207).
+**Nguồn:** [database/schema.sql:9–207](../../database/schema.sql#L9-L207).
 
 ## 4.2. Sơ đồ quan hệ dữ liệu nghiệp vụ cốt lõi
 
@@ -361,18 +361,18 @@ Sơ đồ trên giản lược các khóa ngoại ghép và nhóm bảng xác th
 
 | ID đề xuất | Ràng buộc | Nơi bảo vệ hiện tại |
 |---|---|---|
-| INV-01 | Tối đa một năm hiện hành | [schema.sql:74–88](../database/schema.sql#L74-L88) |
-| INV-02 | Học kỳ nằm trong năm và đúng thứ tự | [semester.service.js:16–35](../backend/src/modules/academics/services/semester.service.js#L16-L35) |
-| INV-03 | Mã lớp và tên lớp duy nhất trong năm | [classroom.repository.js:54–80](../backend/src/modules/academics/repositories/classroom.repository.js#L54-L80) |
-| INV-04 | Không làm mất lịch sử khi thay đổi năm | [academic-year.repository.js:13–53](../backend/src/modules/academics/repositories/academic-year.repository.js#L13-L53) |
-| INV-05 | Không tồn tại hai giai đoạn học chồng lấn của một học sinh | [enrollment.service.js:46–53](../backend/src/modules/students/services/enrollment.service.js#L46-L53) |
-| INV-06 | Không tồn tại hai phân công chồng lấn của cùng lớp | [homeroom.service.js:34–49](../backend/src/modules/teachers/services/homeroom.service.js#L34-L49) |
-| INV-07 | Một lớp chỉ có một buổi theo ngày và sáng/chiều | [schema.sql:172–188](../database/schema.sql#L172-L188) |
-| INV-08 | Một học sinh chỉ có một kết quả trong mỗi buổi | [schema.sql:189–204](../database/schema.sql#L189-L204) |
-| INV-09 | Chi tiết điểm danh phải khớp lớp, học sinh và lần xếp lớp | [schema.sql:189–204](../database/schema.sql#L189-L204) |
-| INV-10 | Chỉ chốt khi đủ kết quả hợp lệ | [attendance.service.js:91–102](../backend/src/modules/attendance/services/attendance.service.js#L91-L102) |
-| INV-11 | Báo cáo chuyên cần chỉ tính buổi `LOCKED` | [report.repository.js:21–40](../backend/src/modules/reports/repositories/report.repository.js#L21-L40) |
-| INV-12 | Các thay đổi liên quan phải thành công hoặc thất bại cùng nhau | [enrollment.repository.js:20–39](../backend/src/modules/students/repositories/enrollment.repository.js#L20-L39), [homeroom.repository.js:58–74](../backend/src/modules/teachers/repositories/homeroom.repository.js#L58-L74) |
+| INV-01 | Tối đa một năm hiện hành | [schema.sql:74–88](../../database/schema.sql#L74-L88) |
+| INV-02 | Học kỳ nằm trong năm và đúng thứ tự | [semester.service.js:16–35](../../backend/src/modules/academics/services/semester.service.js#L16-L35) |
+| INV-03 | Mã lớp và tên lớp duy nhất trong năm | [classroom.repository.js:54–80](../../backend/src/modules/academics/repositories/classroom.repository.js#L54-L80) |
+| INV-04 | Không làm mất lịch sử khi thay đổi năm | [academic-year.repository.js:13–53](../../backend/src/modules/academics/repositories/academic-year.repository.js#L13-L53) |
+| INV-05 | Không tồn tại hai giai đoạn học chồng lấn của một học sinh | [enrollment.service.js:46–53](../../backend/src/modules/students/services/enrollment.service.js#L46-L53) |
+| INV-06 | Không tồn tại hai phân công chồng lấn của cùng lớp | [homeroom.service.js:34–49](../../backend/src/modules/teachers/services/homeroom.service.js#L34-L49) |
+| INV-07 | Một lớp chỉ có một buổi theo ngày và sáng/chiều | [schema.sql:172–188](../../database/schema.sql#L172-L188) |
+| INV-08 | Một học sinh chỉ có một kết quả trong mỗi buổi | [schema.sql:189–204](../../database/schema.sql#L189-L204) |
+| INV-09 | Chi tiết điểm danh phải khớp lớp, học sinh và lần xếp lớp | [schema.sql:189–204](../../database/schema.sql#L189-L204) |
+| INV-10 | Chỉ chốt khi đủ kết quả hợp lệ | [attendance.service.js:91–102](../../backend/src/modules/attendance/services/attendance.service.js#L91-L102) |
+| INV-11 | Báo cáo chuyên cần chỉ tính buổi `LOCKED` | [report.repository.js:21–40](../../backend/src/modules/reports/repositories/report.repository.js#L21-L40) |
+| INV-12 | Các thay đổi liên quan phải thành công hoặc thất bại cùng nhau | [enrollment.repository.js:20–39](../../backend/src/modules/students/repositories/enrollment.repository.js#L20-L39), [homeroom.repository.js:58–74](../../backend/src/modules/teachers/repositories/homeroom.repository.js#L58-L74) |
 
 Các mã `INV-*` là đề xuất phục vụ quản lý phụ thuộc, chưa được thêm vào dự án.
 
@@ -413,10 +413,10 @@ graph TD
 
 **Bằng chứng**
 
-- [SY-BR-003 đến SY-BR-016](features/F2.1-school-years.md)
-- [AcademicYearsPage.jsx:165–173](../frontend/src/components/academic-years/AcademicYearsPage.jsx#L165-L173)
-- [academic-year.repository.js:69–121](../backend/src/modules/academics/repositories/academic-year.repository.js#L69-L121)
-- [school-years.spec.js:165–188](../tests/e2e/school-years.spec.js#L165-L188)
+- [SY-BR-003 đến SY-BR-016](../features/F2.1-school-years.md)
+- [AcademicYearsPage.jsx:165–173](../../frontend/src/components/academic-years/AcademicYearsPage.jsx#L165-L173)
+- [academic-year.repository.js:69–121](../../backend/src/modules/academics/repositories/academic-year.repository.js#L69-L121)
+- [school-years.spec.js:165–188](../../tests/e2e/school-years.spec.js#L165-L188)
 
 ### Ảnh hưởng khi sửa
 
@@ -449,9 +449,9 @@ Việc đổi năm hiện hành phải giữ nguyên toàn bộ liên kết dữ
 
 **Bằng chứng**
 
-- [current-year.service.js:17–42](../backend/src/modules/academics/services/current-year.service.js#L17-L42)
-- [schema.sql:74–88](../database/schema.sql#L74-L88)
-- [SY-BR-010 đến SY-BR-015](features/F2.1-school-years.md)
+- [current-year.service.js:17–42](../../backend/src/modules/academics/services/current-year.service.js#L17-L42)
+- [schema.sql:74–88](../../database/schema.sql#L74-L88)
+- [SY-BR-010 đến SY-BR-015](../features/F2.1-school-years.md)
 
 ---
 
@@ -487,10 +487,10 @@ Một hồ sơ học sinh có thể tồn tại độc lập với lớp. Quan h
 
 **Bằng chứng**
 
-- [EnrollmentDialog.jsx:21–73](../frontend/src/components/students/EnrollmentDialog.jsx#L21-L73)
-- [enrollment.service.js:16–53](../backend/src/modules/students/services/enrollment.service.js#L16-L53)
-- [student.repository.js:8–32](../backend/src/modules/students/repositories/student.repository.js#L8-L32)
-- [HS-BR-01 đến HS-BR-08](features/F3-students.md)
+- [EnrollmentDialog.jsx:21–73](../../frontend/src/components/students/EnrollmentDialog.jsx#L21-L73)
+- [enrollment.service.js:16–53](../../backend/src/modules/students/services/enrollment.service.js#L16-L53)
+- [student.repository.js:8–32](../../backend/src/modules/students/repositories/student.repository.js#L8-L32)
+- [HS-BR-01 đến HS-BR-08](../features/F3-students.md)
 
 ---
 
@@ -544,10 +544,10 @@ graph TD
 
 **Bằng chứng**
 
-- [enrollment.service.js:25–53](../backend/src/modules/students/services/enrollment.service.js#L25-L53)
-- [enrollment.repository.js:20–39](../backend/src/modules/students/repositories/enrollment.repository.js#L20-L39)
-- [enrollment.repository.js:72–95](../backend/src/modules/students/repositories/enrollment.repository.js#L72-L95)
-- [report.repository.js:27–32](../backend/src/modules/reports/repositories/report.repository.js#L27-L32)
+- [enrollment.service.js:25–53](../../backend/src/modules/students/services/enrollment.service.js#L25-L53)
+- [enrollment.repository.js:20–39](../../backend/src/modules/students/repositories/enrollment.repository.js#L20-L39)
+- [enrollment.repository.js:72–95](../../backend/src/modules/students/repositories/enrollment.repository.js#L72-L95)
+- [report.repository.js:27–32](../../backend/src/modules/reports/repositories/report.repository.js#L27-L32)
 
 ### Phạm vi hồi quy bắt buộc
 
@@ -608,12 +608,12 @@ Ví dụ, một GVCN cũ có thể có quyền xem dữ liệu thời kỳ mình
 
 **Bằng chứng**
 
-- [homeroom.service.js:28–49](../backend/src/modules/teachers/services/homeroom.service.js#L28-L49)
-- [homeroom.repository.js:58–74](../backend/src/modules/teachers/repositories/homeroom.repository.js#L58-L74)
-- [attendance.repository.js:7–36](../backend/src/modules/attendance/repositories/attendance.repository.js#L7-L36)
-- [attendance.service.js:40–44](../backend/src/modules/attendance/services/attendance.service.js#L40-L44)
-- [report.repository.js:34–38](../backend/src/modules/reports/repositories/report.repository.js#L34-L38)
-- [PC-BR-01 đến PC-BR-06](features/F4.2-homeroom.md)
+- [homeroom.service.js:28–49](../../backend/src/modules/teachers/services/homeroom.service.js#L28-L49)
+- [homeroom.repository.js:58–74](../../backend/src/modules/teachers/repositories/homeroom.repository.js#L58-L74)
+- [attendance.repository.js:7–36](../../backend/src/modules/attendance/repositories/attendance.repository.js#L7-L36)
+- [attendance.service.js:40–44](../../backend/src/modules/attendance/services/attendance.service.js#L40-L44)
+- [report.repository.js:34–38](../../backend/src/modules/reports/repositories/report.repository.js#L34-L38)
+- [PC-BR-01 đến PC-BR-06](../features/F4.2-homeroom.md)
 
 Đây là nhóm ca hồi quy cần kiểm tra kỹ mỗi khi sửa phân công hoặc phân quyền.
 
@@ -651,10 +651,10 @@ Sơ đồ mô tả các trạng thái và hành vi được xử lý trong Servi
 
 **Bằng chứng**
 
-- [school-records.js:25–38](../frontend/src/api/school-records.js#L25-L38)
-- [attendance.routes.js:7–14](../backend/src/modules/attendance/routes/attendance.routes.js#L7-L14)
-- [attendance.service.js:51–112](../backend/src/modules/attendance/services/attendance.service.js#L51-L112)
-- [DD-BR-01 đến DD-BR-08](features/F5-attendance.md)
+- [school-records.js:25–38](../../frontend/src/api/school-records.js#L25-L38)
+- [attendance.routes.js:7–14](../../backend/src/modules/attendance/routes/attendance.routes.js#L7-L14)
+- [attendance.service.js:51–112](../../backend/src/modules/attendance/services/attendance.service.js#L51-L112)
+- [DD-BR-01 đến DD-BR-08](../features/F5-attendance.md)
 
 ### Ảnh hưởng khi trạng thái thay đổi
 
@@ -669,10 +669,10 @@ Sơ đồ mô tả các trạng thái và hành vi được xử lý trong Servi
 
 **Nguồn**
 
-- [report.repository.js:21–40](../backend/src/modules/reports/repositories/report.repository.js#L21-L40)
-- [notification.repository.js:12–27](../backend/src/modules/notifications/repositories/notification.repository.js#L12-L27)
-- [dashboard.repository.js:38–54](../backend/src/modules/dashboard/repositories/dashboard.repository.js#L38-L54)
-- [enrollment.repository.js:72–92](../backend/src/modules/students/repositories/enrollment.repository.js#L72-L92)
+- [report.repository.js:21–40](../../backend/src/modules/reports/repositories/report.repository.js#L21-L40)
+- [notification.repository.js:12–27](../../backend/src/modules/notifications/repositories/notification.repository.js#L12-L27)
+- [dashboard.repository.js:38–54](../../backend/src/modules/dashboard/repositories/dashboard.repository.js#L38-L54)
+- [enrollment.repository.js:72–92](../../backend/src/modules/students/repositories/enrollment.repository.js#L72-L92)
 
 **Hệ quả:** Khi Admin mở khóa một buổi, cần kiểm tra số liệu báo cáo có được tính lại đúng hay không, vì buổi đó đã quay về `OPEN`.
 
@@ -711,10 +711,10 @@ Một điểm tốt trong thiết kế hiện tại là API Excel báo cáo gọ
 
 **Bằng chứng**
 
-- [report.routes.js:8–10](../backend/src/modules/reports/routes/report.routes.js#L8-L10)
-- [report.service.js:28–58](../backend/src/modules/reports/services/report.service.js#L28-L58)
-- [report.repository.js:5–40](../backend/src/modules/reports/repositories/report.repository.js#L5-L40)
-- [export.service.js:19–30](../backend/src/modules/excel/services/export.service.js#L19-L30)
+- [report.routes.js:8–10](../../backend/src/modules/reports/routes/report.routes.js#L8-L10)
+- [report.service.js:28–58](../../backend/src/modules/reports/services/report.service.js#L28-L58)
+- [report.repository.js:5–40](../../backend/src/modules/reports/repositories/report.repository.js#L5-L40)
+- [export.service.js:19–30](../../backend/src/modules/excel/services/export.service.js#L19-L30)
 
 ---
 
@@ -736,16 +736,16 @@ Tệp Excel
 
 Quy tắc quan trọng là khi còn dòng lỗi, hệ thống không thực hiện nhập một phần trong đường xử lý hiện tại.
 
-**Bằng chứng:** [import.service.js:38–92](../backend/src/modules/excel/services/import.service.js#L38-L92).
+**Bằng chứng:** [import.service.js:38–92](../../backend/src/modules/excel/services/import.service.js#L38-L92).
 
 ### Xuất Excel
 
 | Loại Excel | Phụ thuộc nghiệp vụ | Bằng chứng |
 |---|---|---|
-| Danh sách lớp | Năm, ngày xem, khối, GVCN, từ khóa | [classroom-export.service.js:5–14](../backend/src/modules/excel/services/classroom-export.service.js#L5-L14) |
-| Danh sách học sinh | Hồ sơ, năm, lớp, trạng thái, tìm kiếm | [student.routes.js:26–28](../backend/src/modules/students/routes/student.routes.js#L26-L28) |
-| Phân công chủ nhiệm | Lớp và giai đoạn phân công | [management.routes.js:17](../backend/src/modules/management.routes.js#L17) |
-| Báo cáo chuyên cần | Kết quả tổng hợp và quyền truy cập | [report.routes.js:8–10](../backend/src/modules/reports/routes/report.routes.js#L8-L10) |
+| Danh sách lớp | Năm, ngày xem, khối, GVCN, từ khóa | [classroom-export.service.js:5–14](../../backend/src/modules/excel/services/classroom-export.service.js#L5-L14) |
+| Danh sách học sinh | Hồ sơ, năm, lớp, trạng thái, tìm kiếm | [student.routes.js:26–28](../../backend/src/modules/students/routes/student.routes.js#L26-L28) |
+| Phân công chủ nhiệm | Lớp và giai đoạn phân công | [management.routes.js:17](../../backend/src/modules/management.routes.js#L17) |
+| Báo cáo chuyên cần | Kết quả tổng hợp và quyền truy cập | [report.routes.js:8–10](../../backend/src/modules/reports/routes/report.routes.js#L8-L10) |
 
 ### Yêu cầu hồi quy chung cho Excel
 
@@ -781,16 +781,16 @@ Bảng dưới đây tổng hợp các quy tắc có ảnh hưởng liên module
 
 ### Nguồn quy tắc chính thức
 
-- [F2.1 – Business Rules:28–49](features/F2.1-school-years.md)
-- [F2.3 – Business Rules:7–21](features/F2.3-classrooms.md)
-- [F3 – Business Rules:5–12](features/F3-students.md)
-- [F4.1 – Business Rules:5–10](features/F4.1-teachers.md)
-- [F4.2 – Business Rules:5–10](features/F4.2-homeroom.md)
-- [F5.1 – Business Rules:5–12](features/F5-attendance.md)
+- [F2.1 – Business Rules:28–49](../features/F2.1-school-years.md)
+- [F2.3 – Business Rules:7–21](../features/F2.3-classrooms.md)
+- [F3 – Business Rules:5–12](../features/F3-students.md)
+- [F4.1 – Business Rules:5–10](../features/F4.1-teachers.md)
+- [F4.2 – Business Rules:5–10](../features/F4.2-homeroom.md)
+- [F5.1 – Business Rules:5–12](../features/F5-attendance.md)
 
 ## 6.1. Quy tắc thời gian dùng chung
 
-Đây là phần mình đánh giá cần được ưu tiên ghi rõ trong tài liệu phụ thuộc.
+
 
 | Đối tượng | Quy ước |
 |---|---|
@@ -815,9 +815,9 @@ Nếu thay nhầm `<` thành `<=`, học sinh hoặc GVCN có thể xuất hiệ
 
 **Bằng chứng**
 
-- [attendance.repository.js:12–34](../backend/src/modules/attendance/repositories/attendance.repository.js#L12-L34)
-- [report.repository.js:28–38](../backend/src/modules/reports/repositories/report.repository.js#L28-L38)
-- [notification.repository.js:18–25](../backend/src/modules/notifications/repositories/notification.repository.js#L18-L25)
+- [attendance.repository.js:12–34](../../backend/src/modules/attendance/repositories/attendance.repository.js#L12-L34)
+- [report.repository.js:28–38](../../backend/src/modules/reports/repositories/report.repository.js#L28-L38)
+- [notification.repository.js:18–25](../../backend/src/modules/notifications/repositories/notification.repository.js#L18-L25)
 
 ---
 
@@ -827,8 +827,8 @@ Nếu thay nhầm `<` thành `<=`, học sinh hoặc GVCN có thể xuất hiệ
 
 | Ký hiệu | Ý nghĩa |
 |---|---|
-| 🔴 | Hồi quy bắt buộc khi thay đổi nghiệp vụ hoặc dữ liệu nguồn |
-| 🟠 | Hồi quy khi thay đổi ảnh hưởng đường xử lý tương ứng |
+| BB | Hồi quy bắt buộc khi thay đổi nghiệp vụ hoặc dữ liệu nguồn |
+| ĐK | Hồi quy khi thay đổi ảnh hưởng đường xử lý tương ứng |
 | — | Chưa xác định phụ thuộc đáng kể trong phạm vi khảo sát |
 
 Viết tắt:
@@ -852,18 +852,18 @@ Viết tắt:
 
 | Sửa ↓ / Kiểm tra → | NH | LH | HS | XL | GV | PC | DD | BC | DB | EX | PQ | NK |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **NH** | 🔴 | 🔴 | 🔴 | 🔴 | — | 🔴 | 🔴 | 🔴 | 🔴 | 🔴 | 🟠 | 🔴 |
-| **LH** | 🔴 | 🔴 | 🟠 | 🔴 | — | 🔴 | 🔴 | 🔴 | 🔴 | 🔴 | 🟠 | 🔴 |
-| **HS** | — | 🟠 | 🔴 | 🔴 | — | — | 🔴 | 🔴 | 🔴 | 🔴 | 🟠 | 🟠 |
-| **XL** | 🔴 | 🔴 | 🔴 | 🔴 | — | 🟠 | 🔴 | 🔴 | 🔴 | 🔴 | 🟠 | 🔴 |
-| **GV** | — | 🔴 | — | — | 🔴 | 🔴 | 🟠 | 🟠 | 🟠 | 🔴 | 🔴 | 🟠 |
-| **PC** | 🔴 | 🔴 | 🟠 | — | 🔴 | 🔴 | 🔴 | 🔴 | 🔴 | 🔴 | 🔴 | 🔴 |
-| **DD** | 🔴 | 🔴 | 🟠 | 🔴 | — | 🔴 | 🔴 | 🔴 | 🔴 | 🔴 | 🔴 | 🔴 |
-| **BC** | 🟠 | 🟠 | 🟠 | 🟠 | — | 🔴 | 🔴 | 🔴 | 🔴 | 🔴 | 🔴 | — |
-| **DB** | 🟠 | 🟠 | 🟠 | 🟠 | 🟠 | 🟠 | 🔴 | 🟠 | 🔴 | — | 🔴 | — |
-| **EX** | 🟠 | 🔴 | 🔴 | 🟠 | 🔴 | 🔴 | 🟠 | 🔴 | — | 🔴 | 🔴 | 🟠 |
-| **PQ** | 🔴 | 🔴 | 🔴 | 🔴 | 🔴 | 🔴 | 🔴 | 🔴 | 🔴 | 🔴 | 🔴 | 🔴 |
-| **NK** | 🟠 | 🟠 | — | 🟠 | — | 🟠 | 🟠 | — | — | 🟠 | 🔴 | 🔴 |
+| **NH** | BB | BB | BB | BB | — | BB | BB | BB | BB | BB | ĐK | BB |
+| **LH** | BB | BB | ĐK | BB | — | BB | BB | BB | BB | BB | ĐK | BB |
+| **HS** | — | ĐK | BB | BB | — | — | BB | BB | BB | BB | ĐK | ĐK |
+| **XL** | BB | BB | BB | BB | — | ĐK | BB | BB | BB | BB | ĐK | BB |
+| **GV** | — | BB | — | — | BB | BB | ĐK | ĐK | ĐK | BB | BB | ĐK |
+| **PC** | BB | BB | ĐK | — | BB | BB | BB | BB | BB | BB | BB | BB |
+| **DD** | BB | BB | ĐK | BB | — | BB | BB | BB | BB | BB | BB | BB |
+| **BC** | ĐK | ĐK | ĐK | ĐK | — | BB | BB | BB | BB | BB | BB | — |
+| **DB** | ĐK | ĐK | ĐK | ĐK | ĐK | ĐK | BB | ĐK | BB | — | BB | — |
+| **EX** | ĐK | BB | BB | ĐK | BB | BB | ĐK | BB | — | BB | BB | ĐK |
+| **PQ** | BB | BB | BB | BB | BB | BB | BB | BB | BB | BB | BB | BB |
+| **NK** | ĐK | ĐK | — | ĐK | — | ĐK | ĐK | — | — | ĐK | BB | BB |
 
 Đây là **ma trận đề xuất dựa trên mức độ ảnh hưởng**, chưa phải kết quả kiểm thử.
 
@@ -900,7 +900,7 @@ Nếu chỉ sửa CSS, chính tả hoặc bố cục cục bộ, phạm vi kiể
 
 # 8. Bộ kịch bản hồi quy xuyên chức năng ưu tiên cao
 
-Mình đề xuất tạo một bộ ca hồi quy nghiệp vụ trên cùng tập dữ liệu để phát hiện lỗi liên module.
+Đề xuất tạo một bộ ca hồi quy nghiệp vụ trên cùng tập dữ liệu để phát hiện lỗi liên module.
 
 ## 8.1. Dữ liệu giả lập đề xuất
 
@@ -952,7 +952,7 @@ Một số tình huống đã có bằng chứng lịch sử hoặc bài kiểm 
 
 # 9. Đối chiếu với `overview.md`
 
-Mình sử dụng [overview.md ở thư mục gốc](https://github.com/ThienNguyen62/project1-hust/blob/3e31c7dcbc3aca79e48bf63223dc13d41c606df0/overview.md), là báo cáo đánh giá ngày 19/12/2026.
+Nguồn đối chiếu là [overview.md ở thư mục gốc](https://github.com/ThienNguyen62/project1-hust/blob/3e31c7dcbc3aca79e48bf63223dc13d41c606df0/overview.md), là báo cáo đánh giá ngày 19/12/2026.
 
 ## 9.1. Lỗi hoặc hành vi bất lợi đã có bằng chứng tái hiện
 
@@ -978,8 +978,8 @@ Cơ chế bảo vệ khi thay đổi phạm vi nội bộ màn hình chưa bao p
 **Bằng chứng**
 
 - [overview.md:39–49](https://github.com/ThienNguyen62/project1-hust/blob/3e31c7dcbc3aca79e48bf63223dc13d41c606df0/overview.md#L39-L49)
-- [Dashboard.jsx:68–89](../frontend/src/Dashboard.jsx#L68-L89)
-- [AttendancePage.jsx:33–93](../frontend/src/components/teachers/AttendancePage.jsx#L33-L93)
+- [Dashboard.jsx:68–89](../../frontend/src/Dashboard.jsx#L68-L89)
+- [AttendancePage.jsx:33–93](../../frontend/src/components/teachers/AttendancePage.jsx#L33-L93)
 
 **Phạm vi cần kiểm tra khi sửa**
 
@@ -1013,9 +1013,9 @@ Lỗi ảnh hưởng đồng thời web và Excel.
 **Bằng chứng**
 
 - [overview.md:65–71](https://github.com/ThienNguyen62/project1-hust/blob/3e31c7dcbc3aca79e48bf63223dc13d41c606df0/overview.md#L65-L71)
-- [teacher.service.js:21–33](../backend/src/modules/teachers/services/teacher.service.js#L21-L33)
-- [ClassroomsPage.jsx:91–122](../frontend/src/components/classrooms/ClassroomsPage.jsx#L91-L122)
-- [classroom-export.service.js:5–14](../backend/src/modules/excel/services/classroom-export.service.js#L5-L14)
+- [teacher.service.js:21–33](../../backend/src/modules/teachers/services/teacher.service.js#L21-L33)
+- [ClassroomsPage.jsx:91–122](../../frontend/src/components/classrooms/ClassroomsPage.jsx#L91-L122)
+- [classroom-export.service.js:5–14](../../backend/src/modules/excel/services/classroom-export.service.js#L5-L14)
 
 **Hướng xử lý đề xuất:** Tách trạng thái chưa phân công khỏi định danh giáo viên, ưu tiên sử dụng `teacherId` và một điều kiện riêng cho trạng thái phân công.
 
@@ -1034,8 +1034,8 @@ Khi danh sách giao thực tế bị thu hẹp, xác nhận cũ vẫn có thể 
 **Bằng chứng**
 
 - [overview.md:73–79](https://github.com/ThienNguyen62/project1-hust/blob/3e31c7dcbc3aca79e48bf63223dc13d41c606df0/overview.md#L73-L79)
-- [academic-year.repository.js:75–87](../backend/src/modules/academics/repositories/academic-year.repository.js#L75-L87)
-- [SY-BR-005](features/F2.1-school-years.md)
+- [academic-year.repository.js:75–87](../../backend/src/modules/academics/repositories/academic-year.repository.js#L75-L87)
+- [SY-BR-005](../features/F2.1-school-years.md)
 
 **Giới hạn bằng chứng:** Đã kiểm tra bằng kết nối giả trong đợt đánh giá trước. Chưa có căn cứ kết luận hệ thống cho phép lưu một năm giao mới chưa được xác nhận.
 
@@ -1045,15 +1045,15 @@ Khi danh sách giao thực tế bị thu hẹp, xác nhận cũ vẫn có thể 
 
 | ID | Rủi ro | Tác động | Bằng chứng |
 |---|---|---|---|
-| RISK-01 | Hai Admin cùng sửa hồ sơ | Có thể ghi đè thay đổi của nhau | [student.repository.js:62–82](../backend/src/modules/students/repositories/student.repository.js#L62-L82), [teacher.repository.js:18–42](../backend/src/modules/teachers/repositories/teacher.repository.js#L18-L42) |
-| RISK-02 | Ràng buộc tên lớp chủ yếu nằm ở Repository | Đường ghi mới có thể tạo tên trùng | [classroom.repository.js:54–80](../backend/src/modules/academics/repositories/classroom.repository.js#L54-L80), [schema.sql:107–118](../database/schema.sql#L107-L118) |
-| RISK-03 | Nhiều lớp điểm danh đồng thời khóa cùng năm | Có thể tăng thời gian chờ | [attendance.repository.js:49–69](../backend/src/modules/attendance/repositories/attendance.repository.js#L49-L69) |
-| RISK-04 | Ghi lần lượt từng kết quả và nhật ký | Có thể tăng thời gian lưu lớp đông | [attendance.service.js:78–85](../backend/src/modules/attendance/services/attendance.service.js#L78-L85) |
-| RISK-05 | Phân trang học sinh phía frontend | Tải nhiều dữ liệu khi trường lớn | [student.repository.js:8–32](../backend/src/modules/students/repositories/student.repository.js#L8-L32), [PaginatedTable.jsx:1–28](../frontend/src/components/shared/PaginatedTable.jsx#L1-L28) |
-| RISK-06 | Xây dựng Excel chuyên cần trong bộ nhớ | Có thể tiêu thụ nhiều RAM | [export.service.js:19–30](../backend/src/modules/excel/services/export.service.js#L19-L30) |
-| RISK-07 | Điều hướng phụ thuộc thứ tự menu | Đổi thứ tự có thể mở sai màn hình | [Dashboard.jsx:68–89](../frontend/src/Dashboard.jsx#L68-L89) |
-| RISK-08 | Import sử dụng repository giả để gọi `save()` | Thay đổi Service có thể làm hỏng xem trước Excel | [import.service.js:38–72](../backend/src/modules/excel/services/import.service.js#L38-L72) |
-| RISK-09 | Quy tắc hiệu lực thời gian xuất hiện ở nhiều truy vấn | Có thể sai lệch giữa điểm danh, báo cáo và thông báo | [AttendanceRepository:7–36](../backend/src/modules/attendance/repositories/attendance.repository.js#L7-L36), [ReportRepository:21–40](../backend/src/modules/reports/repositories/report.repository.js#L21-L40) |
+| RISK-01 | Hai Admin cùng sửa hồ sơ | Có thể ghi đè thay đổi của nhau | [student.repository.js:62–82](../../backend/src/modules/students/repositories/student.repository.js#L62-L82), [teacher.repository.js:18–42](../../backend/src/modules/teachers/repositories/teacher.repository.js#L18-L42) |
+| RISK-02 | Ràng buộc tên lớp chủ yếu nằm ở Repository | Đường ghi mới có thể tạo tên trùng | [classroom.repository.js:54–80](../../backend/src/modules/academics/repositories/classroom.repository.js#L54-L80), [schema.sql:107–118](../../database/schema.sql#L107-L118) |
+| RISK-03 | Nhiều lớp điểm danh đồng thời khóa cùng năm | Có thể tăng thời gian chờ | [attendance.repository.js:49–69](../../backend/src/modules/attendance/repositories/attendance.repository.js#L49-L69) |
+| RISK-04 | Ghi lần lượt từng kết quả và nhật ký | Có thể tăng thời gian lưu lớp đông | [attendance.service.js:78–85](../../backend/src/modules/attendance/services/attendance.service.js#L78-L85) |
+| RISK-05 | Phân trang học sinh phía frontend | Tải nhiều dữ liệu khi trường lớn | [student.repository.js:8–32](../../backend/src/modules/students/repositories/student.repository.js#L8-L32), [PaginatedTable.jsx:1–28](../../frontend/src/components/shared/PaginatedTable.jsx#L1-L28) |
+| RISK-06 | Xây dựng Excel chuyên cần trong bộ nhớ | Có thể tiêu thụ nhiều RAM | [export.service.js:19–30](../../backend/src/modules/excel/services/export.service.js#L19-L30) |
+| RISK-07 | Điều hướng phụ thuộc thứ tự menu | Đổi thứ tự có thể mở sai màn hình | [Dashboard.jsx:68–89](../../frontend/src/Dashboard.jsx#L68-L89) |
+| RISK-08 | Import sử dụng repository giả để gọi `save()` | Thay đổi Service có thể làm hỏng xem trước Excel | [import.service.js:38–72](../../backend/src/modules/excel/services/import.service.js#L38-L72) |
+| RISK-09 | Quy tắc hiệu lực thời gian xuất hiện ở nhiều truy vấn | Có thể sai lệch giữa điểm danh, báo cáo và thông báo | [AttendanceRepository:7–36](../../backend/src/modules/attendance/repositories/attendance.repository.js#L7-L36), [ReportRepository:21–40](../../backend/src/modules/reports/repositories/report.repository.js#L21-L40) |
 
 Các rủi ro trên chưa được tái hiện đầy đủ bằng kiểm thử đồng thời hoặc đo tải. Chưa nên ghi nhận là lỗi thực tế.
 
@@ -1077,9 +1077,9 @@ Nếu dữ liệu đó được lưu thật, có thể xảy ra các hệ quả:
 **Bằng chứng**
 
 - [overview.md:51–63](https://github.com/ThienNguyen62/project1-hust/blob/3e31c7dcbc3aca79e48bf63223dc13d41c606df0/overview.md#L51-L63)
-- [attendance.service.js:15–46](../backend/src/modules/attendance/services/attendance.service.js#L15-L46)
-- [dashboard.repository.js:42–54](../backend/src/modules/dashboard/repositories/dashboard.repository.js#L42-L54)
-- [enrollment.repository.js:72–92](../backend/src/modules/students/repositories/enrollment.repository.js#L72-L92)
+- [attendance.service.js:15–46](../../backend/src/modules/attendance/services/attendance.service.js#L15-L46)
+- [dashboard.repository.js:42–54](../../backend/src/modules/dashboard/repositories/dashboard.repository.js#L42-L54)
+- [enrollment.repository.js:72–92](../../backend/src/modules/students/repositories/enrollment.repository.js#L72-L92)
 
 | Phương án | Hệ quả |
 |---|---|
@@ -1110,8 +1110,8 @@ Hai cách tính phục vụ hai mục đích khác nhau.
 **Bằng chứng**
 
 - [overview.md:35](https://github.com/ThienNguyen62/project1-hust/blob/3e31c7dcbc3aca79e48bf63223dc13d41c606df0/overview.md#L35)
-- [dashboard.repository.js:27–34](../backend/src/modules/dashboard/repositories/dashboard.repository.js#L27-L34)
-- [student.repository.js:8–31](../backend/src/modules/students/repositories/student.repository.js#L8-L31)
+- [dashboard.repository.js:27–34](../../backend/src/modules/dashboard/repositories/dashboard.repository.js#L27-L34)
+- [student.repository.js:8–31](../../backend/src/modules/students/repositories/student.repository.js#L8-L31)
 
 ### DEC-03 — Phạm vi quyền xem thông tin học sinh
 
@@ -1123,8 +1123,8 @@ Cần thống nhất thông tin tối thiểu được phép xem ở từng màn
 
 **Bằng chứng**
 
-- [student.routes.js:16–26](../backend/src/modules/students/routes/student.routes.js#L16-L26)
-- [attendance.routes.js:7–14](../backend/src/modules/attendance/routes/attendance.routes.js#L7-L14)
+- [student.routes.js:16–26](../../backend/src/modules/students/routes/student.routes.js#L16-L26)
+- [attendance.routes.js:7–14](../../backend/src/modules/attendance/routes/attendance.routes.js#L7-L14)
 - [overview.md:119–123](https://github.com/ThienNguyen62/project1-hust/blob/3e31c7dcbc3aca79e48bf63223dc13d41c606df0/overview.md#L119-L123)
 
 ### DEC-04 — Bảo vệ bản nháp khi rời màn hình
@@ -1148,7 +1148,7 @@ Nên thống nhất một trong các chính sách sau:
 - Phát hiện phiên bản cũ và yêu cầu tải lại.
 - Cho phép đối chiếu và hợp nhất thay đổi.
 
-Mình đề xuất phát hiện phiên bản cũ và yêu cầu tải lại đối với hồ sơ học sinh, giáo viên. Đây vẫn là đề xuất nghiệp vụ và kỹ thuật.
+Đề xuất phát hiện phiên bản cũ và yêu cầu tải lại đối với hồ sơ học sinh, giáo viên. Đây vẫn là đề xuất nghiệp vụ và kỹ thuật.
 
 ---
 
@@ -1193,12 +1193,12 @@ tests/
 
 **Bằng chứng**
 
-- [tests/unit/](../tests/unit/)
-- [tests/integration/](../tests/integration/)
-- [tests/e2e/](../tests/e2e/)
-- [students.test.js:8](../tests/integration/students.test.js#L8)
-- [students.spec.js:3](../tests/e2e/students.spec.js#L3)
-- [classrooms.spec.js:3–70](../tests/e2e/classrooms.spec.js#L3-L70)
+- [tests/unit/](../../tests/unit/)
+- [tests/integration/](../../tests/integration/)
+- [tests/e2e/](../../tests/e2e/)
+- [students.test.js:8](../../tests/integration/students.test.js#L8)
+- [students.spec.js:3](../../tests/e2e/students.spec.js#L3)
+- [classrooms.spec.js:3–70](../../tests/e2e/classrooms.spec.js#L3-L70)
 
 ## 10.2. Kết quả kiểm thử lịch sử
 
@@ -1219,11 +1219,11 @@ Theo [overview.md:139–158](https://github.com/ThienNguyen62/project1-hust/blob
 
 Ngoài ra, tài liệu lịch sử ghi nhận 86 ca nghiệp vụ năm học và 16 ca lớp học. Các con số này thuộc mốc kiểm thử khác, không cộng trực tiếp với 18 bài Unit.
 
-**Trong phiên khảo sát hiện tại, mình chưa chạy lại các kết quả trên.**
+**Các kết quả trên chưa được chạy lại trong đợt khảo sát.**
 
 ## 10.3. Khoảng trống kiểm thử lớn nhất
 
-Mình đánh giá dự án đang thiếu nhất **kiểm thử liên chức năng có dữ liệu lịch sử thay đổi theo thời gian**.
+Khoảng trống tại thời điểm khảo sát là **kiểm thử liên chức năng có dữ liệu lịch sử thay đổi theo thời gian**.
 
 Ví dụ, kiểm thử từng chức năng riêng lẻ có thể đều đạt:
 
@@ -1239,253 +1239,6 @@ Các bài kiểm thử giao dịch và lịch sử xuyên module sẽ kiểm tra
 
 ---
 
-# 11. Đề xuất cấu trúc tài liệu `documentation/dependencies/`
-
-Mình đồng ý với phương án ba file mà bạn đưa ra. Số lượng này hợp lý và có thể sử dụng lâu dài mà không làm hệ thống tài liệu trở nên quá phân tán.
-
-```text
-documentation/
-├── README.md
-├── status.md
-├── database.md
-│
-├── features/
-│   ├── F2.1-school-years/
-│   ├── F2.3-classrooms/
-│   ├── F3.1-students/
-│   ├── F4.1-teachers/
-│   ├── F4.2-homeroom/
-│   └── F5.1-attendance/
-│
-├── dependencies/
-│   ├── module-dependencies.md
-│   ├── business-flows.md
-│   └── regression-matrix.md
-│
-├── testing/
-│   └── test-matrix.md
-│
-└── note/
-```
-
-## 11.1. `module-dependencies.md`
-
-**Mục tiêu:** Trả lời câu hỏi khi sửa một module thì module nào có thể bị ảnh hưởng và liên kết đó nằm ở đâu.
-
-### Mục lục đề xuất
-
-```markdown
-# Quan hệ phụ thuộc giữa các module
-
-## 1. Mục đích và phạm vi
-## 2. Quy ước đọc sơ đồ
-## 3. Danh sách module nghiệp vụ
-## 4. Sơ đồ phụ thuộc tổng thể
-## 5. Phụ thuộc theo từng module
-### 5.1. Xác thực và phân quyền
-### 5.2. Năm học
-### 5.3. Học kỳ
-### 5.4. Lớp học
-### 5.5. Hồ sơ học sinh
-### 5.6. Xếp lớp và chuyển lớp
-### 5.7. Giáo viên
-### 5.8. Phân công chủ nhiệm
-### 5.9. Điểm danh
-### 5.10. Báo cáo
-### 5.11. Excel
-### 5.12. Dashboard và thông báo
-### 5.13. Nhật ký
-
-## 6. Ma trận dữ liệu dùng chung
-## 7. Ràng buộc dữ liệu liên module
-## 8. Phụ thuộc component và API dùng chung
-## 9. Rủi ro và điểm cần lưu ý
-```
-
-### Mẫu nội dung cho từng module
-
-Ví dụ mục Điểm danh.
-
-| Thuộc tính | Nội dung |
-|---|---|
-| Module | F5.1 Điểm danh |
-| Phụ thuộc trực tiếp | Năm học, lớp, học sinh, xếp lớp, phân công, quyền |
-| Chức năng phụ thuộc vào module | Báo cáo, Excel, Dashboard, thông báo, chuyển lớp |
-| Dữ liệu đọc | `NAM_HOC`, `LOP_HOC`, `XEP_LOP`, `PHAN_CONG_CHU_NHIEM`, `HOC_SINH` |
-| Dữ liệu ghi | `BUOI_DIEM_DANH`, `CHI_TIET_DIEM_DANH`, `NHAT_KY_THAO_TAC` |
-| API | `/api/attendance/*` |
-| Quy tắc | DD-BR-01–08 |
-| Luồng nghiệp vụ | FLOW-04, FLOW-05, FLOW-06, FLOW-07 |
-| Hồi quy | REG-10, REG-12–16, REG-19 |
-| Bằng chứng | Liên kết đến Route, Service, Repository, Component |
-
-Tài liệu này sẽ là nơi AI và lập trình viên đọc trước khi xác định phạm vi ảnh hưởng của một thay đổi.
-
----
-
-## 11.2. `business-flows.md`
-
-**Mục tiêu:** Mô tả cách các module phối hợp để hoàn thành một nghiệp vụ xuyên suốt.
-
-### Mục lục đề xuất
-
-```markdown
-# Luồng nghiệp vụ xuyên chức năng
-
-## 1. Quy ước thời gian và dữ liệu lịch sử
-
-## 2. FLOW-01 Khởi tạo năm học
-
-## 3. FLOW-02 Thay đổi năm hiện hành
-
-## 4. FLOW-03 Tạo lớp và xếp học sinh
-
-## 5. FLOW-04 Chuyển lớp
-
-## 6. FLOW-05 Phân công và thay GVCN
-
-## 7. FLOW-06 Điểm danh và chốt buổi
-
-## 8. FLOW-07 Báo cáo chuyên cần
-
-## 9. FLOW-08 Nhập và xuất Excel
-
-## 10. FLOW-09 Đăng nhập và xác định quyền
-
-## 11. FLOW-10 Dashboard và thông báo
-
-## 12. Các quyết định nghiệp vụ còn mở
-```
-
-Mỗi luồng nên sử dụng chung cấu trúc:
-
-```markdown
-### Mục tiêu
-### Tác nhân
-### Điều kiện bắt đầu
-### Module tham gia
-### Dữ liệu đầu vào
-### Sơ đồ Mermaid
-### Luồng xử lý chính
-### Luồng ngoại lệ
-### Thay đổi dữ liệu
-### Ràng buộc giao dịch
-### Quy tắc nghiệp vụ liên quan
-### Ảnh hưởng đến chức năng khác
-### Ca kiểm thử hồi quy liên quan
-### Bằng chứng mã nguồn
-```
-
-File này cũng có thể phục vụ trực tiếp cho phần phân tích và thiết kế trong báo cáo Project I.
-
----
-
-## 11.3. `regression-matrix.md`
-
-**Mục tiêu:** Trả lời câu hỏi sau khi sửa chức năng A thì phải kiểm tra lại những gì.
-
-### Mục lục đề xuất
-
-```markdown
-# Ma trận kiểm thử hồi quy
-
-## 1. Mục đích
-## 2. Quy ước mức độ ảnh hưởng
-## 3. Ma trận hồi quy tổng thể
-## 4. Ma trận chi tiết theo loại thay đổi
-## 5. Bộ ca kiểm thử xuyên chức năng
-## 6. Bộ dữ liệu kiểm thử đề xuất
-## 7. Phân loại Unit, Integration, E2E và thủ công
-## 8. Ánh xạ đến bài kiểm thử tự động
-## 9. Khoảng trống kiểm thử
-## 10. Điều kiện hoàn thành hồi quy
-```
-
-### Mẫu bản ghi hồi quy
-
-| Trường | Ví dụ |
-|---|---|
-| ID | REG-10 |
-| Chức năng thay đổi | Chuyển lớp |
-| Phạm vi ảnh hưởng | Lớp học, học sinh, điểm danh, báo cáo |
-| Lý do | Thay đổi khoảng hiệu lực của `XEP_LOP` |
-| Business Rule | HS-BR-06–08, DD-BR-01 |
-| Business Flow | FLOW-04 |
-| Test Case | CROSS-06, CROSS-07 |
-| Test Level | Integration, E2E |
-| Mức ưu tiên | P0 |
-| Bài kiểm thử | Liên kết đến file khi có |
-| Kết quả | Liên kết đến bằng chứng kiểm thử |
-
----
-
-## 11.4. Phân biệt `regression-matrix.md` và `test-matrix.md`
-
-Đây là điểm cần làm rõ để tránh trùng lặp tài liệu.
-
-| Tài liệu | Trách nhiệm |
-|---|---|
-| `features/*/business-rules.md` | Quy tắc nghiệp vụ chuẩn |
-| `features/*/technical-design.md` | Thiết kế kỹ thuật của từng chức năng |
-| `features/*/test-cases.md` | Ca kiểm thử chi tiết |
-| `features/*/test-results.md` | Kết quả thực thi thực tế |
-| `dependencies/module-dependencies.md` | Quan hệ giữa các module |
-| `dependencies/business-flows.md` | Luồng nghiệp vụ đi qua nhiều module |
-| `dependencies/regression-matrix.md` | Phạm vi cần kiểm tra khi có thay đổi |
-| `testing/test-matrix.md` | Theo dõi độ phủ và tình trạng kiểm thử |
-| `status.md` | Lịch sử tiến độ |
-
-Nên duy trì nguyên tắc Single Source of Truth trong `AGENTS.md`. Ba tài liệu mới liên kết đến quy tắc và ca kiểm thử hiện có, tránh sao chép toàn bộ nội dung.
-
----
-
-# 12. Đề xuất quy trình áp dụng khi phát triển sau này
-
-Khi ba tài liệu trên được xây dựng, quy trình sửa chức năng có thể tổ chức như sau.
-
-```mermaid
-graph TD
-    A["Nhận yêu cầu thay đổi"] --> B["Đọc hồ sơ chức năng"]
-    B --> C["Tra module-dependencies.md"]
-    C --> D["Xác định module chịu ảnh hưởng"]
-    D --> E["Tra business-flows.md"]
-    E --> F["Xác định quy tắc cần bảo toàn"]
-    F --> G["Tra regression-matrix.md"]
-    G --> H["Chọn ca kiểm thử"]
-    H --> I["Triển khai"]
-    I --> J["Kiểm thử chức năng"]
-    J --> K["Kiểm thử hồi quy"]
-    K --> L{"Đạt yêu cầu?"}
-    L -->|Chưa| I
-    L -->|Đạt| M["Cập nhật bằng chứng và tài liệu"]
-```
-
-Ví dụ khi yêu cầu là **sửa chức năng chuyển lớp**, trước khi viết mã cần xác định:
-
-1. Module nguồn là quản lý học sinh và xếp lớp.
-2. Dữ liệu thay đổi là `XEP_LOP`.
-3. Quy tắc liên quan là HS-BR-06–08 và DD-BR-01.
-4. Luồng chịu ảnh hưởng là FLOW-03, FLOW-04, FLOW-06 và FLOW-07.
-5. Chức năng cần kiểm tra gồm sĩ số, trạng thái, điểm danh, báo cáo, Excel và nhật ký.
-6. Ca hồi quy ưu tiên là CROSS-04–07.
-7. Kiểm thử ghi dữ liệu phải sử dụng MySQL thử độc lập đã xác minh.
-
-Nhờ vậy, việc xác định phạm vi hồi quy sẽ có căn cứ cụ thể ngay cả khi người tiếp nhận dự án chưa quen mã nguồn.
-
----
-
-# 13. Thứ tự ưu tiên đề xuất
-
-| Ưu tiên | Công việc | Mục tiêu |
-|---|---|---|
-| **1** | Xây dựng ba tài liệu `dependencies/` | Thiết lập bản đồ ảnh hưởng trước khi sửa chức năng |
-| **2** | Thống nhất các quyết định nghiệp vụ còn mở | Tránh viết mã và Test Case theo giả định sai |
-| **3** | Bổ sung Test Case chuyển lớp, phân công, điểm danh | Bảo vệ nhóm nghiệp vụ có rủi ro lịch sử cao |
-| **4** | Sửa các lỗi đã có bằng chứng trong `overview.md` | Bảo vệ thao tác người dùng và tính chính xác |
-| **5** | Bổ sung Integration xuyên chức năng | Kiểm tra giao dịch và toàn vẹn dữ liệu |
-| **6** | Kiểm thử web nối backend và MySQL thử thật | Xác minh luồng đầu cuối |
-| **7** | Kiểm thử đồng thời và hiệu năng | Đánh giá các rủi ro chưa được đo |
-
 ## Kết luận
 
 Dự án đã có nền tảng phân chia module, quản lý dữ liệu lịch sử và giao dịch tương đối rõ. Điểm cần củng cố nhất là **khả năng kiểm soát ảnh hưởng khi thay đổi một chức năng**.
@@ -1495,7 +1248,3 @@ Ba quan hệ cần được bảo vệ đặc biệt là:
 - **Năm học → Lớp học → Xếp lớp → Điểm danh → Báo cáo.**
 - **Giáo viên → Phân công → Quyền GVCN → Điểm danh và báo cáo.**
 - **Điểm danh → Chốt buổi → Báo cáo, Excel và ràng buộc chuyển lớp.**
-
-Mình đề xuất giữ đúng ba tài liệu trong `documentation/dependencies/` như yêu cầu. Cấu trúc này đủ để quản lý quan hệ phụ thuộc, luồng nghiệp vụ và phạm vi hồi quy mà vẫn giữ hệ thống tài liệu gọn.
-
-**Đã dừng ở phạm vi phân tích và đề xuất. Chưa tạo thư mục, chưa sửa mã nguồn, database, tài liệu hoặc chạy lại kiểm thử.**

@@ -67,7 +67,7 @@ Chạy từ thư mục gốc:
 
 Launcher kiểm tra kết nối MySQL, API và frontend rồi mở `http://localhost:5173`. Thêm `-Seed` để nạp dữ liệu mẫu hoặc `-NoBrowser` để giữ trình duyệt đóng. Nhấn **Ctrl+C** để dừng các server do launcher khởi động. Trên web, chọn **Nhà trường → Quản lý năm học**.
 
-Vite tự cập nhật giao diện khi lưu mã frontend. Khi launcher khởi động backend, Node chạy ở chế độ theo dõi và tự khởi động lại khi mã backend thay đổi. Phiên đăng nhập lưu trong MySQL và có thời hạn 8 giờ. Xem [các chức năng MVP](README.md) và [sao lưu MySQL](features/F7-utilities.md). Nếu launcher đang tái sử dụng một backend được mở trước đó, hãy dừng lượt chạy cũ rồi chạy lại `start.ps1` để bật chế độ theo dõi.
+Vite tự cập nhật giao diện khi lưu mã frontend. Khi launcher khởi động backend, Node chạy ở chế độ theo dõi và tự khởi động lại khi mã backend thay đổi. Phiên đăng nhập lưu trong MySQL và có thời hạn 8 giờ. Xem [các chức năng V1.0](README.md) và [sao lưu MySQL](features/F8-utilities.md). Nếu launcher đang tái sử dụng một backend được mở trước đó, hãy dừng lượt chạy cũ rồi chạy lại `start.ps1` để bật chế độ theo dõi.
 
 Có thể chạy thủ công từ hai terminal ở thư mục gốc:
 
@@ -111,4 +111,4 @@ Trước buổi demo, kiểm tra kết nối và đăng nhập. Dùng hai hồ s
 | 4 · Admin | Mở khóa, sửa thành P (vắng có phép), lưu và chốt lại. Kiểm tra lịch sử, báo cáo và Excel. Tỷ lệ của buổi giảm còn 0%. |
 | 5 · Admin và GVCN | Chuyển học sinh sang lớp B và thay GVCN lớp A từ hôm nay. Kiểm tra phạm vi từng tài khoản, dữ liệu hôm qua và nhật ký. |
 
-Khi dừng, dùng Ctrl+C tại launcher. Nếu còn tiến trình, xem trước bằng `.\stop.ps1 -WhatIf` và chỉ chạy [stop.ps1](../stop.ps1) sau khi xác nhận đúng tiến trình dự án. Trước khi bảo trì dữ liệu, làm theo [quy trình sao lưu, phục hồi và kiểm tra](features/F7-utilities.md).
+Khi dừng, dùng Ctrl+C tại launcher. Nếu còn tiến trình, xem trước bằng `.\stop.ps1 -WhatIf` và chỉ chạy [stop.ps1](../stop.ps1) sau khi xác nhận đúng tiến trình dự án. Trước khi bảo trì dữ liệu, làm theo [quy trình sao lưu, phục hồi và kiểm tra](features/F8-utilities.md).

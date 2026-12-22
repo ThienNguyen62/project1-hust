@@ -1,6 +1,6 @@
 # Thiết kế chi tiết các gói
 
-Mở [bản báo cáo](report.md) hoặc [test4.md](../../../test4.md) ở thư mục gốc để xem mục 4.3. Hai bản dùng cùng bộ ảnh SVG. [Bảng đối chiếu](source-mapping.md) liên kết tên thành phần với mã nguồn và các đường dẫn HTTP.
+[Báo cáo mục 4.3](report.md) sử dụng ảnh SVG. [Bảng đối chiếu](source-mapping.md) liên kết tên thành phần với mã nguồn và các đường dẫn HTTP.
 
 | Mục | Phạm vi | PlantUML | SVG | PNG |
 |---|---|---|---|---|
@@ -15,12 +15,11 @@ Mở [bản báo cáo](report.md) hoặc [test4.md](../../../test4.md) ở thư 
 
 ## Đối chiếu hai phiên bản
 
-- [Bản in thử 8 trang A4](preview.pdf) đặt mỗi hình trên một trang. Hình tổng quan rộng 18 cm, các hình nghiệp vụ rộng tối đa 16 cm và giới hạn cao 24,4 cm. Khi cần xem chi tiết, mở SVG để phóng to.
-- [Bản trước khi chỉnh sửa](previous.zip) gồm các tệp nguồn, ảnh, bản thuyết minh và bảng đối chiếu cũ. Giải nén vào thư mục riêng để so sánh.
-- Tham khảo cách trình bày của [báo cáo nhóm 11, mục 4.3](https://docs.google.com/document/d/1zHNkoy_w4fDUmQ2zY3An5ytcpPFAWS73/edit). Cấu trúc gói và quan hệ trong các hình ở đây được xác định từ dự án quản lý trường THPT.
-- Hình mới dùng từng ô riêng cho các hàm, lớp và thành phần React. Đường liền biểu thị quan hệ khóa ngoại. Các liên kết `hidden` trong PlantUML chỉ điều chỉnh vị trí.
+- [Bản in thử 8 trang A4](../../archive/preview.pdf) đặt mỗi hình trên một trang. Hình tổng quan rộng 18 cm, các hình nghiệp vụ rộng tối đa 16 cm và giới hạn cao 24,4 cm. Khi cần xem chi tiết, mở SVG để phóng to.
+- [Bản trước khi chỉnh sửa](../../archive/previous.zip) gồm các tệp nguồn, ảnh, bản thuyết minh và bảng đối chiếu cũ. Giải nén vào thư mục riêng để so sánh.
+- Mỗi hình dùng từng ô riêng cho các hàm, lớp và thành phần React. Đường liền biểu thị quan hệ khóa ngoại. Các liên kết `hidden` trong PlantUML chỉ điều chỉnh vị trí.
 
-## Chỉnh sửa và render cục bộ
+## Chỉnh sửa và xuất ảnh cục bộ
 
 Cần Java, phông Arial và Arial Narrow và PlantUML. Bộ ảnh này dùng PlantUML 1.2025.4 với Graphviz 2.44.1 do PlantUML cung cấp trên Windows. Đặt tệp JAR ở thư mục tạm hoặc thay giá trị `$jar` bên dưới bằng đường dẫn cục bộ. Không cần cài gói npm. Chạy PowerShell từ thư mục chứa README này.
 
@@ -37,11 +36,11 @@ foreach ($fmt in 'svg', 'png') {
 }
 ```
 
-PlantUML tính đường dẫn xuất tương đối từ thư mục tệp nguồn. Để render một hình, thay mẫu `plantuml/*.puml` bằng tên tệp trong cả hai lệnh kiểm tra và xuất. Sửa nhãn trong dấu nháy kép, giữ định danh sau `as` để bảo toàn các đường nối. Kiểm tra lại từng ảnh sau khi đổi tên hoặc thêm thành phần.
+PlantUML tính đường dẫn xuất tương đối từ thư mục tệp nguồn. Để xuất một hình, thay mẫu `plantuml/*.puml` bằng tên tệp trong cả hai lệnh kiểm tra và xuất. Sửa nhãn trong dấu nháy kép, giữ định danh sau `as` để bảo toàn các đường nối. Kiểm tra lại từng ảnh sau khi đổi tên hoặc thêm thành phần.
 
 ## Chèn hình vào báo cáo
 
-Dùng SVG khi trình soạn thảo hỗ trợ ảnh vector. Với Google Docs, chèn PNG từ máy tính, giữ tỷ lệ gốc và giới hạn chiều cao theo phần còn trống trên trang A4. Đặt chú thích ngay dưới ảnh theo [report.md](report.md). Tệp PDF là bản xem trước tại thời điểm xuất, cần tạo lại khi thay ảnh. Khi sửa nội dung thuyết minh, cập nhật cả bản ở thư mục gốc. Hai bản khác nhau về đường dẫn tương đối đến ảnh.
+Dùng SVG khi trình soạn thảo hỗ trợ ảnh vector. Với Google Docs, chèn PNG từ máy tính, giữ tỷ lệ gốc và giới hạn chiều cao theo phần còn trống trên trang A4. Đặt chú thích ngay dưới ảnh theo [report.md](report.md). Tệp PDF là bản xem trước tại thời điểm xuất, cần tạo lại khi thay ảnh.
 
 ## Phạm vi
 

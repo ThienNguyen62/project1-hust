@@ -1,4 +1,4 @@
-# F1 · Xác thực, tài khoản và phân quyền
+# F1 · Quản lý tài khoản và phân quyền
 
 ## Đăng nhập và phiên
 

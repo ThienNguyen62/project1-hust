@@ -1,6 +1,6 @@
 # Giáo viên, chủ nhiệm và điểm danh
 
-Bắt đầu ở `TeachersPage.jsx` nếu đang học CRUD giáo viên, hoặc `HomeroomPage.jsx` nếu đang học phân công. Điểm danh bắt đầu ở `AttendancePage.jsx`.
+`TeachersPage.jsx` quản lý hồ sơ giáo viên, `HomeroomPage.jsx` quản lý phân công và `AttendancePage.jsx` xử lý điểm danh.
 
 | File | Nhiệm vụ | File liên quan |
 | --- | --- | --- |
@@ -12,4 +12,3 @@ Bắt đầu ở `TeachersPage.jsx` nếu đang học CRUD giáo viên, hoặc `
 | [TeachersPage.jsx](TeachersPage.jsx) | Khai báo trường biểu mẫu, cột và bộ lọc hồ sơ giáo viên cho bảng dùng chung. | [Dashboard.jsx](../../Dashboard.jsx), [SchoolRecords.jsx](../shared/SchoolRecords.jsx), [teacher.service.js](../../../../backend/src/modules/teachers/services/teacher.service.js) |
 
 Quay lại [Các màn hình và component](../README.md).
-

@@ -1,8 +1,8 @@
-# Trang chủ và thông báo
+# F7 · Theo dõi tổng quan
 
-[Quy tắc nghiệp vụ](../features/dashboard.md) · [Mục lục kiểm thử](README.md) · [Kết quả đã ghi nhận](test-matrix.md)
+[Quy tắc nghiệp vụ](../features/F7-dashboard.md) · [Mục lục kiểm thử](README.md) · [Kết quả đã ghi nhận](test-matrix.md)
 
-Các ca dưới đây là đặc tả chưa chạy lại trong lần bổ sung này. Dùng dữ liệu thử độc lập và khôi phục điều kiện ban đầu trước mỗi ca.
+Các ca dưới đây chưa được chạy lại tại thời điểm lập đặc tả. Dùng dữ liệu thử độc lập và khôi phục điều kiện ban đầu trước mỗi ca.
 
 ## Điều kiện, thao tác và kết quả mong đợi
 

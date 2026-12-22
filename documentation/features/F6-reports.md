@@ -1,4 +1,4 @@
-# F6 · Báo cáo chuyên cần
+# F6 · Thống kê và báo cáo
 
 ## Lọc và xuất · /api/management
 

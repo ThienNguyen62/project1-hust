@@ -1,4 +1,4 @@
-# F3 · Kiểm thử học sinh
+# F3 · Quản lý học sinh
 
 [Quy tắc](../features/F3-students.md) · [Ma trận](test-matrix.md)
 

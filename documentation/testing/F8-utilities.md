@@ -1,8 +1,8 @@
-# F7 · Nhật ký, nhập Excel và sao lưu
+# F8 · Tiện ích và quản trị dữ liệu
 
-[Quy tắc nghiệp vụ](../features/F7-utilities.md) · [Mục lục kiểm thử](README.md) · [Kết quả đã ghi nhận](test-matrix.md)
+[Quy tắc nghiệp vụ](../features/F8-utilities.md) · [Mục lục kiểm thử](README.md) · [Kết quả đã ghi nhận](test-matrix.md)
 
-Các ca dưới đây là đặc tả chưa chạy lại trong lần bổ sung này. Dùng dữ liệu thử độc lập và khôi phục điều kiện ban đầu trước mỗi ca.
+Các ca dưới đây chưa được chạy lại tại thời điểm lập đặc tả. Dùng dữ liệu thử độc lập và khôi phục điều kiện ban đầu trước mỗi ca.
 
 ## Điều kiện, thao tác và kết quả mong đợi
 
@@ -14,4 +14,4 @@ Các ca dưới đây là đặc tả chưa chạy lại trong lần bổ sung n
 
 - **TI-TC-04** Thử tệp có 501 dòng dữ liệu và tệp vượt 2 MB → Cả hai bị từ chối, danh sách giữ nguyên.
 
-- **TI-TC-05** Sao lưu dữ liệu thử theo hướng dẫn F7, phục hồi vào cơ sở dữ liệu thử mới và thu hồi phiên theo quy trình → Số bảng, hồ sơ, lịch sử và báo cáo khớp thời điểm sao lưu, không còn phiên cũ có hiệu lực.
+- **TI-TC-05** Sao lưu dữ liệu thử theo hướng dẫn F8, phục hồi vào cơ sở dữ liệu thử mới và thu hồi phiên theo quy trình → Số bảng, hồ sơ, lịch sử và báo cáo khớp thời điểm sao lưu, không còn phiên cũ có hiệu lực.
