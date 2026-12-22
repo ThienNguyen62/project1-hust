@@ -1,0 +1,95 @@
+@startuml
+top to bottom direction
+hide circle
+hide empty members
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam packageStyle folder
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam defaultFontColor Black
+skinparam defaultFontSize 14
+skinparam ClassFontSize 15
+skinparam ClassFontStyle bold
+skinparam stereotypeFontSize 12
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.1
+skinparam ClassBackgroundColor #F7F7F7
+skinparam ClassBorderColor #222222
+skinparam PackageBackgroundColor White
+skinparam PackageBorderColor #222222
+skinparam PackageFontStyle bold
+skinparam nodesep 20
+skinparam ranksep 27
+skinparam padding 3
+skinparam dpi 235
+class "AccountRepository" as T0 <<repository>>
+class "PermissionRepository" as T1 <<repository>>
+class "AccountService" as T4 <<service>>
+class "PermissionService" as T5 <<service>>
+class "AuthService" as T8 <<service>>
+class "AcademicYearRepository" as T13 <<repository>>
+class "ClassroomRepository" as T14 <<repository>>
+class "SemesterRepository" as T15 <<repository>>
+class "AcademicYearService" as T19 <<service>>
+class "ClassroomService" as T20 <<service>>
+class "CurrentYearService" as T21 <<service>>
+class "SemesterService" as T23 <<service>>
+class "EnrollmentRepository" as T26 <<repository>>
+class "StudentRepository" as T27 <<repository>>
+class "EnrollmentService" as T30 <<service>>
+class "StudentService" as T31 <<service>>
+class "HomeroomRepository" as T32 <<repository>>
+class "TeacherRepository" as T33 <<repository>>
+class "HomeroomService" as T36 <<service>>
+class "TeacherService" as T37 <<service>>
+class "attendance.controller.js" as T38 <<module>>
+class "AttendanceRepository" as T39 <<repository>>
+class "AttendanceService" as T41 <<service>>
+class "DashboardRepository" as T43 <<repository>>
+class "DashboardService" as T45 <<service>>
+class "NotificationRepository" as T47 <<repository>>
+class "NotificationService" as T48 <<service>>
+class "ReportRepository" as T49 <<repository>>
+class "ReportService" as T51 <<service>>
+class "AuditLogRepository" as T52 <<repository>>
+class "audit-log.routes.js" as T53 <<module>>
+class "import.service.js" as T55 <<module>>
+T47 -[hidden]down-> T19
+T1 -[hidden]down-> T37
+T43 -[hidden]down-> T20
+T14 -[hidden]down-> T5
+T5 -[hidden]down-> T4
+T49 -[hidden]down-> T23
+T15 -[hidden]down-> T30
+T26 -[hidden]down-> T31
+T39 -[hidden]down-> T53
+T52 -[hidden]down-> T55
+T55 -[hidden]down-> T36
+T4 --> T1
+T4 --> T8
+T5 --> T1
+T8 --> T0
+T13 --> T1
+T13 --> T21
+T14 --> T1
+T19 --> T13
+T20 --> T14
+T21 --> T1
+T23 --> T15
+T30 --> T26
+T31 --> T27
+T36 --> T32
+T37 --> T33
+T38 ..> T41
+T41 --> T39
+T43 --> T14
+T45 --> T43
+T48 --> T47
+T48 --> T45
+T51 --> T49
+T53 ..> T52
+T55 ..> T31
+T55 ..> T37
+T55 ..> T1
+@enduml

@@ -1,0 +1,99 @@
+@startuml
+top to bottom direction
+hide circle
+hide empty members
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam packageStyle folder
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam defaultFontColor Black
+skinparam defaultFontSize 14
+skinparam ClassFontSize 15
+skinparam ClassFontStyle bold
+skinparam stereotypeFontSize 12
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.1
+skinparam ClassBackgroundColor #F7F7F7
+skinparam ClassBorderColor #222222
+skinparam PackageBackgroundColor White
+skinparam PackageBorderColor #222222
+skinparam PackageFontStyle bold
+skinparam nodesep 20
+skinparam ranksep 27
+skinparam padding 3
+skinparam dpi 235
+class "school-records.js" as T66 <<module>> {
+  + requestSchoolRecords(…) : Promise
+}
+class "management.js" as T65 <<module>> {
+  + request(…) : Promise
+}
+class "management.routes.js" as T59 <<module>> {
+  + managementRouter(…) : Router
+}
+class "dashboard.routes.js" as T44 <<module>> {
+  + dashboardRouter(…) : Router
+}
+class "DashboardService" as T45 <<service>> {
+  + repository : DashboardRepository
+  + overview(…) : Promise<U+003C>Object<U+003E>
+}
+class "DashboardRepository" as T43 <<repository>> {
+  + getPool : Function
+  + classrooms : ClassroomRepository
+  + findOverview(today) : Promise
+}
+class "ClassroomRepository" as T14 <<repository>> {
+  + getPool : Function
+  + admin : PermissionRepository
+  + list(…) : Promise
+}
+class "NotificationService" as T48 <<service>> {
+  + repository : NotificationRepository
+  + dashboard : DashboardService
+  + header(…) : Promise<U+003C>Object<U+003E>
+}
+class "NotificationRepository" as T47 <<repository>> {
+  + getPool : Function
+  + profile(accountId) : Promise
+  + reminders(today, accountId) : Promise
+}
+class "report.routes.js" as T50 <<module>> {
+  + reportRouter(reports) : Router
+}
+class "ReportService" as T51 <<service>> {
+  + repository : ReportRepository
+  + options(user) : Promise<U+003C>Object<U+003E>
+  + report(user, query) : Promise<U+003C>Object<U+003E>
+}
+class "ReportRepository" as T49 <<repository>> {
+  + pool : Function
+  + options(actor) : Promise<U+003C>Object<U+003E>
+  + records(…) : Promise
+}
+class "export.service.js" as T46 <<module>> {
+  + exportReport(data)
+}
+class "database.js" as T56 <<module>> {
+  ~ pool
+  + getPool() : Pool
+}
+T66 ..> T44
+T65 ..> T59
+T59 ..> T46
+T59 ..> T50
+T44 ..> T45
+T44 ..> T48
+T45 --> T43
+T43 ..> T56
+T43 --> T14
+T14 ..> T56
+T48 --> T47
+T48 --> T45
+T47 ..> T56
+T50 ..> T46
+T50 ..> T51
+T51 --> T49
+T49 ..> T56
+@enduml

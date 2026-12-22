@@ -1,0 +1,95 @@
+@startuml
+top to bottom direction
+hide circle
+hide empty members
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam packageStyle folder
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam defaultFontColor Black
+skinparam defaultFontSize 14
+skinparam ClassFontSize 15
+skinparam ClassFontStyle bold
+skinparam stereotypeFontSize 12
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.1
+skinparam ClassBackgroundColor #F7F7F7
+skinparam ClassBorderColor #222222
+skinparam PackageBackgroundColor White
+skinparam PackageBorderColor #222222
+skinparam PackageFontStyle bold
+skinparam nodesep 20
+skinparam ranksep 27
+skinparam padding 3
+skinparam dpi 235
+class "academic-years.js" as T25 <<module>> {
+  + saveAcademicYear(input, id)
+}
+class "academics.routes.js" as T17 <<module>> {
+  + academicsRouter(auth, classrooms) : Router
+}
+class "academic-year.routes.js" as T16 <<module>> {
+  + router : Router
+}
+class "academic-year.controller.js" as T12 <<module>> {
+  [handler] create(req, res) : Promise<U+003C>void<U+003E>
+  [handler] update(req, res) : Promise
+}
+class "AcademicYearService" as T19 <<service>> {
+  + repository : AcademicYearRepository
+  + save(input, id, actor) : Promise<U+003C>Object<U+003E>
+}
+class "AcademicYearRepository" as T13 <<repository>> {
+  + admin : PermissionRepository
+  + current : CurrentYearService
+  + validateEdit(…) : Promise<U+003C>void<U+003E>
+  + save(…) : Promise
+}
+class "current-year.routes.js" as T18 <<module>> {
+  + currentYearRouter(service) : Router
+}
+class "CurrentYearService" as T21 <<service>> {
+  + repo : PermissionRepository
+  + sync(…) : Promise
+  + designate(actor, id) : Promise
+}
+class "PermissionRepository" as T1 <<repository>> {
+  + getPool : Function
+  + runAsAdmin(actor, operation) : Promise
+}
+class "SemesterService" as T23 <<service>> {
+  + repository : SemesterRepository
+  + save(yearId, input, id) : Promise
+}
+class "SemesterRepository" as T15 <<repository>> {
+  + getPool : Function
+  + withYear(yearId, operation) : Promise
+}
+class "ClassroomService" as T20 <<service>> {
+  + repository : ClassroomRepository
+  + list(…) : Promise
+  + save(…) : Promise
+}
+class "ClassroomRepository" as T14 <<repository>> {
+  + getPool : Function
+  + admin : PermissionRepository
+  + list(…) : Promise
+  + detail(row) : Promise<U+003C>Object<U+003E>
+}
+T25 ..> T16
+T17 ..> T16
+T17 ..> T23
+T17 ..> T20
+T17 ..> T14
+T16 ..> T12
+T12 ..> T19
+T19 --> T13
+T13 --> T1
+T13 --> T21
+T18 ..> T21
+T21 --> T1
+T23 --> T15
+T20 --> T14
+T14 --> T1
+@enduml

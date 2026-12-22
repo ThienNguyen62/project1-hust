@@ -1,0 +1,80 @@
+@startuml
+top to bottom direction
+hide circle
+hide empty members
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam packageStyle folder
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam defaultFontColor Black
+skinparam defaultFontSize 14
+skinparam ClassFontSize 15
+skinparam ClassFontStyle bold
+skinparam stereotypeFontSize 12
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.1
+skinparam ClassBackgroundColor #F7F7F7
+skinparam ClassBorderColor #222222
+skinparam PackageBackgroundColor White
+skinparam PackageBorderColor #222222
+skinparam PackageFontStyle bold
+skinparam nodesep 20
+skinparam ranksep 27
+skinparam padding 3
+skinparam dpi 235
+class "management.js" as T65 <<module>> {
+  + request(…) : Promise
+}
+class "management.routes.js" as T59 <<module>> {
+  + managementRouter(…) : Router
+}
+class "auth.controller.js" as T6 <<module>> {
+  [handler] requireSession(req, res, next) : Promise
+  [handler] requireAdmin(req, res, next)
+}
+class "audit-log.routes.js" as T53 <<module>> {
+  + auditRouter(repository) : Router
+}
+class "AuditLogRepository" as T52 <<repository>> {
+  + pool : Function
+  + logs(search, page) : Promise
+}
+class "import.routes.js" as T54 <<module>> {
+  + importRouter(permissions) : Router
+}
+class "import.service.js" as T55 <<module>> {
+  + template(kind)
+  ~ readRows(spec, buffer) : Promise
+  + importWorkbook(…) : Promise
+}
+class "StudentService" as T31 <<service>> {
+  + repository
+  + save(input, id) : Promise
+}
+class "TeacherService" as T37 <<service>> {
+  + repository
+  + save(input, id) : Promise
+}
+class "PermissionRepository" as T1 <<repository>> {
+  + getPool : Function
+  + runAsAdmin(actor, operation) : Promise
+  + log(…) : Promise<U+003C>void<U+003E>
+}
+class "database.js" as T56 <<module>> {
+  ~ pool
+  + getPool() : Pool
+}
+T65 ..> T59
+T59 ..> T54
+T59 ..> T53
+T59 ..> T6
+T6 ..> T1
+T53 ..> T52
+T52 ..> T56
+T54 ..> T55
+T55 ..> T31
+T55 ..> T37
+T55 ..> T1
+T1 ..> T56
+@enduml

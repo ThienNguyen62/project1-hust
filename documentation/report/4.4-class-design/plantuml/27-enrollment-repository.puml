@@ -1,0 +1,38 @@
+@startuml
+top to bottom direction
+hide circle
+hide empty members
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam packageStyle folder
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam defaultFontColor Black
+skinparam defaultFontSize 16
+skinparam ClassFontSize 18
+skinparam ClassFontStyle bold
+skinparam stereotypeFontSize 12
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.1
+skinparam ClassBackgroundColor #F7F7F7
+skinparam ClassBorderColor #222222
+skinparam PackageBackgroundColor White
+skinparam PackageBorderColor #222222
+skinparam PackageFontStyle bold
+skinparam nodesep 20
+skinparam ranksep 27
+skinparam padding 3
+skinparam dpi 260
+class "EnrollmentRepository" as T26 <<repository>> {
+  + getPool : Function
+  + constructor(getPool)
+  + list(studentId) : Promise
+  + withEnrollmentContext(<U+007B> yearId, studentId, classroomId <U+007D>, operation) : Promise
+  + findActiveEnrollments(connection, studentId, yearId, transferDate) : Promise
+  + overlaps(connection, studentId, startDate, lastDate, endDate = null) : Promise<U+003C>boolean<U+003E>
+  + hasAffectedAttendance(connection, source, classroomId, startDate, lastDate) : Promise<U+003C>boolean<U+003E>
+  + hasLockedAttendance(connection, classroomId, startDate, lastDate) : Promise<U+003C>boolean<U+003E>
+  + close(connection, enrollmentId, endDate) : Promise<U+003C>void<U+003E>
+  + insert(connection, <U+007B> studentId, classroomId, startDate, endDate = null <U+007D>, accountId, source = null) : Promise
+}
+@enduml

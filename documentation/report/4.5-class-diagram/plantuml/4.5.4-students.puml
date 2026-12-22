@@ -1,0 +1,75 @@
+@startuml
+top to bottom direction
+hide circle
+hide empty members
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam packageStyle folder
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam defaultFontColor Black
+skinparam defaultFontSize 14
+skinparam ClassFontSize 15
+skinparam ClassFontStyle bold
+skinparam stereotypeFontSize 12
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.1
+skinparam ClassBackgroundColor #F7F7F7
+skinparam ClassBorderColor #222222
+skinparam PackageBackgroundColor White
+skinparam PackageBorderColor #222222
+skinparam PackageFontStyle bold
+skinparam nodesep 20
+skinparam ranksep 27
+skinparam padding 3
+skinparam dpi 235
+class "school-records.js" as T66 <<module>> {
+  + requestSchoolRecords(…) : Promise
+  + listHomeroomStudents(…)
+}
+class "student.routes.js" as T29 <<module>> {
+  + studentRouter(service, auth) : Router
+}
+class "enrollment.routes.js" as T28 <<module>> {
+  + enrollmentRouter(service) : Router
+}
+class "StudentService" as T31 <<service>> {
+  + repository : StudentRepository
+  + listForHomeroom(…) : Promise
+  + save(input, id) : Promise
+}
+class "EnrollmentService" as T30 <<service>> {
+  + repository : EnrollmentRepository
+  + list(studentId) : Promise
+  + save(…) : Promise
+}
+class "StudentRepository" as T27 <<repository>> {
+  + getPool : Function
+  + listForHomeroom(…) : Promise
+  + save(student, id) : Promise
+}
+class "EnrollmentRepository" as T26 <<repository>> {
+  + getPool : Function
+  + withEnrollmentContext(…) : Promise
+  + overlaps(…) : Promise<U+003C>boolean<U+003E>
+  + hasAffectedAttendance(…) : Promise<U+003C>boolean<U+003E>
+  + hasLockedAttendance(…) : Promise<U+003C>boolean<U+003E>
+}
+class "date.validator.js" as T63 <<module>> {
+  + isValidDate(value)
+}
+class "database.js" as T56 <<module>> {
+  ~ pool
+  + getPool() : Pool
+}
+T66 ..> T29
+T66 ..> T28
+T29 ..> T31
+T28 ..> T30
+T31 --> T27
+T31 ..> T63
+T30 --> T26
+T30 ..> T63
+T27 ..> T56
+T26 ..> T56
+@enduml

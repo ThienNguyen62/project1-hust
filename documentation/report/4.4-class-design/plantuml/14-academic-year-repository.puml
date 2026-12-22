@@ -1,0 +1,37 @@
+@startuml
+top to bottom direction
+hide circle
+hide empty members
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam packageStyle folder
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam defaultFontColor Black
+skinparam defaultFontSize 16
+skinparam ClassFontSize 18
+skinparam ClassFontStyle bold
+skinparam stereotypeFontSize 12
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.1
+skinparam ClassBackgroundColor #F7F7F7
+skinparam ClassBorderColor #222222
+skinparam PackageBackgroundColor White
+skinparam PackageBorderColor #222222
+skinparam PackageFontStyle bold
+skinparam nodesep 20
+skinparam ranksep 27
+skinparam padding 3
+skinparam dpi 260
+class "AcademicYearRepository" as T13 <<repository>> {
+  + admin : PermissionRepository
+  + current : CurrentYearService
+  + constructor(getPool)
+  + limits(db, id) : Promise
+  + validateEdit(db, before, code, startDate, endDate) : Promise<U+003C>void<U+003E>
+  + read(db, id) : Promise
+  + findAll(actor) : Promise
+  + save(<U+007B> code, startDate, endDate, note, semesters, copyClasses, confirmed <U+007D>, id, actor) : Promise
+  + remove(id, actor) : Promise
+}
+@enduml

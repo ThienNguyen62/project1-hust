@@ -1,0 +1,88 @@
+@startuml
+top to bottom direction
+hide circle
+hide empty members
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam packageStyle folder
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam defaultFontColor Black
+skinparam defaultFontSize 14
+skinparam ClassFontSize 15
+skinparam ClassFontStyle bold
+skinparam stereotypeFontSize 12
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.1
+skinparam ClassBackgroundColor #F7F7F7
+skinparam ClassBorderColor #222222
+skinparam PackageBackgroundColor White
+skinparam PackageBorderColor #222222
+skinparam PackageFontStyle bold
+skinparam nodesep 20
+skinparam ranksep 27
+skinparam padding 3
+skinparam dpi 235
+class "school-records.js" as T66 <<module>> {
+  + requestSchoolRecords(…) : Promise
+}
+class "teacher.routes.js" as T35 <<module>> {
+  + teacherRouter(auth) : Router
+}
+class "homeroom.routes.js" as T34 <<module>> {
+  + homeroomRouter(service, auth) : Router
+}
+class "TeacherService" as T37 <<service>> {
+  + repository : TeacherRepository
+  + list() : Promise
+  + save(input, id) : Promise
+}
+class "TeacherRepository" as T33 <<repository>> {
+  + getPool : Function
+  + list() : Promise
+  + remove(id) : Promise
+}
+class "HomeroomService" as T36 <<service>> {
+  + repository : HomeroomRepository
+  + list(user) : Promise
+  + save(…) : Promise
+}
+class "HomeroomRepository" as T32 <<repository>> {
+  + getPool : Function
+  + withClassroom(…) : Promise
+  + listPeriods(…) : Promise
+  + save(…) : Promise
+}
+class "management.js" as T65 <<module>> {
+  + request(…) : Promise
+}
+class "management.routes.js" as T59 <<module>> {
+  + managementRouter(…) : Router
+}
+class "export.service.js" as T46 <<module>> {
+  + exportHomeroom(…) : Promise
+}
+class "ClassroomRepository" as T14 <<repository>> {
+  + getPool : Function
+  + admin : PermissionRepository
+  + list(…) : Promise
+}
+class "database.js" as T56 <<module>> {
+  ~ pool
+  + getPool() : Pool
+}
+T66 ..> T35
+T35 ..> T37
+T35 ..> T36
+T35 ..> T34
+T34 ..> T36
+T37 --> T33
+T33 ..> T56
+T36 --> T32
+T32 ..> T56
+T65 ..> T59
+T59 ..> T46
+T59 ..> T14
+T46 ..> T14
+T14 ..> T56
+@enduml

@@ -1,5 +1,16 @@
 # Kiểm thử và bằng chứng
 
+## Tra cứu ca kiểm thử theo chức năng
+
+- [F1 · Xác thực, tài khoản và phân quyền](F1-accounts.md)
+- [F2.1 · Năm học](F2.1-school-years.md) · [F2.2 · Học kỳ](F2.2-semesters.md) · [F2.3 · Lớp học](F2.3-classrooms.md)
+- [F3 · Học sinh](F3-students.md)
+- [F4.1 · Giáo viên](F4.1-teachers.md) · [F4.2–F4.4 · Phân công chủ nhiệm](F4.2-homeroom.md)
+- [F5 · Điểm danh](F5-attendance.md) · [F6 · Báo cáo chuyên cần](F6-reports.md)
+- [F7 · Nhật ký, nhập Excel và sao lưu](F7-utilities.md) · [Trang chủ và thông báo](dashboard.md)
+
+Các tệp theo chức năng mô tả điều kiện, thao tác và kết quả mong đợi. Đối chiếu mã ca với bằng chứng từng đợt trước khi kết luận đạt hay chưa đạt.
+
 [Ma trận](test-matrix.md) · [Hồi quy](regression.md) · [Dữ liệu thử](seed.md) · [Lệnh chạy](../../tests/README.md)
 
 Chỉ ghi dữ liệu trên MySQL thử độc lập đã xác minh. Phân biệt Unit, HTTP với MySQL, Playwright giả lập API và web nối backend thật. Ghi ngày, phiên bản, môi trường, lệnh, kỳ vọng, kết quả, lỗi và giới hạn. Bộ [HTTP cũ](../../backend/test/README.md) có thao tác ghi và phụ thuộc mã mẫu cũ.
