@@ -1,10 +1,13 @@
 -- Chạy bằng tài khoản quản trị MySQL.
 -- bản hướng dẫn dựng cả cuốn sổ từ đầu
+-- tạo cơ sở dữ liệu school_management và các bảng
 CREATE DATABASE IF NOT EXISTS school_management
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 USE school_management;
 
+
+-- tạo các bảng cần thiết
 -- Danh mục vai trò Admin và giáo viên chủ nhiệm (GVCN).
 CREATE TABLE IF NOT EXISTS VAI_TRO (
     MaVaiTro VARCHAR(12) NOT NULL,
